@@ -436,6 +436,8 @@
     <string name="gboard_patches_clipboard_section_extensions">延伸</string>
     <string name="gboard_patches_clipboard_card_preview_limit_title">剪貼簿卡片只顯示前1000字</string>
     <string name="gboard_patches_clipboard_card_preview_limit_summary">由於 Gboard 官方在剪貼簿頁面中會把整個 text 放在卡片中並且重複渲染，會導致上下滑動卡頓，所以這個開關會讓剪貼簿卡片實際只存前 1000 字元，避免上下滑動卡頓。</string>
+    <string name="gboard_patches_clipboard_strip_url_tracking_title">移除複製連結中的追蹤參數</string>
+    <string name="gboard_patches_clipboard_strip_url_tracking_summary">在連結存入剪貼簿紀錄前，移除 utm_*、fbclid、gclid 以及 YouTube/Spotify 的 si 等純追蹤用參數，其他連結參數保持不變。</string>
     <string name="gboard_patches_clipboard_show_sensitive_content_title">顯示敏感剪貼簿內容</string>
     <string name="gboard_patches_clipboard_show_sensitive_content_summary">對密碼管理器、無痕瀏覽或其他 App 標記為敏感的剪貼簿項目，顯示原始文字而非圓點。這可能會讓密碼與私人資料直接顯示在畫面上。</string>
     <string name="gboard_patches_preview_sensitive_content_enabled_caption">開啟：顯示原文</string>

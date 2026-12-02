@@ -1,3 +1,13 @@
+## Unreleased
+
+### ✨ New Features
+
+* **Gboard / Clipboard Enhancements:** new **Remove tracking parameters from copied links** switch, off by default. Links lose tracking-only parameters such as `utm_*`, `fbclid`, `gclid` and YouTube/Spotify `si` before they are saved to the clipboard history. Other parameters stay.
+
+### ✨ Tính năng mới
+
+* **Gboard / Clipboard Enhancements:** công tắc mới **Xóa tham số theo dõi khỏi liên kết đã sao chép**, tắt mặc định. Liên kết được gỡ các tham số chỉ để theo dõi như `utm_*`, `fbclid`, `gclid` và `si` của YouTube/Spotify trước khi lưu vào lịch sử bảng nhớ tạm. Các tham số khác giữ nguyên.
+
 ## [4.6.0-dev.5](https://github.com/havaem/Gboard-patches/compare/v4.6.0-dev.4...v4.6.0-dev.5) (2026-12-02)
 
 ### ✨ New Features

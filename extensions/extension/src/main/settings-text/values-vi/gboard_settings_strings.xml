@@ -435,6 +435,8 @@
     <string name="gboard_patches_clipboard_section_extensions">Tiện ích mở rộng</string>
     <string name="gboard_patches_clipboard_card_preview_limit_title">Chỉ hiển thị 1.000 ký tự đầu tiên trên thẻ bảng nhớ tạm</string>
     <string name="gboard_patches_clipboard_card_preview_limit_summary">Gboard đưa toàn bộ văn bản vào từng thẻ trên trang Bảng nhớ tạm và kết xuất lặp lại, có thể gây giật khi cuộn dọc. Công tắc này khiến mỗi thẻ bảng nhớ tạm chỉ giữ 1.000 ký tự đầu tiên khi kết xuất để tránh giật lag lúc cuộn.</string>
+    <string name="gboard_patches_clipboard_strip_url_tracking_title">Xóa tham số theo dõi khỏi liên kết đã sao chép</string>
+    <string name="gboard_patches_clipboard_strip_url_tracking_summary">Gỡ các tham số chỉ dùng để theo dõi như utm_*, fbclid, gclid và si của YouTube/Spotify khỏi liên kết trước khi lưu vào lịch sử bảng nhớ tạm. Các tham số khác của liên kết được giữ nguyên.</string>
     <string name="gboard_patches_clipboard_show_sensitive_content_title">Hiển thị nội dung bảng nhớ tạm nhạy cảm</string>
     <string name="gboard_patches_clipboard_show_sensitive_content_summary">Hiển thị văn bản gốc thay vì dấu chấm đối với các mục bảng nhớ tạm được trình quản lý mật khẩu, chế độ duyệt ẩn danh hoặc ứng dụng khác đánh dấu là nhạy cảm. Điều này có thể làm lộ mật khẩu và dữ liệu riêng tư trên màn hình.</string>
     <string name="gboard_patches_preview_sensitive_content_enabled_caption">Đang bật: văn bản gốc</string>

@@ -64,7 +64,7 @@ Features designed and built by this project rather than simply unlocking an exis
 <details>
   <summary><code>Clipboard Enhancements</code></summary>
 
-  Lets you enhance clipboard retention time, item count limits, preview lines, countdown and creation-time labels, order index, grid columns, and optionally render only the first 1,000 characters on each clipboard card.
+  Lets you enhance clipboard retention time, item count limits, preview lines, countdown and creation-time labels, order index, grid columns, and optionally render only the first 1,000 characters on each clipboard card. It can also remove tracking parameters (`utm_*`, `fbclid`, `gclid`, YouTube/Spotify `si`, …) from links before they are saved to the clipboard history.
 </details>
 
 <details>
