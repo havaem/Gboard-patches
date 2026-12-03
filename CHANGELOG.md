@@ -1,3 +1,39 @@
+## [4.7.1](https://github.com/havaem/Gboard-patches/compare/v4.7.0...v4.7.1) (2026-12-03)
+
+### ✨ New Features
+
+* **Gboard:** new **Vietnamese Tone Style** patch: choose where the tone mark goes in words ending in oa, oe and uy, old style (hòa, thủy) or new style (hoà, thuỷ). Off by default; set it under **Patches → Keyboard Tools & Shortcuts → Vietnamese Tone Style**. Words with a final consonant, like hoàn, are the same in both styles and are left alone.
+* **Gboard / Text Expander:** shortcuts that start with the word you are typing show above the keyboard, with the start of their text. Tap one to expand it. Turn it off with **Suggest shortcuts while typing**.
+* **Gboard / Text Expander:** new **Export shortcuts** and **Import shortcuts** to back up shortcuts or move them to another phone. Imported shortcuts with the same name replace existing ones.
+* **Gboard / Custom Stickers:** give stickers **Tags**. When the word you type matches a tag, the sticker shows above the keyboard; tap it to send. Case and accents don't matter, so `cuoi` finds a sticker tagged `Cười`. Turn it off with **Suggest stickers while typing**.
+* **Gboard / Incognito mode:** new **Always incognito in these apps**: pick apps where incognito turns on by itself.
+* **Gboard:** new **More settings → Bug report** page saves one text file with the patch and Gboard versions, device, patched features, settings and recent Gboard logs. Text settings (shortcuts, scripts, addresses) are saved as their length only.
+* **Gboard / Snippets & Scripts:** two new script examples, **Gemini via HTTP** and **Claude via HTTP**, that rewrite text with your own API key.
+
+### 💄 Improvements
+
+* **Gboard / Text Expander:** adding or editing a shortcut happens in one dialog with both the shortcut and its text, buttons that insert `{date}`, `{time}`, `{clipboard}` and `{cursor}`, and **Delete**. Tap a shortcut to edit it right away, including renaming it.
+* **Gboard / Custom Stickers:** **Tags** is the first row when you tap a sticker, and opens a tag editor: each tag is a chip you tap to remove, type a tag and press Enter or a comma to add more, and tags you used before are one tap away under **Used before**.
+* **Gboard / Custom Stickers:** new **Tag stickers** page in each pack lists every sticker with its tags; tap one to edit them. Stickers with tags show a **#** on the grid.
+* Suggestions while typing cover Gboard's word suggestion strip in the strip's own color, show only while the word matches, and the **×** at the end hides them for that word so Gboard's suggestions come back.
+
+### ✨ Tính năng mới
+
+* **Gboard:** patch mới **Kiểu bỏ dấu tiếng Việt**: chọn vị trí dấu thanh trong các từ kết thúc bằng oa, oe, uy, kiểu cũ (hòa, thủy) hay kiểu mới (hoà, thuỷ). Mặc định tắt; chỉnh trong **Patches → Công cụ & Phím tắt bàn phím → Kiểu bỏ dấu tiếng Việt**. Từ có phụ âm cuối như hoàn thì hai kiểu giống nhau, nên không bị đổi.
+* **Gboard / Gõ tắt:** các phím tắt bắt đầu bằng từ đang gõ hiện phía trên bàn phím, kèm đoạn đầu nội dung. Chạm để mở rộng. Tắt bằng **Gợi ý phím tắt khi gõ**.
+* **Gboard / Gõ tắt:** thêm **Xuất phím tắt** và **Nhập phím tắt** để sao lưu hoặc chuyển sang máy khác. Phím tắt nhập vào trùng tên sẽ thay phím tắt cũ.
+* **Gboard / Sticker tùy chỉnh:** gắn **Thẻ** cho sticker. Khi từ bạn gõ khớp với thẻ, sticker hiện phía trên bàn phím; chạm để gửi. Không phân biệt hoa thường và dấu, nên gõ `cuoi` sẽ ra sticker có thẻ `Cười`. Tắt bằng **Gợi ý sticker khi gõ**.
+* **Gboard / Chế độ ẩn danh:** thêm **Luôn ẩn danh trong các app này**: chọn các app tự bật ẩn danh.
+* **Gboard:** trang mới **Cài đặt khác → Báo cáo lỗi** lưu một file văn bản gồm phiên bản patch và Gboard, thiết bị, các tính năng đã patch, cài đặt và log Gboard gần đây. Cài đặt dạng chữ (gõ tắt, script, địa chỉ) chỉ ghi độ dài.
+* **Gboard / Snippets & Scripts:** thêm hai ví dụ script **Gemini via HTTP** và **Claude via HTTP** để viết lại văn bản bằng API key của bạn.
+
+### 💄 Cải tiến
+
+* **Gboard / Gõ tắt:** thêm hoặc sửa phím tắt nằm trong một hộp thoại, có cả phím tắt lẫn nội dung, nút chèn `{date}`, `{time}`, `{clipboard}`, `{cursor}` và nút **Xoá**. Chạm vào phím tắt là sửa ngay, đổi tên được.
+* **Gboard / Sticker tùy chỉnh:** **Thẻ** là dòng đầu tiên khi chạm vào sticker, mở trình sửa thẻ: mỗi thẻ là một chip, chạm để xoá; gõ thẻ rồi nhấn Enter hoặc dấu phẩy để thêm; thẻ đã dùng trước đây nằm ở mục **Đã dùng trước đây**.
+* **Gboard / Sticker tùy chỉnh:** trang mới **Gắn thẻ sticker** trong mỗi gói liệt kê mọi sticker kèm thẻ; chạm để sửa. Sticker đã có thẻ có dấu **#** trên lưới.
+* Gợi ý khi gõ phủ kín dải gợi ý chữ của Gboard, cùng màu với dải đó, chỉ hiện khi từ đang gõ khớp, và nút **×** ở cuối ẩn gợi ý cho từ đó để gợi ý chữ của Gboard hiện lại.
+
 ## [4.7.1-dev.4](https://github.com/havaem/Gboard-patches/compare/v4.7.1-dev.3...v4.7.1-dev.4) (2026-12-03)
 
 ### 💄 Improvements
