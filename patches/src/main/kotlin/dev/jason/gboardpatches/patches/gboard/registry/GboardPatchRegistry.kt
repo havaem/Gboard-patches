@@ -352,8 +352,7 @@ val gboardShiftDeletePatch = gboardPublicResourcePatch(
 val gboardVietnameseToneStylePatch = gboardPublicResourcePatch(
     featureId = "vietnamese_tone_style",
     name = "Vietnamese Tone Style",
-    description = "選擇越南語 oa、oe、uy 的聲調位置（舊式 hòa 或新式 hoà）。
-" +
+    description = "選擇越南語 oa、oe、uy 的聲調位置（舊式 hòa 或新式 hoà）。\n" +
         "Choose where Vietnamese tone marks go in oa, oe and uy: old style hòa or new style hoà.",
     default = true,
 ) {

@@ -56,8 +56,7 @@ public class GboardCustomStickersStoreTest {
         List<String> stickers = GboardCustomStickersStore.findPack(context, pack.id).stickers;
 
         GboardCustomStickersStore.setTags(context, pack.id, List.of(stickers.get(1)),
-                " Cười ,, haha
-");
+                " Cười ,, haha\n");
         GboardCustomStickersStore.Pack saved = GboardCustomStickersStore.findPack(context, pack.id);
         assertEquals("Cười, haha", saved.tagsOf(stickers.get(1)));
         assertEquals("", saved.tagsOf(stickers.get(0)));
