@@ -166,6 +166,19 @@ public final class GboardClipboardSettingsFeature
                                                 .PREF_KEY_CLIPBOARD_CARD_PREVIEW_LIMIT_ENABLED,
                                         value)
                                 .apply()));
+                generalRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                        GboardSettingsText.get(context,
+                                R.string.gboard_patches_clipboard_strip_url_tracking_title),
+                        GboardSettingsText.get(context,
+                                R.string.gboard_patches_clipboard_strip_url_tracking_summary),
+                        clipboardEnabled,
+                        GboardClipboardSettings.readClipboardStripUrlTracking(preferences),
+                        value -> preferences.edit()
+                                .putBoolean(
+                                        GboardClipboardSettings
+                                                .PREF_KEY_CLIPBOARD_STRIP_URL_TRACKING,
+                                        value)
+                                .apply()));
 
                 appendSelectAllRows(generalRows, host, context, preferences, clipboardEnabled);
 
@@ -257,6 +270,25 @@ public final class GboardClipboardSettingsFeature
                     GboardClipboardSettings.readExcludePinned(preferences),
                     value -> preferences.edit()
                             .putBoolean(GboardClipboardSettings.PREF_KEY_EXCLUDE_PINNED, value)
+                            .apply()));
+        }
+        rows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_clipboard_search_toggle),
+                GboardSettingsText.get(context, R.string.gboard_clipboard_search_summary),
+                clipboardEnabled,
+                GboardClipboardSettings.readSearch(preferences),
+                value -> preferences.edit()
+                        .putBoolean(GboardClipboardSettings.PREF_KEY_SEARCH, value)
+                        .apply()));
+        if (GboardPatchesFeatureAvailability.hasFeature(
+                context, GboardPatchesFeatureAvailability.FEATURE_CUSTOM_STICKERS)) {
+            rows.add(new GboardPatchesSettingsContract.ToggleRow(
+                    GboardSettingsText.get(context, R.string.gboard_clipboard_sticker_toggle),
+                    GboardSettingsText.get(context, R.string.gboard_clipboard_sticker_summary),
+                    clipboardEnabled,
+                    GboardClipboardSettings.readSaveStickers(preferences),
+                    value -> preferences.edit()
+                            .putBoolean(GboardClipboardSettings.PREF_KEY_SAVE_STICKERS, value)
                             .apply()));
         }
     }

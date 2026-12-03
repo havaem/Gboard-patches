@@ -11,6 +11,8 @@ public final class GboardClipboardSettings {
     public static final int MAX_COUNT_TEN = 10;
     public static final int MAX_COUNT_ONE_HUNDRED = 100;
     public static final int INFINITE_MAX_COUNT = -1;
+    public static final int CLIPBOARD_COLUMN_COUNT_MIN = 1;
+    public static final int CLIPBOARD_COLUMN_COUNT_MAX = 10;
     public static final int CLIPBOARD_COLUMN_COUNT_ONE = 1;
     public static final int CLIPBOARD_COLUMN_COUNT_TWO = 2;
     public static final int CLIPBOARD_COLUMN_COUNT_THREE = 3;
@@ -25,6 +27,8 @@ public final class GboardClipboardSettings {
 
     static final String PREF_KEY_SELECT_ALL = "pref_clipboard_select_unpinned_enabled";
     static final String PREF_KEY_EXCLUDE_PINNED = "pref_clipboard_exclude_pinned";
+    static final String PREF_KEY_SEARCH = "pref_clipboard_search_enabled";
+    static final String PREF_KEY_SAVE_STICKERS = "pref_clipboard_save_stickers_enabled";
 
     public static final String PREF_KEY_CLIPBOARD_ENABLED = "pref_clipboard_enabled";
     public static final String PREF_KEY_CLIPBOARD_SHOW_COUNTDOWN =
@@ -37,6 +41,8 @@ public final class GboardClipboardSettings {
             "pref_clipboard_show_sensitive_content";
     public static final String PREF_KEY_CLIPBOARD_CARD_PREVIEW_LIMIT_ENABLED =
             "pref_clipboard_card_preview_limit_enabled";
+    public static final String PREF_KEY_CLIPBOARD_STRIP_URL_TRACKING =
+            "pref_clipboard_strip_url_tracking";
     public static final String PREF_KEY_CLIPBOARD_ORDER_INDEX_MODE =
             "pref_clipboard_order_index_mode";
     public static final String PREF_KEY_CLIPBOARD_COLUMN_COUNT =
@@ -58,6 +64,7 @@ public final class GboardClipboardSettings {
     public static final boolean DEFAULT_CLIPBOARD_SHOW_ORDER_INDEX = true;
     public static final boolean DEFAULT_CLIPBOARD_SHOW_SENSITIVE_CONTENT = false;
     public static final boolean DEFAULT_CLIPBOARD_CARD_PREVIEW_LIMIT_ENABLED = false;
+    public static final boolean DEFAULT_CLIPBOARD_STRIP_URL_TRACKING = false;
     public static final String DEFAULT_CLIPBOARD_ORDER_INDEX_MODE =
             CLIPBOARD_ORDER_INDEX_MODE_NEWEST_FIRST;
     public static final int DEFAULT_CLIPBOARD_COLUMN_COUNT = CLIPBOARD_COLUMN_COUNT_TWO;
@@ -149,6 +156,14 @@ public final class GboardClipboardSettings {
         return readBooleanPreference(preferences, PREF_KEY_EXCLUDE_PINNED, false);
     }
 
+    static boolean readSearch(SharedPreferences preferences) {
+        return readBooleanPreference(preferences, PREF_KEY_SEARCH, true);
+    }
+
+    static boolean readSaveStickers(SharedPreferences preferences) {
+        return readBooleanPreference(preferences, PREF_KEY_SAVE_STICKERS, true);
+    }
+
     public static boolean readClipboardEnabled(SharedPreferences preferences) {
         return readBooleanPreference(preferences, PREF_KEY_CLIPBOARD_ENABLED,
                 DEFAULT_CLIPBOARD_ENABLED);
@@ -199,6 +214,11 @@ public final class GboardClipboardSettings {
                 preferences,
                 PREF_KEY_CLIPBOARD_SHOW_SENSITIVE_CONTENT,
                 DEFAULT_CLIPBOARD_SHOW_SENSITIVE_CONTENT);
+    }
+
+    public static boolean readClipboardStripUrlTracking(SharedPreferences preferences) {
+        return readBooleanPreference(preferences, PREF_KEY_CLIPBOARD_STRIP_URL_TRACKING,
+                DEFAULT_CLIPBOARD_STRIP_URL_TRACKING);
     }
 
     public static boolean readClipboardCardPreviewLimitEnabled(Context context) {
@@ -672,9 +692,7 @@ public final class GboardClipboardSettings {
     }
 
     private static int sanitizeClipboardColumnCount(int value) {
-        if (value == CLIPBOARD_COLUMN_COUNT_ONE
-                || value == CLIPBOARD_COLUMN_COUNT_TWO
-                || value == CLIPBOARD_COLUMN_COUNT_THREE) {
+        if (value >= CLIPBOARD_COLUMN_COUNT_MIN && value <= CLIPBOARD_COLUMN_COUNT_MAX) {
             return value;
         }
         return DEFAULT_CLIPBOARD_COLUMN_COUNT;

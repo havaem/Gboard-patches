@@ -31,6 +31,7 @@ import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboard
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardItemBindPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardLoaderPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardPrunePatch
+import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardUrlCleanerPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboardcontentlimit.gboardClipboardContentLimitFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboardcontentlimit.gboardClipboardContentLimitFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.closeproactivesuggestions.gboardCloseProactiveSuggestionsFeatureMarkerPatch
@@ -63,6 +64,8 @@ import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardKeySha
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardKeyShapeSelectionFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.lanftp.gboardLanFtpFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.lanftp.gboardLanFtpManifestPatch
+import dev.jason.gboardpatches.patches.gboard.features.hidelongpressaccents.gboardHideLongPressAccentsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.hidelongpressaccents.gboardHideLongPressAccentsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.latinglobe.gboardLatinGlobeKeyIgnoreIntervalBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.latinglobe.gboardLatinGlobeKeyIgnoreIntervalFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardLongPressQuickActionsFeatureMarkerPatch
@@ -90,9 +93,14 @@ import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbol
 import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.shiftdelete.gboardShiftDeleteBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.shiftdelete.gboardShiftDeleteFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.textexpander.gboardTextExpanderBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.textexpander.gboardTextExpanderFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowSwipeFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesExtensionCarrierPatch
@@ -178,6 +186,23 @@ val gboardEnglishQwertySlideUppercaseTogglePatch = gboardPublicResourcePatch(
         gboardAboutPageResourcePatch,
         gboardPatchesSettingsPatch,
         gboardEnglishUppercaseToggleFeatureMarkerPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardHideLongPressAccentsPatch = gboardPublicResourcePatch(
+    featureId = "hide_long_press_accents",
+    name = "Hide Long-Press Accents",
+    description = "在拉丁字母長按彈窗中隱藏重音字母，保留符號與長按編輯快捷鍵\n" +
+        "Hide accented Latin letter variants in long-press popups while keeping symbols and editing shortcuts.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardHideLongPressAccentsFeatureMarkerPatch,
+        gboardHideLongPressAccentsSoftKeyPatch,
     )
 }
 
@@ -317,6 +342,23 @@ val gboardShiftDeletePatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardShiftDeleteFeatureMarkerPatch,
         gboardShiftDeleteBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardTextExpanderPatch = gboardPublicResourcePatch(
+    featureId = "text_expander",
+    name = "Text Expander",
+    description = "輸入縮寫後按空白鍵，自動換成預先設定的長文字。\n" +
+        "Type a shortcut and press Space to replace it with longer text you set up.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardTextExpanderFeatureMarkerPatch,
+        gboardTextExpanderBytecodePatch,
     )
 }
 
@@ -570,8 +612,9 @@ val gboardCustomSymbolsPatch = gboardPublicResourcePatch(
 @Suppress("unused")
 val gboardCustomTopRowSwipePatch = gboardPublicResourcePatch(
     featureId = "swipeable_custom_top_row",
-    name = "Swipeable Custom Top Row",
-    description = "滑動鍵盤第一排，在原生列與可自訂文字/JavaScript 列之間切換\nSwipe the keyboard top row to switch between the stock row and a customizable text/JavaScript row.",
+    name = "Snippets & Scripts",
+    description = "透過工具列懸浮面板輸入常用文字片段或執行 JavaScript 腳本\n" +
+        "Insert saved text snippets or run JavaScript scripts from the toolbar floating panel.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -579,6 +622,26 @@ val gboardCustomTopRowSwipePatch = gboardPublicResourcePatch(
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardTopRowSwipeFeatureMarkerPatch,
+        gboardTopRowPanelLifecyclePatch,
+        gboardAccessPointContributions1803Patch,
+    )
+}
+
+@Suppress("unused")
+val gboardSecondToolbarRowPatch = gboardPublicResourcePatch(
+    featureId = "second_toolbar_row",
+    name = "Second Toolbar Row",
+    description = "新增常駐的第二排 Gboard 工具列按鈕，打字出現候選字時也不會消失\n" +
+        "Keep a persistent second row of Gboard toolbar buttons visible even while typing.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSecondToolbarFeatureMarkerPatch,
+        gboardSecondToolbarLifecyclePatch,
+        gboardAccessPointContributions1803Patch,
     )
 }
 
@@ -651,7 +714,7 @@ val gboardSymbolsFooterOrderPatch = gboardPublicResourcePatch(
 val gboardClipboardEnhancementsPatch = gboardPublicResourcePatch(
     featureId = "clipboard_enhancements",
     name = "Clipboard Enhancements",
-    description = "增強剪貼簿的保留時間、數量上限、預覽行數、倒數/建立時間、順序編號與欄數\nEnhance clipboard retention time, item count limit, preview lines, countdown/creation time labels, order index, and column count.",
+    description = "增強剪貼簿的保留時間、數量上限、預覽行數、倒數/建立時間、順序編號與欄數，並移除連結中的追蹤參數\nEnhance clipboard retention time, item count limit, preview lines, countdown/creation time labels, order index, and column count, and remove tracking parameters from copied links.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -665,7 +728,8 @@ val gboardClipboardEnhancementsPatch = gboardPublicResourcePatch(
         gboardClipboardColumnCountPatch,
         gboardClipboardAdapterTrimPatch,
         gboardClipboardItemBindPatch,
-        gboardClipboardSelectAllPatch
+        gboardClipboardSelectAllPatch,
+        gboardClipboardUrlCleanerPatch,
     )
 }
 
@@ -936,9 +1000,10 @@ val gboardSignatureBypassPatch = gboardPublicResourcePatch(
 }
 
 object GboardPublishedPatchCatalog {
-    val morpheRegistrations: Set<Patch<*>> = linkedSetOf(
+    val morpheRegistrations: Set<Patch> = linkedSetOf(
         gboardZhuyinSlideInputPatch,
         gboardEnglishQwertySlideUppercaseTogglePatch,
+        gboardHideLongPressAccentsPatch,
         gboardLongPressQuickActionsPatch,
         gboardSpacebarLogoPatch,
         gboardManualIncognitoModePatch,
@@ -947,6 +1012,7 @@ object GboardPublishedPatchCatalog {
         gboardSimpleCalculatorPatch,
         gboardSwipeDismissPatch,
         gboardShiftDeletePatch,
+        gboardTextExpanderPatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
         gboardEmojiSizePatch,
@@ -963,6 +1029,7 @@ object GboardPublishedPatchCatalog {
         gboardZhuyinQuickTraditionalSimplifiedTogglePatch,
         gboardCustomSymbolsPatch,
         gboardCustomTopRowSwipePatch,
+        gboardSecondToolbarRowPatch,
         gboardBackupRestorePatch,
         gboardDeveloperOptionsPatch,
         gboardSymbolsFooterOrderPatch,
