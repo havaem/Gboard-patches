@@ -1207,7 +1207,7 @@
     <string name="gboard_patches_custom_stickers_save">Lưu</string>
     <string name="gboard_patches_custom_stickers_saved">Đã lưu %1$d sticker.</string>
     <string name="gboard_patches_custom_stickers_save_partial">Đã lưu %1$d, %2$d sticker không lưu được.</string>
-    <string name="gboard_patches_custom_stickers_grid_hint">Chạm để sửa, giữ rồi kéo để đổi chỗ. Sticker có nhãn Ảnh sẽ được Messenger gửi như ảnh thường.</string>
+    <string name="gboard_patches_custom_stickers_grid_hint">Chạm để sửa, giữ rồi kéo để đổi chỗ.</string>
     <string name="gboard_patches_custom_stickers_pack_list_hint">Giữ rồi kéo một gói để đổi thứ tự.</string>
     <string name="gboard_patches_custom_stickers_import_pack">Nhập gói</string>
     <string name="gboard_patches_custom_stickers_import_pack_summary">File .zip chứa sticker hoặc file .wastickers của WhatsApp.</string>

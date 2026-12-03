@@ -1,3 +1,15 @@
+## [4.7.0-dev.5](https://github.com/havaem/Gboard-patches/compare/v4.6.0-dev.7...v4.7.0-dev.5) (2026-12-03)
+
+### 💄 Improvements
+
+* **Gboard / Custom Stickers:** shorter Vietnamese hint above the sticker grid.
+* Dev builds now continue from **4.7.0**, so Morphe offers them as updates again to anyone on 4.6.0.
+
+### 💄 Cải tiến
+
+* **Gboard / Custom Stickers:** gợi ý tiếng Việt phía trên lưới sticker ngắn gọn hơn.
+* Bản dev giờ tiếp tục từ **4.7.0**, nên Morphe lại báo cập nhật cho người đang dùng 4.6.0.
+
 ## [4.6.0-dev.7](https://github.com/havaem/Gboard-patches/compare/v4.6.0-dev.6...v4.6.0-dev.7) (2026-12-03)
 
 ### 💄 Improvements
