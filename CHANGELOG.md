@@ -1,3 +1,13 @@
+## [4.6.0-dev.7](https://github.com/havaem/Gboard-patches/compare/v4.6.0-dev.6...v4.6.0-dev.7) (2026-12-03)
+
+### 💄 Improvements
+
+* **Gboard / Custom Stickers:** shorter, clearer descriptions and hints in the sticker settings; the redundant summary under **Show in keyboard** is gone.
+
+### 💄 Cải tiến
+
+* **Gboard / Custom Stickers:** mô tả và gợi ý trong phần cài đặt sticker ngắn gọn, rõ ràng hơn; bỏ dòng mô tả thừa dưới **Hiện trên bàn phím**.
+
 ## [4.6.0-dev.6](https://github.com/havaem/Gboard-patches/compare/v4.6.0-dev.5...v4.6.0-dev.6) (2026-12-03)
 
 ### ✨ New Features
