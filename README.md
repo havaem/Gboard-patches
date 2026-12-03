@@ -27,6 +27,7 @@ Make your own sticker packs from your own images. They show up in Gboard's Stick
 - Export a pack as a ZIP, or **Export all packs** into one ZIP as a backup.
 - Import those ZIPs back, WhatsApp `.wastickers` files, or just a ZIP full of images.
 - Got an image in the clipboard? Select it in edit mode and tap the image button to drop it into a pack.
+- Give stickers **Tags**, like `cười, haha`. Type a matching word and the sticker shows up above the keyboard; tap it to send. Case and accents don't matter.
 
 Heads-up: Messenger only treats images with a transparent background as stickers. Anything else gets sent as a photo, so use Remove background or Outline on photos.
 
@@ -35,6 +36,12 @@ Heads-up: Messenger only treats images with a transparent background as stickers
 Type a shortcut like `;addr`, hit Space, and it turns into your full address. Shortcuts live in **Patches → Keyboard tools → Text Expander**.
 
 You can put `{date}`, `{time}` and `{clipboard}` in the text, and `{cursor}` to say where the cursor ends up. It never fires in password fields, and only the on-screen Space key triggers it.
+
+While you type, shortcuts that start with your word show up above the keyboard, so you can tap one instead of remembering it exactly.
+
+### Vietnamese Tone Style
+
+Pick where the tone mark goes in words ending in oa, oe and uy: old style `hòa`, `thủy` or new style `hoà`, `thuỷ`. Gboard's own output is kept until you pick one under **Patches → Keyboard Tools & Shortcuts → Vietnamese Tone Style**.
 
 ### Clipboard search
 
@@ -45,6 +52,9 @@ Want only one kind of clip? Add `#link`, `#image` or `#text`, e.g. `#link github
 ### Other differences
 
 - The app is named **GboardHavaem** by default.
+- **Incognito mode** can turn itself on in apps you choose (**Always incognito in these apps**).
+- **More settings → Bug report** saves versions, patched features, settings and recent logs in one text file to attach to an issue. Text settings are saved as their length only.
+- **Snippets & Scripts** has two more examples that rewrite text with Gemini or Claude using your own API key.
 
 <details>
 <summary><b>Patches from the original project</b></summary>

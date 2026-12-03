@@ -1,3 +1,23 @@
+## [4.7.0-dev.1](https://github.com/havaem/Gboard-patches/compare/v4.7.0...v4.7.0-dev.1) (2026-12-03)
+
+### ✨ New Features
+
+* **Gboard:** new **Vietnamese Tone Style** patch: choose where the tone mark goes in words ending in oa, oe and uy, old style (hòa, thủy) or new style (hoà, thuỷ). Off by default; set it under **Patches → Keyboard Tools & Shortcuts → Vietnamese Tone Style**. Words with a final consonant, like hoàn, are the same in both styles and are left alone.
+* **Gboard / Text Expander:** shortcuts that start with the word you are typing now show above the keyboard. Tap one to expand it. Turn it off with **Suggest shortcuts while typing**.
+* **Gboard / Custom Stickers:** give stickers **Tags** (select stickers, then **Tags**). When the word you type matches a tag, the sticker shows above the keyboard; tap it to send. Case and accents don't matter, so `cuoi` finds a sticker tagged `Cười`. Turn it off with **Suggest stickers while typing**.
+* **Gboard / Incognito mode:** new **Always incognito in these apps**: pick apps where incognito turns on by itself.
+* **Gboard:** new **More settings → Bug report** page saves one text file with the patch and Gboard versions, device, patched features, settings and recent Gboard logs. Text settings (shortcuts, scripts, addresses) are saved as their length only.
+* **Gboard / Snippets & Scripts:** two new script examples, **Gemini via HTTP** and **Claude via HTTP**, that rewrite text with your own API key.
+
+### ✨ Tính năng mới
+
+* **Gboard:** patch mới **Kiểu bỏ dấu tiếng Việt**: chọn vị trí dấu thanh trong các từ kết thúc bằng oa, oe, uy, kiểu cũ (hòa, thủy) hay kiểu mới (hoà, thuỷ). Mặc định tắt; chỉnh trong **Patches → Công cụ & Phím tắt bàn phím → Kiểu bỏ dấu tiếng Việt**. Từ có phụ âm cuối như hoàn thì hai kiểu giống nhau, nên không bị đổi.
+* **Gboard / Gõ tắt:** các phím tắt bắt đầu bằng từ đang gõ giờ hiện phía trên bàn phím. Chạm để mở rộng. Tắt bằng **Gợi ý phím tắt khi gõ**.
+* **Gboard / Sticker tùy chỉnh:** gắn **Thẻ** cho sticker (chọn sticker rồi bấm **Thẻ**). Khi từ bạn gõ khớp với thẻ, sticker hiện phía trên bàn phím; chạm để gửi. Không phân biệt hoa thường và dấu, nên gõ `cuoi` sẽ ra sticker có thẻ `Cười`. Tắt bằng **Gợi ý sticker khi gõ**.
+* **Gboard / Chế độ ẩn danh:** thêm **Luôn ẩn danh trong các app này**: chọn các app tự bật ẩn danh.
+* **Gboard:** trang mới **Cài đặt khác → Báo cáo lỗi** lưu một file văn bản gồm phiên bản patch và Gboard, thiết bị, các tính năng đã patch, cài đặt và log Gboard gần đây. Cài đặt dạng chữ (gõ tắt, script, địa chỉ) chỉ ghi độ dài.
+* **Gboard / Snippets & Scripts:** thêm hai ví dụ script **Gemini via HTTP** và **Claude via HTTP** để viết lại văn bản bằng API key của bạn.
+
 ## [4.7.0-dev.5](https://github.com/havaem/Gboard-patches/compare/v4.6.0-dev.7...v4.7.0-dev.5) (2026-12-03)
 
 ### 💄 Improvements
