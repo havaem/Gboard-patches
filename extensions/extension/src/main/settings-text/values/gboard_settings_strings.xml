@@ -1179,7 +1179,7 @@
     <string name="gboard_patches_custom_stickers_create">Create sticker pack</string>
     <string name="gboard_patches_custom_stickers_name_hint">Pack name</string>
     <string name="gboard_patches_custom_stickers_usage_title">How to use</string>
-    <string name="gboard_patches_custom_stickers_usage_summary">Your packs appear first in Gboard's Stickers tab. If one is missing, turn on Show in keyboard in that pack.</string>
+    <string name="gboard_patches_custom_stickers_usage_summary">Your packs appear first in Gboard\'s Stickers tab. If one is missing, turn on Show in keyboard in that pack.</string>
     <string name="gboard_patches_custom_stickers_section_stickers">Stickers</string>
     <string name="gboard_patches_custom_stickers_empty_summary">Create a pack, then add some images.</string>
     <string name="gboard_patches_custom_stickers_pack_empty_summary">Empty, hidden in the keyboard</string>
