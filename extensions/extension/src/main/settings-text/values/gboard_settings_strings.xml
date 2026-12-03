@@ -251,7 +251,7 @@
     <string name="gboard_patches_top_row_js_guide_limits_summary">Slots are clamped by global timeout, response, memory, and stack limits; syntax and runtime errors fail only that run.</string>
     <string name="gboard_patches_top_row_js_guide_limits_dialog_message">Runtime limits:\n- slot timeoutMs input must stay within 0..global timeoutMaxMs; after sanitize the runtime minimum is 1 ms\n- response body limit, memory limit, and max stack come from JavaScript Runtime Limits\n\nDefaults:\n- timeoutMaxMs: 30000 ms\n- response body: 1 MiB\n- memory: 8 MiB\n- max stack: 512 KiB\n\nSyntax errors, runtime errors, timeouts, HTTP failures, oversized responses, and InputConnection changes fail closed for the current run only. They do not disable the whole Snippets &amp; Scripts feature.</string>
     <string name="gboard_patches_top_row_js_guide_examples_title">Examples</string>
-    <string name="gboard_patches_top_row_js_guide_examples_summary">Browse and copy or apply 14 ready-to-use scripts covering basics, Host APIs, HTTP requests, and utilities.</string>
+    <string name="gboard_patches_top_row_js_guide_examples_summary">Browse and copy or apply 16 ready-to-use scripts covering basics, Host APIs, HTTP requests, and utilities.</string>
     <string name="gboard_patches_top_row_js_guide_docs_title">QuickJS-NG Documentation</string>
     <string name="gboard_patches_top_row_js_guide_docs_summary">Open quickjs-ng.github.io/quickjs to browse built-in JavaScript APIs (QuickJS-NG v0.18.0, including btoa/atob and standard ES features).</string>
     <string name="gboard_patches_top_row_js_guide_examples_dialog_title">JavaScript Examples</string>
@@ -356,6 +356,10 @@
     <string name="gboard_patches_top_row_js_example_scratchpad_summary">Saves input into persistent storage when text is provided, or pastes the saved note when input is empty.</string>
     <string name="gboard_patches_top_row_js_example_webhook_post_title">Send Webhook (httpPost)</string>
     <string name="gboard_patches_top_row_js_example_webhook_post_summary">Posts input (or clipboard text if input is empty) as JSON via httpPost() without modifying the editor.</string>
+    <string name="gboard_patches_top_row_js_example_gemini_title">Gemini via HTTP</string>
+    <string name="gboard_patches_top_row_js_example_gemini_summary">Rewrites the input with Gemini using your own API key. Change the instruction to translate or fix grammar.</string>
+    <string name="gboard_patches_top_row_js_example_claude_title">Claude via HTTP</string>
+    <string name="gboard_patches_top_row_js_example_claude_summary">Rewrites the input with Claude (claude-opus-5-5) using your own Anthropic API key. Change the instruction to translate or fix grammar.</string>
     <string name="gboard_patches_latin_globe_title">English Globe Key Ignore Delay</string>
     <string name="gboard_patches_latin_globe_summary">On the English keyboard, you cannot switch keyboards with the globe key immediately after typing letters. The stock delay is 500ms.</string>
     <string name="gboard_patches_latin_globe_header_summary">On the English keyboard, you cannot switch keyboards with the globe key immediately after typing letters. The stock delay is %1$dms.</string>

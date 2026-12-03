@@ -251,7 +251,7 @@
     <string name="gboard_patches_top_row_js_guide_limits_summary">slot 會受全域 timeout、response、memory、stack 限制，syntax 與 runtime error 只會讓該次執行失敗。</string>
     <string name="gboard_patches_top_row_js_guide_limits_dialog_message">執行限制：\n- slot 的 timeoutMs 輸入值只能在 0..全域 timeoutMaxMs 內；sanitize 後的執行期最小值仍是 1 ms\n- response body limit、memory limit、max stack 都來自 JavaScript Runtime Limits\n\n預設值：\n- timeoutMaxMs：30000 ms\n- response body：1 MiB\n- memory：8 MiB\n- max stack：512 KiB\n\nsyntax error、runtime error、timeout、HTTP 失敗、response 過大，以及 commit 前 InputConnection 改變，都只會讓當次執行 fail closed，不會把整個常用片段與腳本功能停掉。</string>
     <string name="gboard_patches_top_row_js_guide_examples_title">範例</string>
-    <string name="gboard_patches_top_row_js_guide_examples_summary">瀏覽並複製或套用 14 個實用腳本，涵蓋入門、Host APIs、網路請求與工具範例。</string>
+    <string name="gboard_patches_top_row_js_guide_examples_summary">瀏覽並複製或套用 16 個實用腳本，涵蓋入門、Host APIs、網路請求與工具範例。</string>
     <string name="gboard_patches_top_row_js_guide_docs_title">QuickJS-NG 官方文件</string>
     <string name="gboard_patches_top_row_js_guide_docs_summary">開啟 quickjs-ng.github.io/quickjs 查看內建 JavaScript 函式與語法支援（QuickJS-NG v0.18.0，含 btoa/atob 與標準 ES 功能）。</string>
     <string name="gboard_patches_top_row_js_guide_examples_dialog_title">JavaScript 範例</string>
@@ -356,6 +356,10 @@
     <string name="gboard_patches_top_row_js_example_scratchpad_summary">有輸入內容時存入持久化 storage；輸入為空時自動貼出上次儲存的筆記。</string>
     <string name="gboard_patches_top_row_js_example_webhook_post_title">Webhook POST 傳送</string>
     <string name="gboard_patches_top_row_js_example_webhook_post_summary">使用 httpPost() 將輸入文字（或剪貼簿內容）以 JSON 送到 Webhook，且不改動輸入框。</string>
+    <string name="gboard_patches_top_row_js_example_gemini_title">使用 HTTP 打 Gemini</string>
+    <string name="gboard_patches_top_row_js_example_gemini_summary">用你自己的 API 金鑰透過 Gemini 改寫輸入文字。修改指令即可翻譯或修正文法。</string>
+    <string name="gboard_patches_top_row_js_example_claude_title">使用 HTTP 打 Claude</string>
+    <string name="gboard_patches_top_row_js_example_claude_summary">用你自己的 Anthropic API 金鑰透過 Claude（claude-opus-5-5）改寫輸入文字。修改指令即可翻譯或修正文法。</string>
     <string name="gboard_patches_latin_globe_title">英文地球鍵忽略時間</string>
     <string name="gboard_patches_latin_globe_summary">在英文鍵盤中，輸入字母後無法馬上按地球鍵切換鍵盤。官方預設的忽略時間是 500ms。</string>
     <string name="gboard_patches_latin_globe_header_summary">在英文鍵盤中，輸入字母後無法馬上按地球鍵切換鍵盤。官方預設的忽略時間是 %1$dms。</string>

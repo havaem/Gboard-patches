@@ -250,7 +250,7 @@
     <string name="gboard_patches_top_row_js_guide_limits_summary">Các ô bị giới hạn bởi thời gian chờ, phản hồi, bộ nhớ và ngăn xếp toàn cục; lỗi cú pháp và thực thi chỉ làm thất bại lần chạy đó.</string>
     <string name="gboard_patches_top_row_js_guide_limits_dialog_message">Giới hạn thực thi:\n- giá trị timeoutMs của ô phải nằm trong 0..timeoutMaxMs toàn cục; sau khi chuẩn hóa, mức tối thiểu khi chạy là 1 ms\n- giới hạn nội dung phản hồi, giới hạn bộ nhớ và ngăn xếp tối đa lấy từ Giới hạn thực thi JavaScript\n\nMặc định:\n- timeoutMaxMs: 30000 ms\n- nội dung phản hồi: 1 MiB\n- bộ nhớ: 8 MiB\n- ngăn xếp tối đa: 512 KiB\n\nLỗi cú pháp, lỗi thực thi, hết thời gian chờ, lỗi HTTP, phản hồi quá lớn và thay đổi InputConnection chỉ hủy an toàn riêng lần chạy hiện tại, không vô hiệu hóa toàn bộ tính năng Đoạn văn &amp; Kịch bản.</string>
     <string name="gboard_patches_top_row_js_guide_examples_title">Ví dụ</string>
-    <string name="gboard_patches_top_row_js_guide_examples_summary">Duyệt và sao chép hoặc áp dụng 14 tập lệnh sẵn dùng gồm cơ bản, Host APIs, yêu cầu HTTP và tiện ích.</string>
+    <string name="gboard_patches_top_row_js_guide_examples_summary">Duyệt và sao chép hoặc áp dụng 16 tập lệnh sẵn dùng gồm cơ bản, Host APIs, yêu cầu HTTP và tiện ích.</string>
     <string name="gboard_patches_top_row_js_guide_docs_title">Tài liệu QuickJS-NG</string>
     <string name="gboard_patches_top_row_js_guide_docs_summary">Mở quickjs-ng.github.io/quickjs để xem các API JavaScript tích hợp sẵn (QuickJS-NG v0.18.0, gồm btoa/atob và các tính năng ES tiêu chuẩn).</string>
     <string name="gboard_patches_top_row_js_guide_examples_dialog_title">Ví dụ JavaScript</string>
@@ -355,6 +355,10 @@
     <string name="gboard_patches_top_row_js_example_scratchpad_summary">Lưu đầu vào vào storage khi có văn bản, hoặc dán ghi chú đã lưu khi đầu vào trống.</string>
     <string name="gboard_patches_top_row_js_example_webhook_post_title">Gửi Webhook (httpPost)</string>
     <string name="gboard_patches_top_row_js_example_webhook_post_summary">Gửi đầu vào (hoặc khay nhớ tạm nếu trống) dưới dạng JSON qua httpPost() mà không đổi nội dung ô nhập.</string>
+    <string name="gboard_patches_top_row_js_example_gemini_title">Gọi Gemini qua HTTP</string>
+    <string name="gboard_patches_top_row_js_example_gemini_summary">Viết lại đầu vào bằng Gemini với API key của bạn. Đổi câu lệnh để dịch hoặc sửa ngữ pháp.</string>
+    <string name="gboard_patches_top_row_js_example_claude_title">Gọi Claude qua HTTP</string>
+    <string name="gboard_patches_top_row_js_example_claude_summary">Viết lại đầu vào bằng Claude (claude-opus-5-5) với API key Anthropic của bạn. Đổi câu lệnh để dịch hoặc sửa ngữ pháp.</string>
     <string name="gboard_patches_latin_globe_title">Độ trễ bỏ qua phím quả cầu tiếng Anh</string>
     <string name="gboard_patches_latin_globe_summary">Trên bàn phím tiếng Anh, bạn không thể chuyển bàn phím bằng phím quả cầu ngay sau khi gõ chữ. Độ trễ gốc là 500ms.</string>
     <string name="gboard_patches_latin_globe_header_summary">Trên bàn phím tiếng Anh, bạn không thể chuyển bàn phím bằng phím quả cầu ngay sau khi gõ chữ. Độ trễ gốc là %1$dms.</string>

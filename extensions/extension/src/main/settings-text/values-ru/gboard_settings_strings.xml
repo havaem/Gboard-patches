@@ -253,7 +253,7 @@
     <string name="gboard_patches_top_row_js_guide_limits_summary">Слоты ограничены глобальными лимитами таймаута, ответа, памяти и стека; ошибки синтаксиса и выполнения прерывают только текущий запуск.</string>
     <string name="gboard_patches_top_row_js_guide_limits_dialog_message">Ограничения выполнения:\n- значение timeoutMs слота должно быть в пределах 0..глобальный timeoutMaxMs; после проверки минимум во время выполнения составляет 1 мс\n- лимит тела ответа, лимит памяти и максимальный стек берутся из «Ограничений выполнения JavaScript»\n\nЗначения по умолчанию:\n- timeoutMaxMs: 30000 мс\n- тело ответа: 1 МиБ\n- память: 8 МиБ\n- макс. стек: 512 КиБ\n\nОшибки синтаксиса, ошибки выполнения, таймауты, сбои HTTP, слишком большие ответы и смена InputConnection приводят к безопасному отказу только для текущего запуска и не отключают всю функцию «Фрагменты и скрипты».</string>
     <string name="gboard_patches_top_row_js_guide_examples_title">Примеры</string>
-    <string name="gboard_patches_top_row_js_guide_examples_summary">Просмотр, копирование и применение 14 готовых скриптов: основы, Host APIs, HTTP-запросы и утилиты.</string>
+    <string name="gboard_patches_top_row_js_guide_examples_summary">Просмотр, копирование и применение 16 готовых скриптов: основы, Host APIs, HTTP-запросы и утилиты.</string>
     <string name="gboard_patches_top_row_js_guide_docs_title">Документация QuickJS-NG</string>
     <string name="gboard_patches_top_row_js_guide_docs_summary">Открыть quickjs-ng.github.io/quickjs для просмотра встроенных API JavaScript (QuickJS-NG v0.18.0, включая btoa/atob и стандартные возможности ES).</string>
     <string name="gboard_patches_top_row_js_guide_examples_dialog_title">Примеры JavaScript</string>
