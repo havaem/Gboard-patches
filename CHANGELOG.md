@@ -1,3 +1,13 @@
+## [4.7.1-dev.1](https://github.com/havaem/Gboard-patches/compare/v4.7.0-dev.7...v4.7.1-dev.1) (2026-12-03)
+
+### 💄 Improvements
+
+* Dev builds now use **4.7.1-dev.N**, so Morphe offers them as updates to anyone on 4.7.0.
+
+### 💄 Cải tiến
+
+* Bản dev giờ dùng **4.7.1-dev.N**, nên Morphe báo cập nhật cho người đang dùng 4.7.0.
+
 ## [4.7.0-dev.7](https://github.com/havaem/Gboard-patches/compare/v4.7.0-dev.6...v4.7.0-dev.7) (2026-12-03)
 
 ### 📝 Documentation
