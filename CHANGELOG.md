@@ -1,4 +1,4 @@
-## Unreleased
+## [4.6.0-dev.6](https://github.com/havaem/Gboard-patches/compare/v4.6.0-dev.5...v4.6.0-dev.6) (2026-12-03)
 
 ### ✨ New Features
 
