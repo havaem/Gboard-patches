@@ -1,3 +1,13 @@
+## [4.7.1-dev.3](https://github.com/havaem/Gboard-patches/compare/v4.7.1-dev.2...v4.7.1-dev.3) (2026-12-03)
+
+### 💄 Improvements
+
+* **Gboard / Custom Stickers:** **Tags** opens a tag editor: each tag is a chip you tap to remove, type a tag and press Enter or a comma to add more, and tags you used before (in any pack, most used first) are one tap away under **Used before**.
+
+### 💄 Cải tiến
+
+* **Gboard / Sticker tùy chỉnh:** **Thẻ** mở trình sửa thẻ mới: mỗi thẻ là một chip, chạm để xoá; gõ thẻ rồi nhấn Enter hoặc dấu phẩy để thêm nhiều thẻ; các thẻ đã dùng trước đây (ở mọi gói, dùng nhiều nhất xếp trước) nằm ở mục **Đã dùng trước đây**, chạm một lần là thêm.
+
 ## [4.7.1-dev.2](https://github.com/havaem/Gboard-patches/compare/v4.7.1-dev.1...v4.7.1-dev.2) (2026-12-03)
 
 ### 🐛 Bug Fixes

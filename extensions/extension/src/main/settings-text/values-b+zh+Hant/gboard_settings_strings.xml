@@ -1239,7 +1239,9 @@
     <string name="gboard_patches_custom_stickers_suggestions_summary">輸入的字詞符合貼圖標籤時，貼圖會顯示在鍵盤上方，輕觸即可傳送。</string>
     <string name="gboard_patches_custom_stickers_tags">標籤</string>
     <string name="gboard_patches_custom_stickers_tags_summary">輸入時會建議這些貼圖的字詞</string>
-    <string name="gboard_patches_custom_stickers_tags_hint">以逗號分隔：笑, 哈哈</string>
+    <string name="gboard_patches_custom_stickers_tags_hint">輸入標籤後按 Enter 或逗號</string>
+    <string name="gboard_patches_custom_stickers_tags_history">曾經使用</string>
+    <string name="gboard_patches_custom_stickers_tags_none">尚無標籤</string>
     <string name="gboard_patches_custom_stickers_suggestion_unsupported">這個應用程式無法在此接收貼圖。</string>
     <string name="gboard_patches_typing_suggestions_hide">隱藏這個字詞的建議</string>
     <string name="gboard_patches_custom_stickers_save_partial">已儲存 %1$d 張，%2$d 張無法儲存。</string>

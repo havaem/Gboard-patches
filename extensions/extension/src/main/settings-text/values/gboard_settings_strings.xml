@@ -1239,7 +1239,9 @@
     <string name="gboard_patches_custom_stickers_suggestions_summary">When the word you type matches a sticker\'s tags, the sticker appears above the keyboard. Tap it to send.</string>
     <string name="gboard_patches_custom_stickers_tags">Tags</string>
     <string name="gboard_patches_custom_stickers_tags_summary">Words that suggest these stickers while typing</string>
-    <string name="gboard_patches_custom_stickers_tags_hint">Separate with commas: smile, haha</string>
+    <string name="gboard_patches_custom_stickers_tags_hint">Type a tag, then Enter or a comma</string>
+    <string name="gboard_patches_custom_stickers_tags_history">Used before</string>
+    <string name="gboard_patches_custom_stickers_tags_none">No tags yet</string>
     <string name="gboard_patches_custom_stickers_suggestion_unsupported">This app doesn\'t accept stickers here.</string>
     <string name="gboard_patches_typing_suggestions_hide">Hide suggestions for this word</string>
     <string name="gboard_patches_custom_stickers_save_partial">%1$d saved, %2$d could not be saved.</string>

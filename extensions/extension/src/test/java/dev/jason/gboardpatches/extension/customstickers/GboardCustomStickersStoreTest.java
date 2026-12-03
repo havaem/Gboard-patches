@@ -72,6 +72,22 @@ public class GboardCustomStickersStoreTest {
         assertTrue(GboardCustomStickersStore.findPack(context, pack.id).tags.isEmpty());
     }
 
+    @Test public void tagHistoryCountsEveryPackMostUsedFirst() {
+        java.util.Map<String, String> catTags = new java.util.LinkedHashMap<>();
+        catTags.put("a.png", "haha, Mèo");
+        catTags.put("b.png", "mèo");
+        java.util.Map<String, String> dogTags = new java.util.LinkedHashMap<>();
+        dogTags.put("c.png", "chó, HAHA, mèo");
+        List<GboardCustomStickersStore.Pack> packs = List.of(
+                new GboardCustomStickersStore.Pack("cats", "Cats", List.of("a.png", "b.png"),
+                        null, java.util.Map.of(), null, catTags),
+                new GboardCustomStickersStore.Pack("dogs", "Dogs", List.of("c.png"),
+                        null, java.util.Map.of(), null, dogTags));
+        assertEquals(List.of("Mèo", "haha", "chó"),
+                GboardCustomStickersTagsDialog.history(packs));
+        assertEquals(List.of("a", "b"), GboardCustomStickersTagsDialog.split(" a, ,b, A"));
+    }
+
     @Test public void coverDefaultsToFirstStickerAndFallsBackWhenDeleted() throws Exception {
         GboardCustomStickersStore.Pack pack = GboardCustomStickersStore.createPack(context, "Cover");
         assertNull(pack.cover);

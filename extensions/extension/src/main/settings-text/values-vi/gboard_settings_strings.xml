@@ -1236,7 +1236,9 @@
     <string name="gboard_patches_custom_stickers_suggestions_summary">Khi từ bạn gõ khớp với thẻ của sticker, sticker hiện phía trên bàn phím. Chạm để gửi.</string>
     <string name="gboard_patches_custom_stickers_tags">Thẻ</string>
     <string name="gboard_patches_custom_stickers_tags_summary">Các từ sẽ gợi ý những sticker này khi gõ</string>
-    <string name="gboard_patches_custom_stickers_tags_hint">Cách nhau bằng dấu phẩy: cười, haha</string>
+    <string name="gboard_patches_custom_stickers_tags_hint">Gõ thẻ rồi nhấn Enter hoặc dấu phẩy</string>
+    <string name="gboard_patches_custom_stickers_tags_history">Đã dùng trước đây</string>
+    <string name="gboard_patches_custom_stickers_tags_none">Chưa có thẻ</string>
     <string name="gboard_patches_custom_stickers_suggestion_unsupported">Ứng dụng này không nhận sticker ở đây.</string>
     <string name="gboard_patches_typing_suggestions_hide">Ẩn gợi ý cho từ này</string>
     <string name="gboard_patches_custom_stickers_save_partial">Đã lưu %1$d, %2$d sticker không lưu được.</string>

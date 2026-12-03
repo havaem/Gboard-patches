@@ -269,13 +269,9 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
                                 R.string.gboard_patches_custom_stickers_tags_summary, "")
                                 : shown,
                         busy == null,
-                        () -> runSafely("edit sticker tags", () -> GboardPatchesSettingsContract
-                                .showTextInputDialog(host,
-                                        ui.text(R.string.gboard_patches_custom_stickers_tags,
-                                                "Tags"),
-                                        ui.text(R.string.gboard_patches_custom_stickers_tags_hint,
-                                                "smile, haha"),
-                                        shown,
+                        () -> runSafely("edit sticker tags", () -> GboardCustomStickersTagsDialog
+                                .show(host, ui, shown, GboardCustomStickersTagsDialog.history(
+                                                GboardCustomStickersStore.load(hostContext)),
                                         tags -> runSafely("save sticker tags", () -> {
                                             try {
                                                 GboardCustomStickersStore.setTags(
