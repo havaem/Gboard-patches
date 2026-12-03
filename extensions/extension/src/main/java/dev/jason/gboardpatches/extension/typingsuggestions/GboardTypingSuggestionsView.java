@@ -5,7 +5,12 @@ import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -18,6 +23,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.List;
+import java.util.Map;
 
 import dev.jason.gboardpatches.extension.R;
 import dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersSuggestions;
@@ -28,6 +34,7 @@ final class GboardTypingSuggestionsView {
     static final String TAG = "gboard-patches-typing-suggestions";
     private static final int HEIGHT_DP = 44;
     private static final int DEFAULT_HEADER_DP = 48;
+    private static final int PREVIEW_CHARS = 24;
 
     private GboardTypingSuggestionsView() { }
 
@@ -43,7 +50,7 @@ final class GboardTypingSuggestionsView {
         return dp(context, HEIGHT_DP - 8);
     }
 
-    static void show(FrameLayout host, List<String> shortcuts,
+    static void show(FrameLayout host, Map<String, String> shortcuts,
             List<GboardTypingSuggestionsRuntime.StickerChip> stickers, Actions actions) {
         int[] hostLocation = new int[2];
         host.getLocationOnScreen(hostLocation);
@@ -67,17 +74,18 @@ final class GboardTypingSuggestionsView {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(context, 4), 0, dp(context, 4), 0);
-        for (String shortcut : shortcuts) {
+        for (Map.Entry<String, String> entry : shortcuts.entrySet()) {
+            String shortcut = entry.getKey();
             TextView chip = new TextView(context);
-            chip.setText(shortcut);
+            chip.setText(chipLabel(shortcut, entry.getValue(), textColor));
             chip.setSingleLine(true);
             chip.setEllipsize(TextUtils.TruncateAt.END);
-            chip.setMaxWidth(dp(context, 160));
+            chip.setMaxWidth(dp(context, 240));
             chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
             chip.setTextColor(textColor);
             chip.setGravity(Gravity.CENTER);
             chip.setPadding(dp(context, 14), 0, dp(context, 14), 0);
-            chip.setContentDescription(shortcut);
+            chip.setContentDescription(shortcut + ", " + preview(entry.getValue()));
             chip.setOnClickListener(clicked -> actions.shortcut(shortcut));
             row.addView(styled(chip, surface), chipParams(context,
                     ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -178,6 +186,28 @@ final class GboardTypingSuggestionsView {
                 Math.round(Color.red(from) + (Color.red(to) - Color.red(from)) * amount),
                 Math.round(Color.green(from) + (Color.green(to) - Color.green(from)) * amount),
                 Math.round(Color.blue(from) + (Color.blue(to) - Color.blue(from)) * amount));
+    }
+
+    /** The shortcut in bold, then the start of its text, dimmed. */
+    private static CharSequence chipLabel(String shortcut, String template, int textColor) {
+        SpannableStringBuilder label = new SpannableStringBuilder(shortcut);
+        label.setSpan(new StyleSpan(Typeface.BOLD), 0, shortcut.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        String preview = preview(template);
+        if (!preview.isEmpty()) {
+            int start = label.length();
+            label.append("  ").append(preview);
+            int dimmed = (textColor & 0x00FFFFFF) | 0x99000000;
+            label.setSpan(new ForegroundColorSpan(dimmed), start, label.length(),
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return label;
+    }
+
+    static String preview(String template) {
+        if (template == null) return "";
+        String line = template.replaceAll("\\s+", " ").trim();
+        return line.length() > PREVIEW_CHARS ? line.substring(0, PREVIEW_CHARS) + "…" : line;
     }
 
     static void removeFrom(FrameLayout host) {

@@ -219,6 +219,8 @@ final class GboardSettingsSearchIndexData {
             {24, R.string.gboard_patches_text_expander_title, R.string.gboard_patches_text_expander_entry_summary, 1},
             {24, R.string.gboard_patches_text_expander_suggestions_title, R.string.gboard_patches_text_expander_suggestions_summary, 0},
             {24, R.string.gboard_patches_text_expander_add, R.string.gboard_patches_text_expander_empty, 0},
+            {24, R.string.gboard_patches_text_expander_export, R.string.gboard_patches_text_expander_export_summary, 0},
+            {24, R.string.gboard_patches_text_expander_import, R.string.gboard_patches_text_expander_import_summary, 0},
             {25, R.string.gboard_patches_vietnamese_tone_title, R.string.gboard_patches_vietnamese_tone_summary, 1},
             {25, R.string.gboard_patches_vietnamese_tone_style_title, R.string.gboard_patches_vietnamese_tone_style_summary, 0},
             {26, R.string.gboard_patches_group_keyboard_layout_title, R.string.gboard_patches_group_keyboard_layout_summary, 1},

@@ -27,6 +27,22 @@ public final class GboardTextExpanderTest {
     }
 
     @Test
+    public void renamedShortcutKeepsItsPlaceAndNewOnesGoLast() {
+        Map<String, String> shortcuts = new LinkedHashMap<>();
+        shortcuts.put("a", "1");
+        shortcuts.put("b", "2");
+        shortcuts.put("c", "3");
+        assertEquals(java.util.List.of("a", "bb", "c"), new java.util.ArrayList<>(
+                GboardTextExpanderEditDialog.withShortcut(shortcuts, "b", "bb", "22").keySet()));
+        assertEquals("22",
+                GboardTextExpanderEditDialog.withShortcut(shortcuts, "b", "bb", "22").get("bb"));
+        assertEquals(java.util.List.of("a", "b", "c", "d"), new java.util.ArrayList<>(
+                GboardTextExpanderEditDialog.withShortcut(shortcuts, null, "d", "4").keySet()));
+        assertEquals("9",
+                GboardTextExpanderEditDialog.withShortcut(shortcuts, "a", "a", "9").get("a"));
+    }
+
+    @Test
     public void matchingShortcutsArePrefixMatchesIgnoringCase() {
         Map<String, String> shortcuts = new LinkedHashMap<>();
         shortcuts.put("addr", "1 Main St");

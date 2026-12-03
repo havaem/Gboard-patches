@@ -1,3 +1,19 @@
+## [4.7.1-dev.4](https://github.com/havaem/Gboard-patches/compare/v4.7.1-dev.3...v4.7.1-dev.4) (2026-12-03)
+
+### 💄 Improvements
+
+* **Gboard / Text Expander:** adding or editing a shortcut now happens in one dialog with both the shortcut and its text, buttons that insert `{date}`, `{time}`, `{clipboard}` and `{cursor}`, and **Delete**. Tap a shortcut to edit it right away, including renaming it.
+* **Gboard / Text Expander:** new **Export shortcuts** and **Import shortcuts** to back up shortcuts or move them to another phone. Imported shortcuts with the same name replace existing ones.
+* **Gboard / Text Expander:** suggestion chips above the keyboard show the start of the text next to the shortcut, so you can see what a chip inserts before tapping it.
+* **Gboard / Custom Stickers:** new **Tag stickers** page in each pack lists every sticker with its tags; tap one to edit them. Stickers with tags show a **#** on the grid.
+
+### 💄 Cải tiến
+
+* **Gboard / Gõ tắt:** thêm hoặc sửa phím tắt giờ nằm trong một hộp thoại, có cả phím tắt lẫn nội dung, nút chèn `{date}`, `{time}`, `{clipboard}`, `{cursor}` và nút **Xoá**. Chạm vào phím tắt là sửa ngay, đổi tên được.
+* **Gboard / Gõ tắt:** thêm **Xuất phím tắt** và **Nhập phím tắt** để sao lưu hoặc chuyển sang máy khác. Phím tắt nhập vào trùng tên sẽ thay phím tắt cũ.
+* **Gboard / Gõ tắt:** chip gợi ý phía trên bàn phím hiện thêm đoạn đầu nội dung bên cạnh phím tắt, để biết chip sẽ chèn gì trước khi chạm.
+* **Gboard / Sticker tùy chỉnh:** trang mới **Gắn thẻ sticker** trong mỗi gói liệt kê mọi sticker kèm thẻ; chạm để sửa. Sticker đã có thẻ có dấu **#** trên lưới.
+
 ## [4.7.1-dev.3](https://github.com/havaem/Gboard-patches/compare/v4.7.1-dev.2...v4.7.1-dev.3) (2026-12-03)
 
 ### 💄 Improvements

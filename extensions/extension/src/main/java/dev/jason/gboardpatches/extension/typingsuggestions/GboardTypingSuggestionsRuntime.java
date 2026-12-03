@@ -19,7 +19,9 @@ import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -109,10 +111,14 @@ public final class GboardTypingSuggestionsRuntime {
             }
             dismissedWord = null;
         }
-        List<String> shortcuts = Boolean.TRUE.equals(expanderPatched)
-                ? GboardTextExpander.matchingShortcuts(
-                        GboardTextExpanderRuntime.suggestionShortcuts(ime), token, SHORTCUT_LIMIT)
-                : Collections.emptyList();
+        // Each matching shortcut with its text, so the chip can show what it inserts.
+        Map<String, String> shortcuts = new LinkedHashMap<>();
+        if (Boolean.TRUE.equals(expanderPatched)) {
+            Map<String, String> all = GboardTextExpanderRuntime.suggestionShortcuts(ime);
+            for (String name : GboardTextExpander.matchingShortcuts(all, token, SHORTCUT_LIMIT)) {
+                shortcuts.put(name, all.get(name));
+            }
+        }
         boolean lookForStickers = Boolean.TRUE.equals(stickersPatched)
                 && GboardCustomStickersSuggestions.enabled(
                         GboardPatchesSettings.preferencesOrNull(ime));
@@ -137,7 +143,7 @@ public final class GboardTypingSuggestionsRuntime {
         });
     }
 
-    private static void show(InputMethodService ime, String token, List<String> shortcuts,
+    private static void show(InputMethodService ime, String token, Map<String, String> shortcuts,
             List<StickerChip> stickers) {
         if (shortcuts.isEmpty() && stickers.isEmpty()) {
             hideNow();

@@ -27,7 +27,7 @@ Make your own sticker packs from your own images. They show up in Gboard's Stick
 - Export a pack as a ZIP, or **Export all packs** into one ZIP as a backup.
 - Import those ZIPs back, WhatsApp `.wastickers` files, or just a ZIP full of images.
 - Got an image in the clipboard? Select it in edit mode and tap the image button to drop it into a pack.
-- Tap a sticker and give it as many **Tags** as you like, like `cười` and `haha`; tags you used before are one tap away. Select several and tap **Edit selected** to tag them together. Type a matching word and the sticker shows up above the keyboard; tap it to send. Case and accents don't matter.
+- Tap a sticker and give it as many **Tags** as you like, like `cười` and `haha`; tags you used before are one tap away. **Tag stickers** in each pack lists every sticker with its tags, and tagged stickers show a **#** on the grid. Type a matching word and the sticker shows up above the keyboard; tap it to send. Case and accents don't matter.
 
 Heads-up: Messenger only treats images with a transparent background as stickers. Anything else gets sent as a photo, so use Remove background or Outline on photos.
 
@@ -37,7 +37,9 @@ Type a shortcut like `;addr`, hit Space, and it turns into your full address. Sh
 
 You can put `{date}`, `{time}` and `{clipboard}` in the text, and `{cursor}` to say where the cursor ends up. It never fires in password fields, and only the on-screen Space key triggers it.
 
-While you type, shortcuts that start with your word show up above the keyboard, so you can tap one instead of remembering it exactly.
+Each shortcut is added and edited in one dialog, with buttons that insert the variables. **Export shortcuts** and **Import shortcuts** move them to another phone.
+
+While you type, shortcuts that start with your word show up above the keyboard with the start of their text, so you can tap one instead of remembering it exactly.
 
 ### Vietnamese Tone Style
 
@@ -190,7 +192,7 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 <details>
   <summary><code>Text Expander</code></summary>
 
-  Type a shortcut and press Space to replace it with longer text you set up. Expansions can use `{date}`, `{time}`, `{clipboard}` and `{cursor}`. Matching shortcuts are suggested above the keyboard while you type.
+  Type a shortcut and press Space to replace it with longer text you set up. Expansions can use `{date}`, `{time}`, `{clipboard}` and `{cursor}`. Matching shortcuts are suggested above the keyboard while you type, and shortcuts can be exported and imported.
 </details>
 
 <details>
