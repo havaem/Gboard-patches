@@ -158,10 +158,9 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
             if (defaultsMode || editable.size() < live.size()) {
                 sections.add(noteSection(defaultsMode
                         ? ui.text(R.string.gboard_patches_custom_stickers_defaults_animated_note,
-                                "Animated stickers are added without these edits, so they keep "
-                                        + "moving.")
+                                "Not applied to animated stickers.")
                         : ui.text(R.string.gboard_patches_custom_stickers_animated_skipped,
-                                "Animated stickers in the selection are left as they are.")));
+                                "Animated stickers are skipped.")));
             }
             sections.add(new GboardPatchesSettingsContract.Section(null,
                     Collections.singletonList(new GboardPatchesSettingsContract.CustomViewRow(
@@ -230,7 +229,7 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
                         pack.stickers.indexOf(live.get(0)) + 1);
         List<GboardPatchesSettingsContract.Section> sections = new ArrayList<>();
         sections.add(noteSection(ui.text(R.string.gboard_patches_custom_stickers_animated_note,
-                "Animated stickers cannot be edited, so they keep moving.")));
+                "Animated stickers cannot be edited.")));
         List<String> stillEdited = new ArrayList<>(live);
         stillEdited.retainAll(pack.edited.keySet());
         if (!stillEdited.isEmpty()) {

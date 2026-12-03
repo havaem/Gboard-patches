@@ -128,8 +128,7 @@ final class GboardCustomStickersPackFeature implements GboardPatchesSettingsCont
                 packRows.add(new GboardPatchesSettingsContract.ToggleRow(
                         ui.text(R.string.gboard_patches_custom_stickers_show_in_keyboard,
                                 "Show in keyboard"),
-                        ui.text(R.string.gboard_patches_custom_stickers_show_in_keyboard_summary,
-                                ""),
+                        "",
                         true, shown, checked -> {
                             if (!GboardCustomStickersRuntime.setShownInKeyboard(
                                     hostContext, packId, checked)) {
