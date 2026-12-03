@@ -706,6 +706,7 @@ class GboardPortProductCatalogContractTest {
             "swipeable_custom_top_row" to "version-sensitive",
             "text_expander" to "version-sensitive",
             "use_bluetooth_microphone" to "version-sensitive",
+            "vietnamese_tone_style" to "version-sensitive",
             "web_clipboard" to "version-sensitive",
             "zhuyin_bottom_row_key_sizes" to "version-sensitive",
             "zhuyin_quick_traditional_simplified_toggle" to "version-sensitive",

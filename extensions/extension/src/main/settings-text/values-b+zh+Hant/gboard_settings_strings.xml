@@ -1160,6 +1160,13 @@
     <string name="gboard_patches_text_expander_section_shortcuts">縮寫</string>
     <string name="gboard_patches_text_expander_suggestions_title">輸入時建議捷徑</string>
     <string name="gboard_patches_text_expander_suggestions_summary">在鍵盤上方顯示相符的捷徑，輕觸即可展開。</string>
+    <string name="gboard_patches_vietnamese_tone_title">越南語聲調位置</string>
+    <string name="gboard_patches_vietnamese_tone_summary">選擇 oa、oe、uy 的聲調位置：hòa 或 hoà，thủy 或 thuỷ。</string>
+    <string name="gboard_patches_vietnamese_tone_style_title">聲調位置</string>
+    <string name="gboard_patches_vietnamese_tone_style_summary">套用於 Gboard 輸入的文字。有尾子音的字（如 hoàn）兩種樣式相同。</string>
+    <string name="gboard_patches_vietnamese_tone_off">依 Gboard 預設</string>
+    <string name="gboard_patches_vietnamese_tone_old">舊式：hòa、thủy</string>
+    <string name="gboard_patches_vietnamese_tone_new">新式：hoà、thuỷ</string>
     <string name="gboard_patches_text_expander_add">新增縮寫</string>
     <string name="gboard_patches_text_expander_empty">尚未新增縮寫</string>
     <string name="gboard_patches_text_expander_shortcut_hint">縮寫，一個詞（例如 ;addr）</string>

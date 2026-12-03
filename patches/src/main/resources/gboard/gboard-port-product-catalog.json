@@ -2214,6 +2214,33 @@
       ]
     },
     {
+      "feature_id": "vietnamese_tone_style",
+      "public_patch_name": "Vietnamese Tone Style",
+      "feature_marker": "dev.jason.gboardpatches.feature.vietnamese_tone_style",
+      "target_family_ids": [
+        "vietnamesetone"
+      ],
+      "migration_scope": "version-sensitive",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/ocr/GboardOcrRuntimePatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/vietnamesetone/GboardVietnameseToneBytecodePatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/vietnamesetone/GboardVietnameseToneFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "vietnamese_tone_style.input_connection",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 1995,
+          "required_bindings": [],
+          "runtime_calls": [
+            "VIETNAMESE_TONE_RUNTIME_WRAP"
+          ]
+        }
+      ]
+    },
+    {
       "feature_id": "web_clipboard",
       "public_patch_name": "Web Clipboard",
       "feature_marker": "dev.jason.gboardpatches.feature.web_clipboard",

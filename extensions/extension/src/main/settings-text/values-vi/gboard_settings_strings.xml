@@ -1157,6 +1157,13 @@
     <string name="gboard_patches_text_expander_section_shortcuts">Từ tắt</string>
     <string name="gboard_patches_text_expander_suggestions_title">Gợi ý phím tắt khi gõ</string>
     <string name="gboard_patches_text_expander_suggestions_summary">Hiện các phím tắt khớp phía trên bàn phím. Chạm vào để mở rộng.</string>
+    <string name="gboard_patches_vietnamese_tone_title">Kiểu bỏ dấu tiếng Việt</string>
+    <string name="gboard_patches_vietnamese_tone_summary">Chọn vị trí dấu thanh trong oa, oe, uy: hòa hay hoà, thủy hay thuỷ.</string>
+    <string name="gboard_patches_vietnamese_tone_style_title">Vị trí dấu thanh</string>
+    <string name="gboard_patches_vietnamese_tone_style_summary">Áp dụng cho chữ Gboard gõ ra. Từ có phụ âm cuối như hoàn thì hai kiểu giống nhau.</string>
+    <string name="gboard_patches_vietnamese_tone_off">Giữ như Gboard gõ</string>
+    <string name="gboard_patches_vietnamese_tone_old">Kiểu cũ: hòa, thủy</string>
+    <string name="gboard_patches_vietnamese_tone_new">Kiểu mới: hoà, thuỷ</string>
     <string name="gboard_patches_text_expander_add">Thêm từ tắt</string>
     <string name="gboard_patches_text_expander_empty">Chưa có từ tắt nào</string>
     <string name="gboard_patches_text_expander_shortcut_hint">Từ tắt, một từ (vd. ;dc)</string>

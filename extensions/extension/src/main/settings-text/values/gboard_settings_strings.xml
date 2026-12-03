@@ -1160,6 +1160,13 @@
     <string name="gboard_patches_text_expander_section_shortcuts">Shortcuts</string>
     <string name="gboard_patches_text_expander_suggestions_title">Suggest shortcuts while typing</string>
     <string name="gboard_patches_text_expander_suggestions_summary">Shows matching shortcuts above the keyboard. Tap one to expand it.</string>
+    <string name="gboard_patches_vietnamese_tone_title">Vietnamese Tone Style</string>
+    <string name="gboard_patches_vietnamese_tone_summary">Choose where the tone mark goes in oa, oe and uy: hòa or hoà, thủy or thuỷ.</string>
+    <string name="gboard_patches_vietnamese_tone_style_title">Tone mark position</string>
+    <string name="gboard_patches_vietnamese_tone_style_summary">Applies to words Gboard types. Words with a final consonant, like hoàn, are the same in both styles.</string>
+    <string name="gboard_patches_vietnamese_tone_off">As Gboard types it</string>
+    <string name="gboard_patches_vietnamese_tone_old">Old style: hòa, thủy</string>
+    <string name="gboard_patches_vietnamese_tone_new">New style: hoà, thuỷ</string>
     <string name="gboard_patches_text_expander_add">Add shortcut</string>
     <string name="gboard_patches_text_expander_empty">No shortcuts yet</string>
     <string name="gboard_patches_text_expander_shortcut_hint">Shortcut, one word (e.g. ;addr)</string>
