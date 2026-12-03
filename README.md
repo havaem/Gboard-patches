@@ -139,7 +139,8 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
   <summary><code>Snippets & Scripts</code></summary>
 
   Insert saved text snippets or run JavaScript scripts from a floating panel opened by a
-  toolbar button. Actions can be organized into groups and reordered.
+  toolbar button. Actions can be organized into groups and reordered. Examples include
+  rewriting text with Gemini or Claude using your own API key.
 </details>
 
 <details>
@@ -153,7 +154,7 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 <details>
   <summary><code>Incognito Mode Toggle</code></summary>
 
-  Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.
+  Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active. Pick apps where Incognito turns on by itself.
 </details>
 
 <details>
@@ -165,7 +166,7 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 <details>
   <summary><code>Custom Stickers</code></summary>
 
-  Create your own sticker packs from PNG, WebP, JPEG, or GIF images and use them in Gboard's Stickers tab alongside the official packs.
+  Create your own sticker packs from PNG, WebP, JPEG, or GIF images and use them in Gboard's Stickers tab alongside the official packs. Tag stickers to have them suggested above the keyboard when you type a matching word.
 </details>
 
 <details>
@@ -184,6 +185,18 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
   <summary><code>Shift + Backspace Forward Delete</code></summary>
 
   Hold Shift and press Backspace to delete the character after the cursor, like the Delete key on a computer keyboard.
+</details>
+
+<details>
+  <summary><code>Text Expander</code></summary>
+
+  Type a shortcut and press Space to replace it with longer text you set up. Expansions can use `{date}`, `{time}`, `{clipboard}` and `{cursor}`. Matching shortcuts are suggested above the keyboard while you type.
+</details>
+
+<details>
+  <summary><code>Vietnamese Tone Style</code></summary>
+
+  Choose where Vietnamese tone marks go in words ending in oa, oe and uy: old style (hòa, thủy) or new style (hoà, thuỷ).
 </details>
 
 <details>
