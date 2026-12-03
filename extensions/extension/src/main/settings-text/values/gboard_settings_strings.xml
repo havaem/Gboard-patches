@@ -1241,6 +1241,7 @@
     <string name="gboard_patches_custom_stickers_tags_summary">Words that suggest these stickers while typing</string>
     <string name="gboard_patches_custom_stickers_tags_hint">Separate with commas: smile, haha</string>
     <string name="gboard_patches_custom_stickers_suggestion_unsupported">This app doesn\'t accept stickers here.</string>
+    <string name="gboard_patches_typing_suggestions_hide">Hide suggestions for this word</string>
     <string name="gboard_patches_custom_stickers_save_partial">%1$d saved, %2$d could not be saved.</string>
     <string name="gboard_patches_custom_stickers_grid_hint">Tap to edit, hold and drag to move. Messenger sends stickers marked Photo as photos.</string>
     <string name="gboard_patches_custom_stickers_pack_list_hint">Hold and drag a pack to reorder it.</string>

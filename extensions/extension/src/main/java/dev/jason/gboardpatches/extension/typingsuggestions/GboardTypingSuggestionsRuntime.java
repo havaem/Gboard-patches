@@ -51,10 +51,13 @@ public final class GboardTypingSuggestionsRuntime {
     private static volatile long generation;
     private static Boolean expanderPatched;
     private static Boolean stickersPatched;
+    // Closed with the x chip: stays hidden while the person keeps typing this word.
+    private static String dismissedWord;
 
     private GboardTypingSuggestionsRuntime() { }
 
     public static void onInputViewStarted(Object receiver) {
+        MAIN.post(() -> dismissedWord = null);
         hide();
     }
 
@@ -95,8 +98,16 @@ public final class GboardTypingSuggestionsRuntime {
         String token = GboardTextExpander.trailingToken(
                 input.getTextBeforeCursor(GboardTextExpander.MAX_SHORTCUT_LENGTH + 1, 0));
         if (token == null || token.length() > GboardTextExpander.MAX_SHORTCUT_LENGTH) {
+            dismissedWord = null;
             hideNow();
             return;
+        }
+        if (dismissedWord != null) {
+            if (token.startsWith(dismissedWord)) {
+                hideNow();
+                return;
+            }
+            dismissedWord = null;
         }
         List<String> shortcuts = Boolean.TRUE.equals(expanderPatched)
                 ? GboardTextExpander.matchingShortcuts(
@@ -106,7 +117,7 @@ public final class GboardTypingSuggestionsRuntime {
                 && GboardCustomStickersSuggestions.enabled(
                         GboardPatchesSettings.preferencesOrNull(ime));
         if (!lookForStickers) {
-            show(ime, current, shortcuts, Collections.emptyList());
+            show(ime, token, shortcuts, Collections.emptyList());
             return;
         }
         String word = token.replaceAll("\\p{P}+$", "");
@@ -121,12 +132,12 @@ public final class GboardTypingSuggestionsRuntime {
                 if (thumbnail != null) stickers.add(new StickerChip(match, thumbnail));
             }
             MAIN.post(() -> {
-                if (current == generation) show(ime, current, shortcuts, stickers);
+                if (current == generation) show(ime, token, shortcuts, stickers);
             });
         });
     }
 
-    private static void show(InputMethodService ime, long current, List<String> shortcuts,
+    private static void show(InputMethodService ime, String token, List<String> shortcuts,
             List<StickerChip> stickers) {
         if (shortcuts.isEmpty() && stickers.isEmpty()) {
             hideNow();
@@ -144,6 +155,11 @@ public final class GboardTypingSuggestionsRuntime {
                     @Override public void sticker(GboardCustomStickersSuggestions.Match match) {
                         hideNow();
                         sendSticker(ime, match);
+                    }
+
+                    @Override public void dismiss() {
+                        dismissedWord = token;
+                        hideNow();
                     }
                 });
     }

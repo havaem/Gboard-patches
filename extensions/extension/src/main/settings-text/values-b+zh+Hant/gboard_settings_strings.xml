@@ -1241,6 +1241,7 @@
     <string name="gboard_patches_custom_stickers_tags_summary">輸入時會建議這些貼圖的字詞</string>
     <string name="gboard_patches_custom_stickers_tags_hint">以逗號分隔：笑, 哈哈</string>
     <string name="gboard_patches_custom_stickers_suggestion_unsupported">這個應用程式無法在此接收貼圖。</string>
+    <string name="gboard_patches_typing_suggestions_hide">隱藏這個字詞的建議</string>
     <string name="gboard_patches_custom_stickers_save_partial">已儲存 %1$d 張，%2$d 張無法儲存。</string>
     <string name="gboard_patches_custom_stickers_grid_hint">點選即可編輯，按住拖曳可調整順序。標示「圖片」的貼圖會被 Messenger 當成圖片傳送。</string>
     <string name="gboard_patches_custom_stickers_pack_list_hint">按住並拖曳貼圖包即可調整順序。</string>

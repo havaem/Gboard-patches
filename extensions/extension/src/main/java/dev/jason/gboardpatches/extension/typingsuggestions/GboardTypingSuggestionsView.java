@@ -19,7 +19,9 @@ import android.widget.TextView;
 
 import java.util.List;
 
+import dev.jason.gboardpatches.extension.R;
 import dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersSuggestions;
+import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
 
 /** The chip row drawn over the top of the keyboard, placed like the calculator's chips. */
 final class GboardTypingSuggestionsView {
@@ -33,6 +35,8 @@ final class GboardTypingSuggestionsView {
         void shortcut(String shortcut);
 
         void sticker(GboardCustomStickersSuggestions.Match match);
+
+        void dismiss();
     }
 
     static int thumbnailSize(Context context) {
@@ -89,6 +93,16 @@ final class GboardTypingSuggestionsView {
             chip.setOnClickListener(clicked -> actions.sticker(sticker.match));
             row.addView(styled(chip, surface), chipParams(context, size));
         }
+
+        TextView close = new TextView(context);
+        close.setText("×");
+        close.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
+        close.setTextColor(textColor);
+        close.setGravity(Gravity.CENTER);
+        close.setContentDescription(GboardSettingsText.get(context,
+                R.string.gboard_patches_typing_suggestions_hide));
+        close.setOnClickListener(clicked -> actions.dismiss());
+        row.addView(styled(close, surface), chipParams(context, dp(context, 40)));
 
         HorizontalScrollView scroll = new HorizontalScrollView(context);
         scroll.setTag(TAG);
