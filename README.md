@@ -10,6 +10,11 @@
   <a href="https://morphe.software/add-source?github=havaem/Gboard-patches"><img alt="Add to Morphe" src="https://img.shields.io/badge/Morphe-Add%20Source-00A8FF?style=for-the-badge"></a>
 </p>
 
+
+<p align="center">
+  <a href="https://ko-fi.com/havaem"><img height="40" alt="Buy me a coffee on Ko-fi" src="https://storage.ko-fi.com/cdn/kofi5.png?v=3"></a>
+</p>
+
 ## Overview
 
 A fork of [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches). Every upstream patch is here and I keep merging upstream, plus a few things I wanted for myself. Those are listed below; the upstream list is folded at the bottom.
