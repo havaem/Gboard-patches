@@ -3,10 +3,12 @@
 ### 🐛 Bug Fixes
 
 * **Gboard / Text Expander** and **Custom Stickers:** suggestions while typing now cover Gboard's word suggestion strip completely, in the strip's own color, instead of floating over the words.
+* **Gboard / Custom Stickers:** **Tags** is now the first row when you tap a sticker, so you no longer need to select it and scroll down. To tag several stickers at once, select them and tap **Edit selected**.
 
 ### 🐛 Sửa lỗi
 
 * **Gboard / Gõ tắt** và **Sticker tùy chỉnh:** gợi ý khi gõ giờ phủ kín dải gợi ý chữ của Gboard, cùng màu với dải đó, không còn nằm đè lên các chữ gợi ý.
+* **Gboard / Sticker tùy chỉnh:** **Thẻ** giờ là dòng đầu tiên khi chạm vào một sticker, không cần chọn rồi cuộn xuống nữa. Muốn gắn thẻ cho nhiều sticker cùng lúc, chọn chúng rồi bấm **Sửa các sticker đã chọn**.
 
 ## [4.7.1-dev.1](https://github.com/havaem/Gboard-patches/compare/v4.7.0-dev.7...v4.7.1-dev.1) (2026-12-03)
 

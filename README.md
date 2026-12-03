@@ -27,7 +27,7 @@ Make your own sticker packs from your own images. They show up in Gboard's Stick
 - Export a pack as a ZIP, or **Export all packs** into one ZIP as a backup.
 - Import those ZIPs back, WhatsApp `.wastickers` files, or just a ZIP full of images.
 - Got an image in the clipboard? Select it in edit mode and tap the image button to drop it into a pack.
-- Give stickers **Tags**, like `cười, haha`. Type a matching word and the sticker shows up above the keyboard; tap it to send. Case and accents don't matter.
+- Tap a sticker and set its **Tags**, like `cười, haha` (select several and tap **Edit selected** to tag them together). Type a matching word and the sticker shows up above the keyboard; tap it to send. Case and accents don't matter.
 
 Heads-up: Messenger only treats images with a transparent background as stickers. Anything else gets sent as a photo, so use Remove background or Outline on photos.
 
