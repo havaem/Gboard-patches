@@ -1158,6 +1158,8 @@
     <string name="gboard_patches_text_expander_entry_summary">輸入縮寫後按空白鍵，即可插入較長的文字。</string>
     <string name="gboard_patches_text_expander_summary">輸入例如 ;addr 的縮寫再按空白鍵，即可換成對應文字。內容可使用 {date}、{time}、{clipboard}，以及用 {cursor} 指定游標位置。密碼欄位不會展開。</string>
     <string name="gboard_patches_text_expander_section_shortcuts">縮寫</string>
+    <string name="gboard_patches_text_expander_suggestions_title">輸入時建議捷徑</string>
+    <string name="gboard_patches_text_expander_suggestions_summary">在鍵盤上方顯示相符的捷徑，輕觸即可展開。</string>
     <string name="gboard_patches_text_expander_add">新增縮寫</string>
     <string name="gboard_patches_text_expander_empty">尚未新增縮寫</string>
     <string name="gboard_patches_text_expander_shortcut_hint">縮寫，一個詞（例如 ;addr）</string>
@@ -1225,6 +1227,13 @@
     <string name="gboard_patches_custom_stickers_section_sticker">貼圖</string>
     <string name="gboard_patches_custom_stickers_save">儲存</string>
     <string name="gboard_patches_custom_stickers_saved">已儲存 %1$d 張貼圖。</string>
+    <string name="gboard_patches_custom_stickers_section_typing">輸入時</string>
+    <string name="gboard_patches_custom_stickers_suggestions_title">輸入時建議貼圖</string>
+    <string name="gboard_patches_custom_stickers_suggestions_summary">輸入的字詞符合貼圖標籤時，貼圖會顯示在鍵盤上方，輕觸即可傳送。</string>
+    <string name="gboard_patches_custom_stickers_tags">標籤</string>
+    <string name="gboard_patches_custom_stickers_tags_summary">輸入時會建議這些貼圖的字詞</string>
+    <string name="gboard_patches_custom_stickers_tags_hint">以逗號分隔：笑, 哈哈</string>
+    <string name="gboard_patches_custom_stickers_suggestion_unsupported">這個應用程式無法在此接收貼圖。</string>
     <string name="gboard_patches_custom_stickers_save_partial">已儲存 %1$d 張，%2$d 張無法儲存。</string>
     <string name="gboard_patches_custom_stickers_grid_hint">點選即可編輯，按住拖曳可調整順序。標示「圖片」的貼圖會被 Messenger 當成圖片傳送。</string>
     <string name="gboard_patches_custom_stickers_pack_list_hint">按住並拖曳貼圖包即可調整順序。</string>

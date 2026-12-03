@@ -95,6 +95,7 @@ import dev.jason.gboardpatches.patches.gboard.features.shiftdelete.gboardShiftDe
 import dev.jason.gboardpatches.patches.gboard.features.shiftdelete.gboardShiftDeleteFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.textexpander.gboardTextExpanderBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.textexpander.gboardTextExpanderFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.typingsuggestions.gboardTypingSuggestionsLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
@@ -359,6 +360,7 @@ val gboardTextExpanderPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardTextExpanderFeatureMarkerPatch,
         gboardTextExpanderBytecodePatch,
+        gboardTypingSuggestionsLifecyclePatch,
     )
 }
 
@@ -691,6 +693,7 @@ val gboardCustomStickersPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardCustomStickersFeatureMarkerPatch,
         gboardCustomStickersPackListPatch,
+        gboardTypingSuggestionsLifecyclePatch,
     )
 }
 

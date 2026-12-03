@@ -729,6 +729,7 @@
       "consumer_files": [
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/customstickers/GboardCustomStickersFeatureMarkerPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/customstickers/GboardCustomStickersPackListPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/typingsuggestions/GboardTypingSuggestionsLifecyclePatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
       ],
       "contributions": [
@@ -739,7 +740,10 @@
           "order": 1980,
           "required_bindings": [],
           "runtime_calls": [
-            "CUSTOM_STICKERS_RUNTIME_APPEND_CUSTOM_PACKS"
+            "CUSTOM_STICKERS_RUNTIME_APPEND_CUSTOM_PACKS",
+            "TYPING_SUGGESTIONS_RUNTIME_ON_INPUT_VIEW_STARTED",
+            "TYPING_SUGGESTIONS_RUNTIME_ON_SELECTION_UPDATED",
+            "TYPING_SUGGESTIONS_RUNTIME_ON_WINDOW_HIDDEN"
           ]
         }
       ]
@@ -2159,6 +2163,7 @@
       "consumer_files": [
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/textexpander/GboardTextExpanderBytecodePatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/textexpander/GboardTextExpanderFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/typingsuggestions/GboardTypingSuggestionsLifecyclePatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
       ],
       "contributions": [
@@ -2169,7 +2174,10 @@
           "order": 1990,
           "required_bindings": [],
           "runtime_calls": [
-            "TEXT_EXPANDER_RUNTIME_ON_INPUT"
+            "TEXT_EXPANDER_RUNTIME_ON_INPUT",
+            "TYPING_SUGGESTIONS_RUNTIME_ON_INPUT_VIEW_STARTED",
+            "TYPING_SUGGESTIONS_RUNTIME_ON_SELECTION_UPDATED",
+            "TYPING_SUGGESTIONS_RUNTIME_ON_WINDOW_HIDDEN"
           ]
         }
       ]

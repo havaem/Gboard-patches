@@ -213,6 +213,26 @@ final class GboardCustomStickersPackFeature implements GboardPatchesSettingsCont
                             new GboardCustomStickersEditorFeature(ui, packId, picked, false));
                 })));
         rows.add(new GboardPatchesSettingsContract.ActionRow(
+                ui.text(R.string.gboard_patches_custom_stickers_tags, "Tags"),
+                ui.text(R.string.gboard_patches_custom_stickers_tags_summary, ""), any,
+                () -> runSafely("edit sticker tags", () -> GboardPatchesSettingsContract
+                        .showTextInputDialog(host,
+                                ui.text(R.string.gboard_patches_custom_stickers_tags, "Tags"),
+                                ui.text(R.string.gboard_patches_custom_stickers_tags_hint,
+                                        "smile, haha"),
+                                pack.tagsOf(picked.get(0)),
+                                tags -> runSafely("save sticker tags", () -> {
+                                    try {
+                                        GboardCustomStickersStore.setTags(
+                                                hostContext, packId, picked, tags);
+                                    } catch (Throwable failure) {
+                                        Log.w(TAG, "Failed to save sticker tags", failure);
+                                        ui.showSaveFailed(host);
+                                    }
+                                    selection = null;
+                                    GboardPatchesSettingsContract.refresh(host);
+                                })))));
+        rows.add(new GboardPatchesSettingsContract.ActionRow(
                 all ? ui.text(R.string.gboard_patches_custom_stickers_clear_selection,
                                 "Clear selection")
                         : ui.text(R.string.gboard_patches_custom_stickers_select_all,

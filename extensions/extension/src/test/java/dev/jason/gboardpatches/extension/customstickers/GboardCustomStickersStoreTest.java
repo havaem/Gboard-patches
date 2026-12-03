@@ -49,6 +49,30 @@ public class GboardCustomStickersStoreTest {
         assertNull(GboardCustomStickersStore.findPack(context, pack.id));
     }
 
+    @Test public void tagsAreSavedCleanedAndFoundWhileTyping() throws Exception {
+        GboardCustomStickersStore.Pack pack = GboardCustomStickersStore.createPack(context, "Tags");
+        GboardCustomStickersStore.addSticker(context, pack.id, png(16, 16));
+        GboardCustomStickersStore.addSticker(context, pack.id, png(24, 24));
+        List<String> stickers = GboardCustomStickersStore.findPack(context, pack.id).stickers;
+
+        GboardCustomStickersStore.setTags(context, pack.id, List.of(stickers.get(1)),
+                " Cười ,, haha
+");
+        GboardCustomStickersStore.Pack saved = GboardCustomStickersStore.findPack(context, pack.id);
+        assertEquals("Cười, haha", saved.tagsOf(stickers.get(1)));
+        assertEquals("", saved.tagsOf(stickers.get(0)));
+
+        List<GboardCustomStickersSuggestions.Match> matches =
+                GboardCustomStickersSuggestions.match(List.of(saved), "CUOI");
+        assertEquals(1, matches.size());
+        assertEquals(stickers.get(1), matches.get(0).fileName);
+        assertTrue(GboardCustomStickersSuggestions.match(List.of(saved), "h").isEmpty());
+        assertTrue(GboardCustomStickersSuggestions.match(List.of(saved), "hah").isEmpty());
+
+        GboardCustomStickersStore.setTags(context, pack.id, List.of(stickers.get(1)), " , ");
+        assertTrue(GboardCustomStickersStore.findPack(context, pack.id).tags.isEmpty());
+    }
+
     @Test public void coverDefaultsToFirstStickerAndFallsBackWhenDeleted() throws Exception {
         GboardCustomStickersStore.Pack pack = GboardCustomStickersStore.createPack(context, "Cover");
         assertNull(pack.cover);

@@ -27,6 +27,24 @@ public final class GboardTextExpanderTest {
     }
 
     @Test
+    public void matchingShortcutsArePrefixMatchesIgnoringCase() {
+        Map<String, String> shortcuts = new LinkedHashMap<>();
+        shortcuts.put("addr", "1 Main St");
+        shortcuts.put("Admin", "admin@example.com");
+        shortcuts.put("brb", "be right back");
+        shortcuts.put(";sig", "Regards");
+        assertEquals(java.util.List.of("addr", "Admin"),
+                GboardTextExpander.matchingShortcuts(shortcuts, "AD", 3));
+        assertEquals(java.util.List.of("addr"),
+                GboardTextExpander.matchingShortcuts(shortcuts, "ad", 1));
+        assertEquals(java.util.List.of(";sig"),
+                GboardTextExpander.matchingShortcuts(shortcuts, ";", 3));
+        assertTrue(GboardTextExpander.matchingShortcuts(shortcuts, "a", 3).isEmpty());
+        assertTrue(GboardTextExpander.matchingShortcuts(shortcuts, "addrx", 3).isEmpty());
+        assertTrue(GboardTextExpander.matchingShortcuts(shortcuts, null, 3).isEmpty());
+    }
+
+    @Test
     public void expandReplacesVariablesAndFindsTheCursor() {
         GboardTextExpander.Expansion plain =
                 GboardTextExpander.expand("Today {date} {time}: {clipboard}", VARIABLES);

@@ -1155,6 +1155,8 @@
     <string name="gboard_patches_text_expander_entry_summary">Gõ một từ tắt rồi nhấn Cách để chèn đoạn văn dài.</string>
     <string name="gboard_patches_text_expander_summary">Gõ từ tắt như ;dc rồi nhấn Cách để thay bằng nội dung của nó. Nội dung có thể dùng {date}, {time}, {clipboard} và {cursor} để đặt con trỏ. Bỏ qua ô mật khẩu.</string>
     <string name="gboard_patches_text_expander_section_shortcuts">Từ tắt</string>
+    <string name="gboard_patches_text_expander_suggestions_title">Gợi ý phím tắt khi gõ</string>
+    <string name="gboard_patches_text_expander_suggestions_summary">Hiện các phím tắt khớp phía trên bàn phím. Chạm vào để mở rộng.</string>
     <string name="gboard_patches_text_expander_add">Thêm từ tắt</string>
     <string name="gboard_patches_text_expander_empty">Chưa có từ tắt nào</string>
     <string name="gboard_patches_text_expander_shortcut_hint">Từ tắt, một từ (vd. ;dc)</string>
@@ -1222,6 +1224,13 @@
     <string name="gboard_patches_custom_stickers_section_sticker">Sticker</string>
     <string name="gboard_patches_custom_stickers_save">Lưu</string>
     <string name="gboard_patches_custom_stickers_saved">Đã lưu %1$d sticker.</string>
+    <string name="gboard_patches_custom_stickers_section_typing">Khi gõ</string>
+    <string name="gboard_patches_custom_stickers_suggestions_title">Gợi ý sticker khi gõ</string>
+    <string name="gboard_patches_custom_stickers_suggestions_summary">Khi từ bạn gõ khớp với thẻ của sticker, sticker hiện phía trên bàn phím. Chạm để gửi.</string>
+    <string name="gboard_patches_custom_stickers_tags">Thẻ</string>
+    <string name="gboard_patches_custom_stickers_tags_summary">Các từ sẽ gợi ý những sticker này khi gõ</string>
+    <string name="gboard_patches_custom_stickers_tags_hint">Cách nhau bằng dấu phẩy: cười, haha</string>
+    <string name="gboard_patches_custom_stickers_suggestion_unsupported">Ứng dụng này không nhận sticker ở đây.</string>
     <string name="gboard_patches_custom_stickers_save_partial">Đã lưu %1$d, %2$d sticker không lưu được.</string>
     <string name="gboard_patches_custom_stickers_grid_hint">Chạm để sửa, giữ rồi kéo để đổi chỗ.</string>
     <string name="gboard_patches_custom_stickers_pack_list_hint">Giữ rồi kéo một gói để đổi thứ tự.</string>

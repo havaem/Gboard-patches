@@ -1158,6 +1158,8 @@
     <string name="gboard_patches_text_expander_entry_summary">Type a shortcut and press Space to insert longer text.</string>
     <string name="gboard_patches_text_expander_summary">Type a shortcut such as ;addr and press Space to replace it with its text. Expansions can use {date}, {time}, {clipboard} and {cursor} to place the cursor. Password fields are skipped.</string>
     <string name="gboard_patches_text_expander_section_shortcuts">Shortcuts</string>
+    <string name="gboard_patches_text_expander_suggestions_title">Suggest shortcuts while typing</string>
+    <string name="gboard_patches_text_expander_suggestions_summary">Shows matching shortcuts above the keyboard. Tap one to expand it.</string>
     <string name="gboard_patches_text_expander_add">Add shortcut</string>
     <string name="gboard_patches_text_expander_empty">No shortcuts yet</string>
     <string name="gboard_patches_text_expander_shortcut_hint">Shortcut, one word (e.g. ;addr)</string>
@@ -1225,6 +1227,13 @@
     <string name="gboard_patches_custom_stickers_section_sticker">Sticker</string>
     <string name="gboard_patches_custom_stickers_save">Save</string>
     <string name="gboard_patches_custom_stickers_saved">%1$d stickers saved.</string>
+    <string name="gboard_patches_custom_stickers_section_typing">While typing</string>
+    <string name="gboard_patches_custom_stickers_suggestions_title">Suggest stickers while typing</string>
+    <string name="gboard_patches_custom_stickers_suggestions_summary">When the word you type matches a sticker\'s tags, the sticker appears above the keyboard. Tap it to send.</string>
+    <string name="gboard_patches_custom_stickers_tags">Tags</string>
+    <string name="gboard_patches_custom_stickers_tags_summary">Words that suggest these stickers while typing</string>
+    <string name="gboard_patches_custom_stickers_tags_hint">Separate with commas: smile, haha</string>
+    <string name="gboard_patches_custom_stickers_suggestion_unsupported">This app doesn\'t accept stickers here.</string>
     <string name="gboard_patches_custom_stickers_save_partial">%1$d saved, %2$d could not be saved.</string>
     <string name="gboard_patches_custom_stickers_grid_hint">Tap to edit, hold and drag to move. Messenger sends stickers marked Photo as photos.</string>
     <string name="gboard_patches_custom_stickers_pack_list_hint">Hold and drag a pack to reorder it.</string>
