@@ -2,6 +2,8 @@ package dev.jason.gboardpatches.extension.typingsuggestions;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
@@ -23,6 +25,7 @@ import dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersSugg
 final class GboardTypingSuggestionsView {
     static final String TAG = "gboard-patches-typing-suggestions";
     private static final int HEIGHT_DP = 44;
+    private static final int DEFAULT_HEADER_DP = 48;
 
     private GboardTypingSuggestionsView() { }
 
@@ -46,10 +49,15 @@ final class GboardTypingSuggestionsView {
             return;
         }
         Context context = host.getContext();
-        boolean dark = (context.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        int surface = dark ? 0xff303134 : 0xfff1f3f4;
-        int textColor = dark ? Color.WHITE : 0xff202124;
+        removeFrom(host);
+        int top = Math.max(0, keyboardTop - hostLocation[1]);
+        int height = headerHeight(host, host, keyboardTop, 0, 0);
+        if (height == 0) height = dp(context, DEFAULT_HEADER_DP);
+        // The row covers Gboard's word suggestions completely, in the strip's own color.
+        int strip = stripColor(host, top);
+        boolean darkStrip = luminance(strip) < 0.5;
+        int surface = blend(strip, darkStrip ? Color.WHITE : Color.BLACK, 0.08f);
+        int textColor = darkStrip ? Color.WHITE : 0xff202124;
 
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -84,19 +92,78 @@ final class GboardTypingSuggestionsView {
 
         HorizontalScrollView scroll = new HorizontalScrollView(context);
         scroll.setTag(TAG);
+        scroll.setBackgroundColor(strip);
+        scroll.setClickable(true);
         scroll.setHorizontalScrollBarEnabled(false);
         scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
         scroll.setElevation(dp(context, 24));
-        scroll.addView(row, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        int chipHeight = Math.min(height, dp(context, HEIGHT_DP)) - dp(context, 6);
+        FrameLayout.LayoutParams rowParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, chipHeight);
+        rowParams.gravity = Gravity.CENTER_VERTICAL;
+        scroll.addView(row, rowParams);
 
-        removeFrom(host);
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, dp(context, HEIGHT_DP));
-        params.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
-        params.topMargin = Math.max(0, keyboardTop - hostLocation[1] + dp(context, 4));
+                ViewGroup.LayoutParams.MATCH_PARENT, height);
+        params.gravity = Gravity.TOP;
+        params.topMargin = top;
         host.addView(scroll, params);
         scroll.bringToFront();
+    }
+
+    /** Height of the suggestion strip: the full-width bar that starts at the keyboard top. */
+    private static int headerHeight(FrameLayout host, View current, int keyboardTop, int best,
+            int depth) {
+        if (current == null || depth > 16 || current.getVisibility() != View.VISIBLE
+                || TAG.equals(current.getTag())) {
+            return best;
+        }
+        if (current != host && current.getWidth() >= Math.round(host.getWidth() * 0.85f)) {
+            int[] location = new int[2];
+            current.getLocationOnScreen(location);
+            int height = current.getHeight();
+            if (Math.abs(location[1] - keyboardTop) <= 2
+                    && height >= dp(host.getContext(), 32) && height <= dp(host.getContext(), 80)) {
+                best = Math.max(best, height);
+            }
+        }
+        if (current instanceof ViewGroup group) {
+            for (int index = 0; index < group.getChildCount(); index++) {
+                best = headerHeight(host, group.getChildAt(index), keyboardTop, best, depth + 1);
+            }
+        }
+        return best;
+    }
+
+    /** Samples the strip's background near its right edge, where no suggestion text sits. */
+    private static int stripColor(FrameLayout host, int top) {
+        boolean dark = (host.getContext().getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        int fallback = dark ? 0xff202124 : 0xffffffff;
+        try {
+            Bitmap pixel = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(pixel);
+            canvas.translate(-(host.getWidth() - dp(host.getContext(), 2)),
+                    -(top + dp(host.getContext(), 3)));
+            host.draw(canvas);
+            int color = pixel.getPixel(0, 0);
+            pixel.recycle();
+            return Color.alpha(color) == 255 ? color : fallback;
+        } catch (Throwable unavailable) {
+            return fallback;
+        }
+    }
+
+    private static double luminance(int color) {
+        return (0.299 * Color.red(color) + 0.587 * Color.green(color)
+                + 0.114 * Color.blue(color)) / 255.0;
+    }
+
+    private static int blend(int from, int to, float amount) {
+        return Color.rgb(
+                Math.round(Color.red(from) + (Color.red(to) - Color.red(from)) * amount),
+                Math.round(Color.green(from) + (Color.green(to) - Color.green(from)) * amount),
+                Math.round(Color.blue(from) + (Color.blue(to) - Color.blue(from)) * amount));
     }
 
     static void removeFrom(FrameLayout host) {
@@ -120,7 +187,7 @@ final class GboardTypingSuggestionsView {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 width, ViewGroup.LayoutParams.MATCH_PARENT);
         int margin = dp(context, 4);
-        params.setMargins(margin, dp(context, 2), margin, dp(context, 2));
+        params.setMargins(margin, 0, margin, 0);
         return params;
     }
 

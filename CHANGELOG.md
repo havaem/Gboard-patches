@@ -1,3 +1,13 @@
+## [4.7.1-dev.2](https://github.com/havaem/Gboard-patches/compare/v4.7.1-dev.1...v4.7.1-dev.2) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* **Gboard / Text Expander** and **Custom Stickers:** suggestions while typing now cover Gboard's word suggestion strip completely, in the strip's own color, instead of floating over the words.
+
+### 🐛 Sửa lỗi
+
+* **Gboard / Gõ tắt** và **Sticker tùy chỉnh:** gợi ý khi gõ giờ phủ kín dải gợi ý chữ của Gboard, cùng màu với dải đó, không còn nằm đè lên các chữ gợi ý.
+
 ## [4.7.1-dev.1](https://github.com/havaem/Gboard-patches/compare/v4.7.0-dev.7...v4.7.1-dev.1) (2026-12-03)
 
 ### 💄 Improvements
