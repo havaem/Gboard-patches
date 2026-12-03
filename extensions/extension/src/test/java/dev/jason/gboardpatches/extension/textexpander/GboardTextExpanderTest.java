@@ -100,6 +100,13 @@ public final class GboardTextExpanderTest {
     }
 
     @Test
+    public void decodeAcceptsWindowsLineEndings() {
+        Map<String, String> decoded = GboardTextExpander.decode("a\tone\r\nb\ttwo\r\n");
+        assertEquals("one", decoded.get("a"));
+        assertEquals("two", decoded.get("b"));
+    }
+
+    @Test
     public void shortcutMustBeOneShortWord() {
         assertTrue(GboardTextExpander.validShortcut(";addr"));
         assertFalse(GboardTextExpander.validShortcut("two words"));

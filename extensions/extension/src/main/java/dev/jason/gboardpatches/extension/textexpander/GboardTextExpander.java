@@ -104,7 +104,7 @@ public final class GboardTextExpander {
     public static Map<String, String> decode(String value) {
         Map<String, String> result = new LinkedHashMap<>();
         if (value == null || value.isEmpty()) return result;
-        for (String line : value.split("\n")) {
+        for (String line : value.split("\r?\n")) {
             int tab = line.indexOf('\t');
             if (tab <= 0) continue;
             String shortcut = unescape(line.substring(0, tab));

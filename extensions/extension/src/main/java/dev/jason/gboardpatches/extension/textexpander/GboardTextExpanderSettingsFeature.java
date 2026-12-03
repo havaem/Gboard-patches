@@ -152,7 +152,7 @@ public final class GboardTextExpanderSettingsFeature implements GboardPatchesSet
                     Map<String, String> merged =
                             new LinkedHashMap<>(GboardTextExpanderSettings.shortcuts(preferences));
                     merged.putAll(imported);
-                    save(host, preferences, merged);
+                    if (!save(host, preferences, merged)) return;
                     GboardPatchesSettingsContract.showMessage(host, String.format(
                             java.util.Locale.ROOT,
                             text(R.string.gboard_patches_text_expander_imported),
@@ -161,13 +161,15 @@ public final class GboardTextExpanderSettingsFeature implements GboardPatchesSet
     }
 
     @SuppressLint("ApplySharedPref")
-    private void save(GboardPatchesSettingsContract.FeatureHost host,
+    private boolean save(GboardPatchesSettingsContract.FeatureHost host,
             SharedPreferences preferences, Map<String, String> shortcuts) {
-        if (!GboardTextExpanderSettings.writeShortcuts(preferences, shortcuts)) {
+        boolean saved = GboardTextExpanderSettings.writeShortcuts(preferences, shortcuts);
+        if (!saved) {
             GboardPatchesSettingsContract.showMessage(host,
                     text(R.string.gboard_patches_text_expander_save_failed));
         }
         GboardPatchesSettingsContract.refresh(host);
+        return saved;
     }
 
     private static String preview(String expansion) {
