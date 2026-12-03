@@ -302,6 +302,57 @@ public class GboardCustomStickersStoreTest {
         assertTrue(stored.length() <= GboardCustomStickersStore.MAX_STICKER_BYTES);
     }
 
+    @Test public void smallGifsAreKeptAnimatedAndSkipDefaultEdits() throws Exception {
+        byte[] animated = gif(2);
+        byte[] still = gif(1);
+        assertTrue(GboardCustomStickersStore.isAnimated(animated));
+        assertFalse(GboardCustomStickersStore.isAnimated(still));
+        assertFalse(GboardCustomStickersStore.isAnimated(webp(8, 8)));
+        assertFalse(GboardCustomStickersStore.isAnimated(png(8, 8)));
+
+        GboardCustomStickersStore.Pack pack = GboardCustomStickersStore.createPack(context, "Gifs");
+        GboardCustomStickersStore.setDefaults(context, pack.id,
+                new GboardCustomStickersStore.Edits(0, 30, 6, Color.BLACK));
+        GboardCustomStickersStore.addSticker(context, pack.id, animated);
+        GboardCustomStickersStore.addSticker(context, pack.id, still);
+        GboardCustomStickersStore.Pack saved = GboardCustomStickersStore.findPack(context, pack.id);
+
+        // Gboard shares by extension, so the animated file must stay a byte-identical .gif.
+        String kept = saved.stickers.get(0);
+        assertTrue(kept.endsWith(".gif"));
+        assertTrue(saved.editsOf(kept).isEmpty());
+        // Animated stickers are never edited, even when asked to.
+        assertEquals(kept, GboardCustomStickersStore.saveEdited(context, pack.id, kept,
+                new GboardCustomStickersStore.Edits(0, 20, 8, Color.WHITE)));
+        assertTrue(GboardCustomStickersStore.findPack(context, pack.id).editsOf(kept).isEmpty());
+        assertArrayEquals(animated, java.nio.file.Files.readAllBytes(
+                GboardCustomStickersStore.stickerFile(context, pack.id, kept).toPath()));
+        // A one-frame GIF still gets the pack's default edits.
+        assertFalse(saved.editsOf(saved.stickers.get(1)).isEmpty());
+        assertTrue(saved.sourceOf(saved.stickers.get(1)).endsWith(".gif"));
+
+        ByteArrayOutputStream archive = new ByteArrayOutputStream();
+        GboardCustomStickersStore.exportPack(context, pack.id, archive);
+        GboardCustomStickersStore.Pack imported = GboardCustomStickersStore.importArchive(
+                context, archive.toByteArray(), "x").get(0);
+        assertEquals(saved.stickers, imported.stickers);
+        assertArrayEquals(animated, java.nio.file.Files.readAllBytes(
+                GboardCustomStickersStore.stickerFile(context, imported.id, kept).toPath()));
+    }
+
+    /** A 1x1 GIF with {@code frames} frames, each behind a graphic control extension. */
+    private static byte[] gif(int frames) {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        byte[] header = {'G', 'I', 'F', '8', '9', 'a', 1, 0, 1, 0,
+                (byte) 0x80, 0, 0, 0, 0, 0, (byte) 0xFF, (byte) 0xFF, (byte) 0xFF};
+        byte[] frame = {0x21, (byte) 0xF9, 4, 0, 10, 0, 0, 0,
+                0x2C, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x44, 1, 0};
+        output.write(header, 0, header.length);
+        for (int i = 0; i < frames; i++) output.write(frame, 0, frame.length);
+        output.write(0x3B);
+        return output.toByteArray();
+    }
+
     private static byte[] noisePng(int width, int height) {
         Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         java.util.Random random = new java.util.Random(1);

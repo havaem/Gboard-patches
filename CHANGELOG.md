@@ -1,3 +1,23 @@
+## [4.7.0](https://github.com/havaem/Gboard-patches/compare/v4.6.0...v4.7.0) (2026-12-03)
+
+### ✨ New Features
+
+* **Gboard / Custom Stickers:** GIF and WebP stickers up to 512 px and 1 MB now keep their animation in the keyboard and when sent, instead of becoming still images. Larger ones are still saved as still images. Animated stickers are never edited: default edits skip them, and the editor shows them as not editable. Animated stickers edited in an earlier version get a **Restore animation** button.
+
+### 💄 Improvements
+
+* **Gboard / Custom Stickers:** shorter, clearer descriptions and hints in the sticker settings; the redundant summary under **Show in keyboard** is gone.
+* **Gboard / Custom Stickers:** shorter Vietnamese hint above the sticker grid.
+
+### ✨ Tính năng mới
+
+* **Gboard / Custom Stickers:** sticker GIF và WebP tối đa 512 px và 1 MB giờ giữ nguyên chuyển động trên bàn phím và khi gửi, không còn bị thành ảnh tĩnh. Ảnh lớn hơn vẫn được lưu thành ảnh tĩnh. Sticker động không bao giờ bị chỉnh sửa: chỉnh sửa mặc định bỏ qua chúng, và trình chỉnh sửa báo là không sửa được. Sticker động đã bị sửa ở bản trước có nút **Khôi phục chuyển động**.
+
+### 💄 Cải tiến
+
+* **Gboard / Custom Stickers:** mô tả và gợi ý trong phần cài đặt sticker ngắn gọn, rõ ràng hơn; bỏ dòng mô tả thừa dưới **Hiện trên bàn phím**.
+* **Gboard / Custom Stickers:** gợi ý tiếng Việt phía trên lưới sticker ngắn gọn hơn.
+
 ## [4.6.0](https://github.com/havaem/Gboard-patches/compare/v4.5.0...v4.6.0) (2026-12-03)
 
 ### ✨ New Features

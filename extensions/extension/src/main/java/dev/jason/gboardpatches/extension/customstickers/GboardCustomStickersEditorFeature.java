@@ -33,6 +33,8 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
     private int cornerPercent;
     private int outlineWidth;
     private int outlineColor = GboardCustomStickersUi.OUTLINE_COLORS[0];
+    // Targets whose original image is animated; checked once, on first build.
+    private Set<String> animated;
     private volatile String busy;
 
     GboardCustomStickersEditorFeature(GboardCustomStickersUi ui, String packId,
@@ -96,9 +98,24 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
                     GboardCustomStickersStore.findPack(hostContext, packId);
             List<String> live = new ArrayList<>(targets);
             if (pack != null) live.retainAll(pack.stickers);
+            if (pack != null && animated == null) {
+                animated = new LinkedHashSet<>();
+                for (String target : defaultsMode ? Collections.<String>emptyList() : live) {
+                    if (GboardCustomStickersStore.isAnimated(GboardCustomStickersStore
+                            .stickerFile(hostContext, packId, pack.sourceOf(target)))) {
+                        animated.add(target);
+                    }
+                }
+            }
+            // Animated stickers are never edited, so only still ones are rendered and saved.
+            List<String> editable = new ArrayList<>(live);
+            if (animated != null) editable.removeAll(animated);
             String sample = pack == null ? null
                     : defaultsMode ? (pack.stickers.isEmpty() ? null : pack.stickers.get(0))
-                    : live.isEmpty() ? null : live.get(0);
+                    : editable.isEmpty() ? null : editable.get(0);
+            if (sample == null && !defaultsMode && !live.isEmpty()) {
+                return animatedScreen(host, hostContext, pack, live);
+            }
             if (sample == null) {
                 return ui.statusScreen(ui.entryTitle, ui.text(defaultsMode
                         ? R.string.gboard_patches_custom_stickers_defaults_needs_sticker
@@ -138,6 +155,13 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
                                     "Round corners"),
                             ui.text(R.string.gboard_patches_custom_stickers_outline, "Outline"));
             GboardCustomStickersStore.Edits edits = edits();
+            if (defaultsMode || editable.size() < live.size()) {
+                sections.add(noteSection(defaultsMode
+                        ? ui.text(R.string.gboard_patches_custom_stickers_defaults_animated_note,
+                                "Not applied to animated stickers.")
+                        : ui.text(R.string.gboard_patches_custom_stickers_animated_skipped,
+                                "Animated stickers are skipped.")));
+            }
             sections.add(new GboardPatchesSettingsContract.Section(null,
                     Collections.singletonList(new GboardPatchesSettingsContract.CustomViewRow(
                             viewHost -> GboardCustomStickersViews.createEditorPreview(
@@ -185,11 +209,50 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
                             ui.text(R.string.gboard_patches_custom_stickers_save, "Save"),
                             "", changed() && progress == null,
                             () -> runSafely("save sticker edits",
-                                    () -> save(host, hostContext, live))));
+                                    () -> save(host, hostContext, editable))));
         } catch (Throwable throwable) {
             Log.w(TAG, "Failed to render sticker editor", throwable);
             return ui.errorScreen();
         }
+    }
+
+    /** Only animated stickers were opened: nothing to edit, the sticker actions stay. */
+    private GboardPatchesSettingsContract.Screen animatedScreen(
+            GboardPatchesSettingsContract.FeatureHost host, Context hostContext,
+            GboardCustomStickersStore.Pack pack, List<String> live) {
+        String title = live.size() > 1
+                ? String.format(Locale.ROOT, ui.text(
+                        R.string.gboard_patches_custom_stickers_edit_count,
+                        "Edit %1$d stickers"), live.size())
+                : String.format(Locale.ROOT, ui.text(
+                        R.string.gboard_patches_custom_stickers_sticker_item, "Sticker %1$d"),
+                        pack.stickers.indexOf(live.get(0)) + 1);
+        List<GboardPatchesSettingsContract.Section> sections = new ArrayList<>();
+        sections.add(noteSection(ui.text(R.string.gboard_patches_custom_stickers_animated_note,
+                "Animated stickers cannot be edited.")));
+        List<String> stillEdited = new ArrayList<>(live);
+        stillEdited.retainAll(pack.edited.keySet());
+        if (!stillEdited.isEmpty()) {
+            // Edited before animated stickers were left alone: offer the original back.
+            sections.add(new GboardPatchesSettingsContract.Section(null, Collections.singletonList(
+                    new GboardPatchesSettingsContract.ActionRow(ui.text(
+                            R.string.gboard_patches_custom_stickers_restore_animation,
+                            "Restore animation"), "", busy == null,
+                            () -> runSafely("restore sticker animation",
+                                    () -> save(host, hostContext, stillEdited,
+                                            GboardCustomStickersStore.Edits.NONE))))));
+        }
+        if (live.size() == 1) sections.add(stickerSection(host, hostContext, pack, live.get(0)));
+        return new GboardPatchesSettingsContract.Screen(
+                title, ui.headerBadge, title, pack.name,
+                ui.progressBlocks(busy), sections,
+                GboardPatchesSettingsContract.RefreshPolicy.none(),
+                GboardPatchesSettingsContract.PanelStyle.FLAT, null);
+    }
+
+    private static GboardPatchesSettingsContract.Section noteSection(String note) {
+        return new GboardPatchesSettingsContract.Section(null, Collections.singletonList(
+                new GboardPatchesSettingsContract.InfoRow(note, "", true)));
     }
 
     private GboardPatchesSettingsContract.Section stickerSection(
@@ -249,7 +312,11 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
     /** Saves the defaults, or re-renders each sticker from its own original. */
     private void save(GboardPatchesSettingsContract.FeatureHost host, Context hostContext,
             List<String> fileNames) {
-        GboardCustomStickersStore.Edits edits = edits();
+        save(host, hostContext, fileNames, edits());
+    }
+
+    private void save(GboardPatchesSettingsContract.FeatureHost host, Context hostContext,
+            List<String> fileNames, GboardCustomStickersStore.Edits edits) {
         busy = "";
         GboardPatchesSettingsContract.refresh(host);
         // Decoding, editing and encoding 512 px stickers is too slow for the UI thread.
