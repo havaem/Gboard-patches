@@ -1,3 +1,13 @@
+## [4.7.0-dev.7](https://github.com/havaem/Gboard-patches/compare/v4.7.0-dev.6...v4.7.0-dev.7) (2026-12-03)
+
+### 📝 Documentation
+
+* README now lists **Text Expander** and **Vietnamese Tone Style** under Included Patches, and the **Custom Stickers**, **Incognito Mode Toggle** and **Snippets & Scripts** entries describe sticker tags, auto-incognito apps and the Gemini/Claude examples.
+
+### 📝 Tài liệu
+
+* README giờ có **Text Expander** và **Vietnamese Tone Style** trong danh sách patch, và mục **Custom Stickers**, **Incognito Mode Toggle**, **Snippets & Scripts** có mô tả thẻ sticker, tự bật ẩn danh theo app và ví dụ Gemini/Claude.
+
 ## [4.7.0-dev.6](https://github.com/havaem/Gboard-patches/compare/v4.7.0-dev.5...v4.7.0-dev.6) (2026-12-03)
 
 ### ✨ New Features
