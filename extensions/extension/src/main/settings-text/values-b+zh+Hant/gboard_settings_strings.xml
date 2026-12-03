@@ -602,6 +602,13 @@
     <string name="gboard_patches_manual_incognito_auto_apps_save">儲存</string>
     <string name="gboard_patches_manual_incognito_error_title">無痕模式設定無法使用</string>
     <string name="gboard_patches_manual_incognito_error_summary">無痕模式設定畫面載入失敗。請重新開啟 Gboard 設定再試一次。</string>
+    <string name="gboard_patches_bug_report_title">錯誤回報</string>
+    <string name="gboard_patches_bug_report_summary">將版本、已啟用的修補與最近的鍵盤記錄存成檔案，方便附加到 GitHub Issue。</string>
+    <string name="gboard_patches_bug_report_contents_title">檔案內容</string>
+    <string name="gboard_patches_bug_report_contents_summary">包含 Gboard 與 Patches 版本、Android 版本、手機型號、已修補的功能、Patches 設定與 Gboard 最近的記錄。捷徑、指令碼等文字設定不會寫入，只保留長度。張貼前請先檢查檔案。</string>
+    <string name="gboard_patches_bug_report_save">儲存錯誤回報</string>
+    <string name="gboard_patches_bug_report_saved">已儲存錯誤回報。</string>
+    <string name="gboard_patches_bug_report_failed">無法建立錯誤回報。</string>
     <string name="gboard_patches_long_press_quick_actions_title">長按編輯快捷鍵</string>
     <string name="gboard_patches_long_press_quick_actions_summary">長按指定字母鍵，顯示全選、復原、複製、剪下、貼上與重做操作。</string>
     <string name="gboard_patches_long_press_quick_actions_error_title">長按編輯快捷鍵無法使用</string>

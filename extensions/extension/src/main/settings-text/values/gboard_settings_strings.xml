@@ -602,6 +602,13 @@
     <string name="gboard_patches_manual_incognito_auto_apps_save">Save</string>
     <string name="gboard_patches_manual_incognito_error_title">Incognito settings unavailable</string>
     <string name="gboard_patches_manual_incognito_error_summary">The incognito settings screen failed to load. Reopen Gboard settings and try again.</string>
+    <string name="gboard_patches_bug_report_title">Bug report</string>
+    <string name="gboard_patches_bug_report_summary">Save versions, enabled patches and recent keyboard logs to a file you can attach to a GitHub issue.</string>
+    <string name="gboard_patches_bug_report_contents_title">What the file contains</string>
+    <string name="gboard_patches_bug_report_contents_summary">Gboard and Patches versions, Android version, phone model, patched features, Patches settings and Gboard\'s recent log. Text settings such as shortcuts and scripts are left out; only their length is kept. Read the file before you post it.</string>
+    <string name="gboard_patches_bug_report_save">Save bug report</string>
+    <string name="gboard_patches_bug_report_saved">Bug report saved.</string>
+    <string name="gboard_patches_bug_report_failed">The bug report could not be created.</string>
     <string name="gboard_patches_long_press_quick_actions_title">Long-Press Editing Shortcuts</string>
     <string name="gboard_patches_long_press_quick_actions_summary">Long-press designated letter keys to show Select all, Undo, Copy, Cut, Paste, and Redo actions.</string>
     <string name="gboard_patches_long_press_quick_actions_error_title">Long-Press Editing Shortcuts unavailable</string>

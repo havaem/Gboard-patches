@@ -600,6 +600,13 @@
     <string name="gboard_patches_manual_incognito_auto_apps_save">Lưu</string>
     <string name="gboard_patches_manual_incognito_error_title">Cài đặt Chế độ ẩn danh không khả dụng</string>
     <string name="gboard_patches_manual_incognito_error_summary">Không thể tải màn hình cài đặt chế độ ẩn danh. Hãy mở lại cài đặt Gboard và thử lại.</string>
+    <string name="gboard_patches_bug_report_title">Báo cáo lỗi</string>
+    <string name="gboard_patches_bug_report_summary">Lưu phiên bản, các patch đang bật và log gần đây của bàn phím vào một file để đính kèm khi báo lỗi trên GitHub.</string>
+    <string name="gboard_patches_bug_report_contents_title">File gồm những gì</string>
+    <string name="gboard_patches_bug_report_contents_summary">Phiên bản Gboard và Patches, phiên bản Android, mẫu điện thoại, các tính năng đã vá, cài đặt Patches và log gần đây của Gboard. Các cài đặt dạng chữ như phím tắt và script không được ghi, chỉ ghi độ dài. Hãy đọc lại file trước khi đăng.</string>
+    <string name="gboard_patches_bug_report_save">Lưu báo cáo lỗi</string>
+    <string name="gboard_patches_bug_report_saved">Đã lưu báo cáo lỗi.</string>
+    <string name="gboard_patches_bug_report_failed">Không tạo được báo cáo lỗi.</string>
     <string name="gboard_patches_long_press_quick_actions_title">Phím tắt chỉnh sửa khi nhấn giữ</string>
     <string name="gboard_patches_long_press_quick_actions_summary">Nhấn giữ các phím chữ được chỉ định để hiển thị thao tác Chọn tất cả, Hoàn tác, Sao chép, Cắt, Dán và Làm lại.</string>
     <string name="gboard_patches_long_press_quick_actions_error_title">Phím tắt chỉnh sửa khi nhấn giữ không khả dụng</string>
