@@ -3,10 +3,30 @@
 ### ✨ New Features
 
 * **Gboard / Clipboard Enhancements:** new **Remove tracking parameters from copied links** switch, off by default. Links lose tracking-only parameters such as `utm_*`, `fbclid`, `gclid` and YouTube/Spotify `si` before they are saved to the clipboard history. Other parameters stay.
+* **Gboard:** new **Hide Long-Press Accents** patch: hides accented Latin letter variants in letter long-press popups while keeping long-press symbols (such as `@`, `#` and digits), editing shortcuts and non-Latin keyboards untouched. Off by default; enable it under **Patches → Keys, Layout & Symbols → Hide Long-Press Accents**. **Kept accented letters** and multi-select **Language presets** (FR, DE, ES, PT, IT, TR, PL, Nordic, CS/SK, VI) keep chosen letters in both cases; an empty list hides all accents.
+* **Gboard / Second Toolbar Row:** new **Layout** section with **Button alignment** (left, center, distribute evenly), **Icon size** (50–150%) and **Row height** (0–150%) sliders.
+* **Gboard / Clipboard Enhancements:** **Columns** adds a **Custom** option for 1–10 columns.
+* **Gboard:** settings text input dialogs and the keyboard preview test box wrap to up to 6 lines instead of scrolling on one line.
+
+### 🐛 Bug Fixes
+
+* **Gboard / Second Toolbar Row:** icons now match the main toolbar icon size instead of looking larger on some devices.
+* **Gboard / Second Toolbar Row:** fix buttons appearing disabled or missing on the first keyboard open after switching to Gboard or restarting it.
+* **Gboard / Clipboard Enhancements** and **Custom Symbols:** fix patching failure (`IndexOutOfBoundsException: Index 0 out of bounds for length 0`) on **Morphe Manager 2.10.0** (Morphe Patcher 2.8.0), while staying compatible with earlier versions.
 
 ### ✨ Tính năng mới
 
 * **Gboard / Clipboard Enhancements:** công tắc mới **Xóa tham số theo dõi khỏi liên kết đã sao chép**, tắt mặc định. Liên kết được gỡ các tham số chỉ để theo dõi như `utm_*`, `fbclid`, `gclid` và `si` của YouTube/Spotify trước khi lưu vào lịch sử bảng nhớ tạm. Các tham số khác giữ nguyên.
+* **Gboard:** patch mới **Hide Long-Press Accents**: ẩn các biến thể chữ Latin có dấu trong popup nhấn giữ, vẫn giữ ký hiệu nhấn giữ (như `@`, `#`, chữ số), phím tắt chỉnh sửa và bàn phím không phải Latin. Tắt mặc định; bật trong **Patches → Keys, Layout & Symbols → Hide Long-Press Accents**. **Chữ có dấu được giữ lại** và **Mẫu ngôn ngữ** chọn nhiều (FR, DE, ES, PT, IT, TR, PL, Bắc Âu, CS/SK, VI) giữ các chữ đã chọn ở cả chữ hoa và thường; để trống danh sách thì ẩn mọi chữ có dấu.
+* **Gboard / Second Toolbar Row:** mục **Bố cục** mới với **Căn nút** (trái, giữa, dàn đều), thanh trượt **Cỡ biểu tượng** (50–150%) và **Chiều cao hàng** (0–150%).
+* **Gboard / Clipboard Enhancements:** **Số cột** có thêm tùy chọn **Tùy chỉnh** từ 1–10 cột.
+* **Gboard:** ô nhập văn bản trong cài đặt và ô thử bàn phím xuống dòng tối đa 6 dòng thay vì cuộn trên một dòng.
+
+### 🐛 Sửa lỗi
+
+* **Gboard / Second Toolbar Row:** biểu tượng giờ cùng cỡ với thanh công cụ chính, không còn to hơn trên một số máy.
+* **Gboard / Second Toolbar Row:** sửa lỗi nút bị mờ hoặc thiếu ở lần mở bàn phím đầu tiên sau khi chuyển sang Gboard hoặc khởi động lại.
+* **Gboard / Clipboard Enhancements** và **Custom Symbols:** sửa lỗi vá thất bại (`IndexOutOfBoundsException: Index 0 out of bounds for length 0`) trên **Morphe Manager 2.10.0** (Morphe Patcher 2.8.0), vẫn tương thích với các bản cũ.
 
 ## [4.6.0-dev.5](https://github.com/havaem/Gboard-patches/compare/v4.6.0-dev.4...v4.6.0-dev.5) (2026-12-02)
 
