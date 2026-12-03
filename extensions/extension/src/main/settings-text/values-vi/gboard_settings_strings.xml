@@ -1187,7 +1187,7 @@
     <string name="gboard_patches_custom_stickers_show_in_keyboard">Hiện trên bàn phím</string>
     <string name="gboard_patches_custom_stickers_show_in_keyboard_summary">Hiện gói này trong thẻ Sticker của Gboard.</string>
     <string name="gboard_patches_custom_stickers_add">Thêm sticker</string>
-    <string name="gboard_patches_custom_stickers_add_summary">Ảnh PNG, WebP, JPEG hoặc GIF, mỗi ảnh tối đa 8 MB. GIF sẽ thành ảnh tĩnh.</string>
+    <string name="gboard_patches_custom_stickers_add_summary">Ảnh PNG, WebP, JPEG hoặc GIF, mỗi ảnh tối đa 8 MB. GIF và WebP tối đa 512 px và 1 MB giữ nguyên chuyển động; ảnh lớn hơn sẽ thành ảnh tĩnh.</string>
     <string name="gboard_patches_custom_stickers_rename">Đổi tên gói</string>
     <string name="gboard_patches_custom_stickers_delete_pack">Xóa gói</string>
     <string name="gboard_patches_custom_stickers_delete_pack_confirm">Xóa gói này và mọi sticker bên trong?</string>
@@ -1239,6 +1239,10 @@
     <string name="gboard_patches_custom_stickers_defaults_saved">Đã lưu chỉnh sửa mặc định.</string>
     <string name="gboard_patches_custom_stickers_defaults_needs_sticker">Thêm một sticker trước để có cái mà xem thử.</string>
     <string name="gboard_patches_custom_stickers_edit_count">Chỉnh sửa %1$d sticker</string>
+    <string name="gboard_patches_custom_stickers_animated_note">Sticker động không chỉnh sửa được để giữ nguyên chuyển động.</string>
+    <string name="gboard_patches_custom_stickers_animated_skipped">Các sticker động trong phần đã chọn được giữ nguyên.</string>
+    <string name="gboard_patches_custom_stickers_restore_animation">Khôi phục chuyển động</string>
+    <string name="gboard_patches_custom_stickers_defaults_animated_note">Sticker động được thêm vào mà không áp dụng các chỉnh sửa này, để giữ nguyên chuyển động.</string>
     <string name="gboard_patches_custom_stickers_hold_hint">Giữ vào ảnh để xem ảnh gốc.</string>
     <string name="gboard_patches_custom_stickers_working">Đang xử lý…</string>
     <string name="gboard_patches_custom_stickers_adding_progress">Đang thêm sticker… xong %1$d</string>

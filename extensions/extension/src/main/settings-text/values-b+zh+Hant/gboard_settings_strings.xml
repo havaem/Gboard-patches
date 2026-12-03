@@ -1190,7 +1190,7 @@
     <string name="gboard_patches_custom_stickers_show_in_keyboard">在鍵盤中顯示</string>
     <string name="gboard_patches_custom_stickers_show_in_keyboard_summary">在 Gboard 貼圖分頁的標頭顯示這個貼圖包。</string>
     <string name="gboard_patches_custom_stickers_add">新增貼圖</string>
-    <string name="gboard_patches_custom_stickers_add_summary">可一次選取多張 PNG、WebP、JPEG 或 GIF 圖片，每張最大 8 MB。GIF 會儲存為靜態圖片。</string>
+    <string name="gboard_patches_custom_stickers_add_summary">可一次選取多張 PNG、WebP、JPEG 或 GIF 圖片，每張最大 8 MB。不超過 512 px 且 1 MB 的 GIF 與 WebP 會保留動畫，較大的圖片會儲存為靜態圖片。</string>
     <string name="gboard_patches_custom_stickers_rename">重新命名貼圖包</string>
     <string name="gboard_patches_custom_stickers_delete_pack">刪除貼圖包</string>
     <string name="gboard_patches_custom_stickers_delete_pack_confirm">要刪除這個貼圖包和其中所有貼圖嗎？</string>
@@ -1242,6 +1242,10 @@
     <string name="gboard_patches_custom_stickers_defaults_saved">已儲存預設編輯。</string>
     <string name="gboard_patches_custom_stickers_defaults_needs_sticker">請先加入一張貼圖，用於預覽。</string>
     <string name="gboard_patches_custom_stickers_edit_count">編輯 %1$d 張貼圖</string>
+    <string name="gboard_patches_custom_stickers_animated_note">動態貼圖無法編輯，以保留動畫。</string>
+    <string name="gboard_patches_custom_stickers_animated_skipped">選取項目中的動態貼圖會保持原樣。</string>
+    <string name="gboard_patches_custom_stickers_restore_animation">恢復動畫</string>
+    <string name="gboard_patches_custom_stickers_defaults_animated_note">加入動態貼圖時不會套用這些編輯，以保留動畫。</string>
     <string name="gboard_patches_custom_stickers_hold_hint">按住圖片即可查看原圖。</string>
     <string name="gboard_patches_custom_stickers_working">處理中…</string>
     <string name="gboard_patches_custom_stickers_adding_progress">正在加入貼圖：已完成 %1$d 張</string>

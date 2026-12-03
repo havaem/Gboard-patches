@@ -1190,7 +1190,7 @@
     <string name="gboard_patches_custom_stickers_show_in_keyboard">Show in keyboard</string>
     <string name="gboard_patches_custom_stickers_show_in_keyboard_summary">Show this pack in Gboard\'s Stickers tab.</string>
     <string name="gboard_patches_custom_stickers_add">Add stickers</string>
-    <string name="gboard_patches_custom_stickers_add_summary">PNG, WebP, JPEG or GIF, up to 8 MB each. GIFs are saved as still images.</string>
+    <string name="gboard_patches_custom_stickers_add_summary">PNG, WebP, JPEG or GIF, up to 8 MB each. GIF and WebP up to 512 px and 1 MB keep their animation; larger ones become still images.</string>
     <string name="gboard_patches_custom_stickers_rename">Rename pack</string>
     <string name="gboard_patches_custom_stickers_delete_pack">Delete pack</string>
     <string name="gboard_patches_custom_stickers_delete_pack_confirm">Delete this pack and every sticker in it?</string>
@@ -1242,6 +1242,10 @@
     <string name="gboard_patches_custom_stickers_defaults_saved">Default edits saved.</string>
     <string name="gboard_patches_custom_stickers_defaults_needs_sticker">Add a sticker first so there\'s something to preview.</string>
     <string name="gboard_patches_custom_stickers_edit_count">Edit %1$d stickers</string>
+    <string name="gboard_patches_custom_stickers_animated_note">Animated stickers cannot be edited, so they keep moving.</string>
+    <string name="gboard_patches_custom_stickers_animated_skipped">Animated stickers in the selection are left as they are.</string>
+    <string name="gboard_patches_custom_stickers_restore_animation">Restore animation</string>
+    <string name="gboard_patches_custom_stickers_defaults_animated_note">Animated stickers are added without these edits, so they keep moving.</string>
     <string name="gboard_patches_custom_stickers_hold_hint">Hold the image to see the original.</string>
     <string name="gboard_patches_custom_stickers_working">Working…</string>
     <string name="gboard_patches_custom_stickers_adding_progress">Adding stickers… %1$d done</string>

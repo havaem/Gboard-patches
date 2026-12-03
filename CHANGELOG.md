@@ -7,6 +7,7 @@
 * **Gboard / Second Toolbar Row:** new **Layout** section with **Button alignment** (left, center, distribute evenly), **Icon size** (50–150%) and **Row height** (0–150%) sliders.
 * **Gboard / Clipboard Enhancements:** **Columns** adds a **Custom** option for 1–10 columns.
 * **Gboard:** settings text input dialogs and the keyboard preview test box wrap to up to 6 lines instead of scrolling on one line.
+* **Gboard / Custom Stickers:** GIF and WebP stickers up to 512 px and 1 MB now keep their animation in the keyboard and when sent, instead of becoming still images. Larger ones are still saved as still images. Animated stickers are never edited: default edits skip them, and the editor shows them as not editable. Animated stickers edited in an earlier version get a **Restore animation** button.
 
 ### 🐛 Bug Fixes
 
@@ -21,6 +22,7 @@
 * **Gboard / Second Toolbar Row:** mục **Bố cục** mới với **Căn nút** (trái, giữa, dàn đều), thanh trượt **Cỡ biểu tượng** (50–150%) và **Chiều cao hàng** (0–150%).
 * **Gboard / Clipboard Enhancements:** **Số cột** có thêm tùy chọn **Tùy chỉnh** từ 1–10 cột.
 * **Gboard:** ô nhập văn bản trong cài đặt và ô thử bàn phím xuống dòng tối đa 6 dòng thay vì cuộn trên một dòng.
+* **Gboard / Custom Stickers:** sticker GIF và WebP tối đa 512 px và 1 MB giờ giữ nguyên chuyển động trên bàn phím và khi gửi, không còn bị thành ảnh tĩnh. Ảnh lớn hơn vẫn được lưu thành ảnh tĩnh. Sticker động không bao giờ bị chỉnh sửa: chỉnh sửa mặc định bỏ qua chúng, và trình chỉnh sửa báo là không sửa được. Sticker động đã bị sửa ở bản trước có nút **Khôi phục chuyển động**.
 
 ### 🐛 Sửa lỗi
 

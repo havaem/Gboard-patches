@@ -20,7 +20,7 @@ A fork of [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-pat
 
 Make your own sticker packs from your own images. They show up in Gboard's Stickers tab next to the official ones.
 
-- Add PNG, WebP, JPEG or GIF images, a bunch at a time. Sharing from Google Photos or another app works too.
+- Add PNG, WebP, JPEG or GIF images, a bunch at a time. Sharing from Google Photos or another app works too. GIF and WebP up to 512 px and 1 MB stay animated.
 - Built-in editor: remove a plain background, round the corners, add an outline. The original is kept, so you can always change your mind later. You can edit several stickers at once.
 - Set default edits per pack, e.g. a white outline on everything you add.
 - Drag to reorder stickers and packs, pick a cover, hide a pack from the keyboard without deleting it.
