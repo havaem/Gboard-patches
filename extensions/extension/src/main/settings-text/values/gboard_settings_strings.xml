@@ -595,6 +595,11 @@
     <string name="gboard_patches_manual_incognito_clipboard_summary">Allow Gboard to process new system clipboard changes while incognito is active. Applies when the keyboard is reopened.</string>
     <string name="gboard_patches_manual_incognito_voice_title">Enable voice typing in incognito</string>
     <string name="gboard_patches_manual_incognito_voice_summary">Allow voice typing while incognito is active. Google services or the network may still be used. Applies when the keyboard is reopened.</string>
+    <string name="gboard_patches_manual_incognito_section_apps">Automatic</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_title">Always incognito in these apps</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_off">Off. Pick apps such as banking or password apps.</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_empty">Open the keyboard once in the app you want, then it shows up here.</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_save">Save</string>
     <string name="gboard_patches_manual_incognito_error_title">Incognito settings unavailable</string>
     <string name="gboard_patches_manual_incognito_error_summary">The incognito settings screen failed to load. Reopen Gboard settings and try again.</string>
     <string name="gboard_patches_long_press_quick_actions_title">Long-Press Editing Shortcuts</string>

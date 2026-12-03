@@ -595,6 +595,11 @@
     <string name="gboard_patches_manual_incognito_clipboard_summary">允許 Gboard 在無痕模式中處理新的系統剪貼簿內容。重新開啟鍵盤後套用。</string>
     <string name="gboard_patches_manual_incognito_voice_title">無痕模式時啟用語音輸入</string>
     <string name="gboard_patches_manual_incognito_voice_summary">允許在無痕模式中使用語音輸入。Google 服務或網路仍可能被使用。重新開啟鍵盤後套用。</string>
+    <string name="gboard_patches_manual_incognito_section_apps">自動</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_title">在這些應用程式中一律使用無痕模式</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_off">關閉。可選擇銀行或密碼管理等應用程式。</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_empty">請先在想要的應用程式中開啟一次鍵盤，它就會出現在這裡。</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_save">儲存</string>
     <string name="gboard_patches_manual_incognito_error_title">無痕模式設定無法使用</string>
     <string name="gboard_patches_manual_incognito_error_summary">無痕模式設定畫面載入失敗。請重新開啟 Gboard 設定再試一次。</string>
     <string name="gboard_patches_long_press_quick_actions_title">長按編輯快捷鍵</string>

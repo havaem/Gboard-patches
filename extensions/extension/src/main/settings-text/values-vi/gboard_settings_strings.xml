@@ -593,6 +593,11 @@
     <string name="gboard_patches_manual_incognito_clipboard_summary">Cho phép Gboard xử lý các thay đổi mới của bảng nhớ tạm hệ thống khi đang ở chế độ ẩn danh. Áp dụng khi mở lại bàn phím.</string>
     <string name="gboard_patches_manual_incognito_voice_title">Bật nhập liệu bằng giọng nói ở chế độ ẩn danh</string>
     <string name="gboard_patches_manual_incognito_voice_summary">Cho phép nhập liệu bằng giọng nói khi đang ở chế độ ẩn danh. Dịch vụ Google hoặc mạng vẫn có thể được sử dụng. Áp dụng khi mở lại bàn phím.</string>
+    <string name="gboard_patches_manual_incognito_section_apps">Tự động</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_title">Luôn ẩn danh trong các app này</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_off">Tắt. Chọn các app như ngân hàng hoặc quản lý mật khẩu.</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_empty">Hãy mở bàn phím trong app bạn muốn một lần, app sẽ hiện ở đây.</string>
+    <string name="gboard_patches_manual_incognito_auto_apps_save">Lưu</string>
     <string name="gboard_patches_manual_incognito_error_title">Cài đặt Chế độ ẩn danh không khả dụng</string>
     <string name="gboard_patches_manual_incognito_error_summary">Không thể tải màn hình cài đặt chế độ ẩn danh. Hãy mở lại cài đặt Gboard và thử lại.</string>
     <string name="gboard_patches_long_press_quick_actions_title">Phím tắt chỉnh sửa khi nhấn giữ</string>
