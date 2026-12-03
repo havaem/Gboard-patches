@@ -143,6 +143,7 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
                             : String.format(Locale.ROOT, itemLabel,
                                     pack.stickers.indexOf(sample) + 1);
             List<GboardPatchesSettingsContract.Section> sections = new ArrayList<>();
+            if (!defaultsMode) sections.add(tagsSection(host, hostContext, pack, live));
             GboardCustomStickersViews.EditorLabels labels =
                     new GboardCustomStickersViews.EditorLabels(title,
                             ui.text(R.string.gboard_patches_custom_stickers_hold_hint,
@@ -228,6 +229,7 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
                         R.string.gboard_patches_custom_stickers_sticker_item, "Sticker %1$d"),
                         pack.stickers.indexOf(live.get(0)) + 1);
         List<GboardPatchesSettingsContract.Section> sections = new ArrayList<>();
+        sections.add(tagsSection(host, hostContext, pack, live));
         sections.add(noteSection(ui.text(R.string.gboard_patches_custom_stickers_animated_note,
                 "Animated stickers cannot be edited.")));
         List<String> stillEdited = new ArrayList<>(live);
@@ -248,6 +250,38 @@ final class GboardCustomStickersEditorFeature implements GboardPatchesSettingsCo
                 ui.progressBlocks(busy), sections,
                 GboardPatchesSettingsContract.RefreshPolicy.none(),
                 GboardPatchesSettingsContract.PanelStyle.FLAT, null);
+    }
+
+    /** Tags are saved right away, apart from the image edits that wait for Save. */
+    private GboardPatchesSettingsContract.Section tagsSection(
+            GboardPatchesSettingsContract.FeatureHost host, Context hostContext,
+            GboardCustomStickersStore.Pack pack, List<String> live) {
+        // Several stickers show their tags only when they all share the same ones.
+        String current = pack.tagsOf(live.get(0));
+        for (String sticker : live) {
+            if (!pack.tagsOf(sticker).equals(current)) current = "";
+        }
+        String shown = current;
+        return new GboardPatchesSettingsContract.Section(null, Collections.singletonList(
+                new GboardPatchesSettingsContract.ActionRow(
+                        ui.text(R.string.gboard_patches_custom_stickers_tags, "Tags"),
+                        shown.isEmpty() ? ui.text(
+                                R.string.gboard_patches_custom_stickers_tags_summary, "")
+                                : shown,
+                        busy == null,
+                        () -> runSafely("edit sticker tags", () -> GboardCustomStickersTagsDialog
+                                .show(host, ui, shown, GboardCustomStickersTagsDialog.history(
+                                                GboardCustomStickersStore.load(hostContext)),
+                                        tags -> runSafely("save sticker tags", () -> {
+                                            try {
+                                                GboardCustomStickersStore.setTags(
+                                                        hostContext, packId, live, tags);
+                                            } catch (Throwable failure) {
+                                                Log.w(TAG, "Failed to save sticker tags", failure);
+                                                ui.showSaveFailed(host);
+                                            }
+                                            GboardPatchesSettingsContract.refresh(host);
+                                        }))))));
     }
 
     private static GboardPatchesSettingsContract.Section noteSection(String note) {

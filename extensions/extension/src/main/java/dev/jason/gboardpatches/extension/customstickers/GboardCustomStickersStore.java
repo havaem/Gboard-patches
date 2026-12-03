@@ -60,9 +60,19 @@ public final class GboardCustomStickersStore {
         public final Map<String, Edited> edited;
         /** Edits applied automatically to newly added stickers. */
         public final Edits defaults;
+        /**
+         * Typing suggestion tags by original image file, so tags survive edits; comma-separated
+         * words as the person typed them.
+         */
+        public final Map<String, String> tags;
 
         Pack(String id, String name, List<String> stickers, String cover,
                 Map<String, Edited> edited, Edits defaults) {
+            this(id, name, stickers, cover, edited, defaults, Collections.emptyMap());
+        }
+
+        Pack(String id, String name, List<String> stickers, String cover,
+                Map<String, Edited> edited, Edits defaults, Map<String, String> tags) {
             this.id = id;
             this.name = name;
             this.defaults = defaults == null ? Edits.NONE : defaults;
@@ -78,6 +88,22 @@ public final class GboardCustomStickersStore {
                 }
             }
             this.edited = Collections.unmodifiableMap(kept);
+            java.util.Set<String> sources = new java.util.HashSet<>();
+            for (String sticker : stickers) sources.add(sourceOf(sticker));
+            Map<String, String> keptTags = new LinkedHashMap<>();
+            for (Map.Entry<String, String> entry : tags.entrySet()) {
+                String value = cleanTags(entry.getValue());
+                if (sources.contains(entry.getKey()) && !value.isEmpty()) {
+                    keptTags.put(entry.getKey(), value);
+                }
+            }
+            this.tags = Collections.unmodifiableMap(keptTags);
+        }
+
+        /** The sticker's tags, or an empty string. */
+        public String tagsOf(String fileName) {
+            String value = tags.get(sourceOf(fileName));
+            return value == null ? "" : value;
         }
 
         public Edits editsOf(String fileName) {
@@ -92,15 +118,19 @@ public final class GboardCustomStickersStore {
         }
 
         Pack withStickers(List<String> stickers, String cover, Map<String, Edited> edited) {
-            return new Pack(id, name, stickers, cover, edited, defaults);
+            return new Pack(id, name, stickers, cover, edited, defaults, tags);
         }
 
         Pack withName(String newName) {
-            return new Pack(id, newName, stickers, cover, edited, defaults);
+            return new Pack(id, newName, stickers, cover, edited, defaults, tags);
         }
 
         Pack withDefaults(Edits newDefaults) {
-            return new Pack(id, name, stickers, cover, edited, newDefaults);
+            return new Pack(id, name, stickers, cover, edited, newDefaults, tags);
+        }
+
+        Pack withTags(Map<String, String> newTags) {
+            return new Pack(id, name, stickers, cover, edited, defaults, newTags);
         }
     }
 
@@ -172,6 +202,36 @@ public final class GboardCustomStickersStore {
         int index = indexOf(packs, packId);
         packs.set(index, packs.get(index).withDefaults(defaults));
         save(context, packs);
+    }
+
+    /** Gives every listed sticker the same tags; empty tags remove them. */
+    public static synchronized void setTags(Context context, String packId,
+            List<String> fileNames, String tags) throws IOException {
+        List<Pack> packs = new ArrayList<>(load(context));
+        int index = indexOf(packs, packId);
+        Pack old = packs.get(index);
+        Map<String, String> updated = new LinkedHashMap<>(old.tags);
+        for (String fileName : fileNames) {
+            if (!old.stickers.contains(fileName)) continue;
+            updated.put(old.sourceOf(fileName), tags == null ? "" : tags);
+        }
+        packs.set(index, old.withTags(updated));
+        save(context, packs);
+    }
+
+    static final int MAX_TAGS_LENGTH = 200;
+
+    /** Trims each comma-separated tag and drops empty ones; capped in length. */
+    static String cleanTags(String tags) {
+        if (tags == null) return "";
+        StringBuilder out = new StringBuilder();
+        for (String tag : tags.split("[,\n]")) {
+            String trimmed = tag.trim();
+            if (trimmed.isEmpty()) continue;
+            if (out.length() > 0) out.append(", ");
+            out.append(trimmed);
+        }
+        return out.length() > MAX_TAGS_LENGTH ? out.substring(0, MAX_TAGS_LENGTH) : out.toString();
     }
 
     /** Moves stickers, keeping their relative order, so the first lands at {@code target}. */
@@ -651,7 +711,7 @@ public final class GboardCustomStickersStore {
             }
         }
         return new Pack(incoming.packId, exported.name, stickers, exported.cover, edited,
-                exported.defaults);
+                exported.defaults, exported.tags);
     }
 
     private static Pack fromImages(Incoming incoming, String fallbackName) {
@@ -804,6 +864,13 @@ public final class GboardCustomStickersStore {
                 item.put("edited", edited);
             }
             if (!pack.defaults.isEmpty()) item.put("defaults", editsToJson(pack.defaults));
+            if (!pack.tags.isEmpty()) {
+                JSONObject tags = new JSONObject();
+                for (Map.Entry<String, String> entry : pack.tags.entrySet()) {
+                    tags.put(entry.getKey(), entry.getValue());
+                }
+                item.put("tags", tags);
+            }
             array.put(item);
         }
         return new JSONObject().put("version", 1).put("packs", array).toString();
@@ -856,9 +923,18 @@ public final class GboardCustomStickersStore {
                 }
             }
             JSONObject defaults = item.optJSONObject("defaults");
-            // Pack keeps only a cover and edit records that point at validated sticker files.
+            Map<String, String> tags = new LinkedHashMap<>();
+            JSONObject tagsJson = item.optJSONObject("tags");
+            if (tagsJson != null) {
+                java.util.Iterator<String> keys = tagsJson.keys();
+                while (keys.hasNext()) {
+                    String key = keys.next();
+                    tags.put(key, tagsJson.optString(key, ""));
+                }
+            }
+            // Pack keeps only a cover, edit records and tags that point at its sticker files.
             packs.add(new Pack(id, name, stickers, item.optString("cover", null), edited,
-                    defaults == null ? Edits.NONE : editsFromJson(defaults)));
+                    defaults == null ? Edits.NONE : editsFromJson(defaults), tags));
         }
         return packs;
     }

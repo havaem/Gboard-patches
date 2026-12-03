@@ -250,7 +250,7 @@
     <string name="gboard_patches_top_row_js_guide_limits_summary">Slot dibatasi oleh batas global waktu habis, respons, memori, dan stack; error sintaks dan runtime hanya menggagalkan eksekusi tersebut.</string>
     <string name="gboard_patches_top_row_js_guide_limits_dialog_message">Batas runtime:\n- input timeoutMs slot harus berada dalam rentang 0..timeoutMaxMs global; setelah sanitasi, minimum runtime adalah 1 ms\n- batas isi respons, batas memori, dan stack maks mengikuti Batas Runtime JavaScript\n\nDefault:\n- timeoutMaxMs: 30000 ms\n- isi respons: 1 MiB\n- memori: 8 MiB\n- stack maks: 512 KiB\n\nError sintaks, error runtime, waktu habis, kegagalan HTTP, respons terlalu besar, dan perubahan InputConnection hanya gagal secara aman (fail closed) untuk eksekusi saat ini. Hal ini tidak menonaktifkan seluruh fitur Cuplikan &amp; Skrip.</string>
     <string name="gboard_patches_top_row_js_guide_examples_title">Contoh</string>
-    <string name="gboard_patches_top_row_js_guide_examples_summary">Jelajahi dan salin atau terapkan 14 skrip siap pakai mencakup dasar, Host APIs, permintaan HTTP, dan utilitas.</string>
+    <string name="gboard_patches_top_row_js_guide_examples_summary">Jelajahi dan salin atau terapkan 16 skrip siap pakai mencakup dasar, Host APIs, permintaan HTTP, dan utilitas.</string>
     <string name="gboard_patches_top_row_js_guide_docs_title">Dokumentasi QuickJS-NG</string>
     <string name="gboard_patches_top_row_js_guide_docs_summary">Buka quickjs-ng.github.io/quickjs untuk melihat API JavaScript bawaan (QuickJS-NG v0.18.0, termasuk btoa/atob dan fitur ES standar).</string>
     <string name="gboard_patches_top_row_js_guide_examples_dialog_title">Contoh JavaScript</string>
