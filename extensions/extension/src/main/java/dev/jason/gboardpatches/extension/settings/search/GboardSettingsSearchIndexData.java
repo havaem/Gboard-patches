@@ -112,6 +112,8 @@ final class GboardSettingsSearchIndexData {
                     "dev.jason.gboardpatches.extension.backuprestore.flagstore.GboardFlagStoreSettingsFeature"},
             {"dev.jason.gboardpatches.extension.settings.GboardMoreSettingsGroupFeature",
                     "dev.jason.gboardpatches.extension.developeroptions.GboardDeveloperOptionsSettingsFeature"},
+            {"dev.jason.gboardpatches.extension.settings.GboardMoreSettingsGroupFeature",
+                    "dev.jason.gboardpatches.extension.diagnostics.GboardBugReportSettingsFeature"},
     };
 
     /** {path index, title, summary or 0, 1 when the entry names the page}. */
@@ -171,6 +173,7 @@ final class GboardSettingsSearchIndexData {
             {13, R.string.gboard_patches_manual_incognito_enabled_title, R.string.gboard_patches_manual_incognito_enabled_summary, 0},
             {13, R.string.gboard_patches_manual_incognito_clipboard_title, R.string.gboard_patches_manual_incognito_clipboard_summary, 0},
             {13, R.string.gboard_patches_manual_incognito_voice_title, R.string.gboard_patches_manual_incognito_voice_summary, 0},
+            {13, R.string.gboard_patches_manual_incognito_auto_apps_title, R.string.gboard_patches_manual_incognito_auto_apps_off, 0},
             {14, R.string.gboard_patches_long_press_quick_actions_title, R.string.gboard_patches_long_press_quick_actions_summary, 1},
             {14, R.string.gboard_patches_long_press_quick_actions_enabled_title, R.string.gboard_patches_long_press_quick_actions_enabled_summary, 0},
             {14, R.string.gboard_patches_long_press_quick_actions_globe_drag_title, R.string.gboard_patches_long_press_quick_actions_globe_drag_summary, 0},
@@ -327,5 +330,7 @@ final class GboardSettingsSearchIndexData {
             {50, R.string.gboard_flag_store_replacement_export_file, R.string.gboard_flag_store_replacement_file_missing, 0},
             {50, R.string.gboard_flag_store_replacement_choose_title, 0, 0},
             {51, R.string.gboard_patches_developer_options_title, R.string.gboard_patches_developer_options_summary, 1},
+            {52, R.string.gboard_patches_bug_report_title, R.string.gboard_patches_bug_report_summary, 1},
+            {52, R.string.gboard_patches_bug_report_save, 0, 0},
     };
 }
