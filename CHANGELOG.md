@@ -1,3 +1,15 @@
+## [5.0.2-dev.3](https://github.com/havaem/Gboard-patches/compare/v5.0.2-dev.2...v5.0.2-dev.3) (2026-12-07)
+
+### ✨ New Features
+
+* **Settings:** my features now have their own group at the top of the Patches settings, **havaem's features**: Custom Stickers, Text Expander, Vietnamese Tone Style and Bug report. They are no longer mixed into Keyboard Tools & Shortcuts, Keys, Layout & Symbols and More settings.
+* **Settings:** new **About → Support me** row opens my Ko-fi page.
+
+### ✨ Tính năng mới
+
+* **Cài đặt:** các tính năng của tôi giờ có nhóm riêng ở đầu cài đặt Patches, **Tính năng của havaem**: Sticker tùy chỉnh, Gõ tắt, Kiểu bỏ dấu tiếng Việt và Báo cáo lỗi. Chúng không còn nằm lẫn trong Công cụ & Phím tắt bàn phím, Phím, Bố cục & Biểu tượng và Cài đặt khác.
+* **Cài đặt:** thêm dòng **Giới thiệu → Hỗ trợ tôi** mở trang Ko-fi của tôi.
+
 ## [5.0.2-dev.2](https://github.com/havaem/Gboard-patches/compare/v5.0.2-dev.1...v5.0.2-dev.2) (2026-12-07)
 
 ### 🐛 Bug Fixes
