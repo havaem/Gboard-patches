@@ -1,3 +1,13 @@
+## [5.0.2-dev.1](https://github.com/havaem/Gboard-patches/compare/v5.0.1...v5.0.2-dev.1) (2026-12-07)
+
+### 🔧 Maintenance
+
+* Same patches as 5.0.1. This pre-release tests Morphe's **Pre-release patches** channel for this source.
+
+### 🔧 Bảo trì
+
+* Giống hệt 5.0.1. Bản pre-release này để thử kênh **Pre-release patches** của Morphe cho nguồn này.
+
 ## [5.0.1](https://github.com/havaem/Gboard-patches/compare/v4.7.1...v5.0.1) (2026-12-07)
 
 ### ✨ New Features
