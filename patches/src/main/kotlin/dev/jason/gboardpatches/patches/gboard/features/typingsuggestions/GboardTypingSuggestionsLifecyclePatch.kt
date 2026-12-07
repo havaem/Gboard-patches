@@ -46,4 +46,4 @@ internal val gboardTypingSuggestionsLifecyclePatch = bytecodePatch(
     }
 }
 
-private const val INPUT_SERVICE_CLASS = "Lphr;"
+private const val INPUT_SERVICE_CLASS = "Lpki;"
