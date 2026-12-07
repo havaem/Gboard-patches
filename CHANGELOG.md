@@ -1,3 +1,13 @@
+## [5.0.2-dev.2](https://github.com/havaem/Gboard-patches/compare/v5.0.2-dev.1...v5.0.2-dev.2) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **Gboard:** fix the `invalid register v21, must be between v0 and v15` warning while patching. Suggestions while typing (Text Expander shortcuts and tagged stickers above the keyboard) could not hook Gboard's keyboard start and did not show.
+
+### 🐛 Sửa lỗi
+
+* **Gboard:** sửa cảnh báo `invalid register v21, must be between v0 and v15` khi patch. Gợi ý khi gõ (phím tắt Gõ tắt và sticker có thẻ phía trên bàn phím) không gắn được vào lúc bàn phím mở nên không hiện.
+
 ## [5.0.2-dev.1](https://github.com/havaem/Gboard-patches/compare/v5.0.1...v5.0.2-dev.1) (2026-12-07)
 
 ### 🔧 Maintenance

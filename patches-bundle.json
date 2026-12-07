@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-07T17:00:00",
-  "description": "### 🔧 Maintenance\n\n* Same patches as 5.0.1. This pre-release tests Morphe's **Pre-release patches** channel for this source.\n\n### 🔧 Bảo trì\n\n* Giống hệt 5.0.1. Bản pre-release này để thử kênh **Pre-release patches** của Morphe cho nguồn này.",
-  "download_url": "https://github.com/havaem/Gboard-patches/releases/download/v5.0.2-dev.1/patches-5.0.2-dev.1.mpp",
+  "created_at": "2026-12-07T18:00:00",
+  "description": "### 🐛 Bug Fixes\n\n* **Gboard:** fix the `invalid register v21, must be between v0 and v15` warning while patching. Suggestions while typing (Text Expander shortcuts and tagged stickers above the keyboard) could not hook Gboard's keyboard start and did not show.\n\n### 🐛 Sửa lỗi\n\n* **Gboard:** sửa cảnh báo `invalid register v21, must be between v0 and v15` khi patch. Gợi ý khi gõ (phím tắt Gõ tắt và sticker có thẻ phía trên bàn phím) không gắn được vào lúc bàn phím mở nên không hiện.",
+  "download_url": "https://github.com/havaem/Gboard-patches/releases/download/v5.0.2-dev.2/patches-5.0.2-dev.2.mpp",
   "signature_download_url": "",
-  "version": "5.0.2-dev.1"
+  "version": "5.0.2-dev.2"
 }

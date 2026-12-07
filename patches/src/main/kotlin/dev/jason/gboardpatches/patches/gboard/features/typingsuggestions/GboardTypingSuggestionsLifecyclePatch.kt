@@ -16,6 +16,7 @@ internal val gboardTypingSuggestionsLifecyclePatch = bytecodePatch(
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute {
+        // Range form: in onStartInputView p0 is v21, out of reach of a plain invoke (v0-v15).
         findMutableMethodOrThrow(
             classType = INPUT_SERVICE_CLASS,
             name = "onStartInputView",
@@ -23,7 +24,7 @@ internal val gboardTypingSuggestionsLifecyclePatch = bytecodePatch(
             parameterTypes = listOf("Landroid/view/inputmethod/EditorInfo;", "Z"),
         ).applyVoidExitLifecycleDelegate(
             RuntimeCallId.TYPING_SUGGESTIONS_RUNTIME_ON_INPUT_VIEW_STARTED,
-            "p0",
+            "p0 .. p0",
         )
         findMutableMethodOrThrow(
             classType = INPUT_SERVICE_CLASS,
@@ -32,7 +33,7 @@ internal val gboardTypingSuggestionsLifecyclePatch = bytecodePatch(
             parameterTypes = listOf("I", "I", "I", "I", "I", "I"),
         ).applyEntryLifecycleDelegate(
             RuntimeCallId.TYPING_SUGGESTIONS_RUNTIME_ON_SELECTION_UPDATED,
-            "p0",
+            "p0 .. p0",
         )
         findMutableMethodOrThrow(
             classType = INPUT_SERVICE_CLASS,
@@ -41,7 +42,7 @@ internal val gboardTypingSuggestionsLifecyclePatch = bytecodePatch(
             parameterTypes = emptyList(),
         ).applyVoidExitLifecycleDelegate(
             RuntimeCallId.TYPING_SUGGESTIONS_RUNTIME_ON_WINDOW_HIDDEN,
-            "p0",
+            "p0 .. p0",
         )
     }
 }
