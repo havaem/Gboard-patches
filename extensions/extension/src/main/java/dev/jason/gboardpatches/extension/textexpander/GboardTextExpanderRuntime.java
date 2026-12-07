@@ -4,9 +4,12 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.database.ContentObserver;
+import android.database.Cursor;
 import android.inputmethodservice.InputMethodService;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.UserDictionary;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
@@ -17,6 +20,7 @@ import java.lang.reflect.Array;
 import java.text.DateFormat;
 import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -36,11 +40,15 @@ public final class GboardTextExpanderRuntime {
     private static volatile Snapshot snapshot;
     private static volatile GboardShiftDeleteEventBinding binding;
     private static volatile Throwable failure;
+    /** Gboard's personal dictionary, shortcut to word; read off the input thread. */
+    private static volatile Map<String, String> dictionary = Collections.emptyMap();
+    private static final AtomicBoolean DICTIONARY_WATCHED = new AtomicBoolean();
     private static final SharedPreferences.OnSharedPreferenceChangeListener REFRESH =
             (preferences, key) -> {
                 if (key == null || GboardTextExpanderSettings.ENABLED.equals(key)
                         || GboardTextExpanderSettings.SHORTCUTS.equals(key)
-                        || GboardTextExpanderSettings.SUGGESTIONS.equals(key)) {
+                        || GboardTextExpanderSettings.SUGGESTIONS.equals(key)
+                        || GboardTextExpanderSettings.PERSONAL_DICTIONARY.equals(key)) {
                     snapshot = Snapshot.read(preferences);
                 }
             };
@@ -58,10 +66,14 @@ public final class GboardTextExpanderRuntime {
                 load(ime);
                 return false;
             }
-            if (!current.enabled || current.shortcuts.isEmpty() || !isSpacePress(event)) {
+            if (current.enabled && current.personalDictionary) watchDictionary(ime);
+            Map<String, String> words = current.personalDictionary ? dictionary
+                    : Collections.emptyMap();
+            if (!current.enabled || current.shortcuts.isEmpty() && words.isEmpty()
+                    || !isSpacePress(event)) {
                 return false;
             }
-            return expand(ime, current.shortcuts);
+            return expand(ime, current.shortcuts, words);
         } catch (Throwable error) {
             failure = error;
             report(error);
@@ -126,13 +138,16 @@ public final class GboardTextExpanderRuntime {
                 && "PRESS".equals(action.name());
     }
 
-    private static boolean expand(InputMethodService ime, Map<String, String> shortcuts) {
+    private static boolean expand(InputMethodService ime, Map<String, String> shortcuts,
+            Map<String, String> words) {
         InputConnection input = ime.getCurrentInputConnection();
         if (input == null || isSecret(ime.getCurrentInputEditorInfo())) return false;
         if (!TextUtils.isEmpty(input.getSelectedText(0))) return false;
         String token = GboardTextExpander.trailingToken(
                 input.getTextBeforeCursor(GboardTextExpander.MAX_SHORTCUT_LENGTH + 1, 0));
         String template = token == null ? null : shortcuts.get(token);
+        // Text Expander's own shortcuts win over the personal dictionary.
+        if (template == null && token != null) template = words.get(token);
         if (template == null) return false;
         replace(ime, input, token, template);
         return true;
@@ -198,6 +213,43 @@ public final class GboardTextExpanderRuntime {
         }, TAG).start();
     }
 
+    /** Reads the dictionary once, then again whenever Gboard or Settings change it. */
+    private static void watchDictionary(Context context) {
+        if (!DICTIONARY_WATCHED.compareAndSet(false, true)) return;
+        Context app = context.getApplicationContext() != null
+                ? context.getApplicationContext() : context;
+        try {
+            app.getContentResolver().registerContentObserver(UserDictionary.Words.CONTENT_URI,
+                    true, new ContentObserver(new Handler(Looper.getMainLooper())) {
+                        @Override public void onChange(boolean selfChange) {
+                            readDictionary(app);
+                        }
+                    });
+        } catch (Throwable error) {
+            report(error);
+        }
+        readDictionary(app);
+    }
+
+    private static void readDictionary(Context app) {
+        new Thread(() -> {
+            Map<String, String> words = new HashMap<>();
+            try (Cursor cursor = app.getContentResolver().query(UserDictionary.Words.CONTENT_URI,
+                    new String[] { UserDictionary.Words.SHORTCUT, UserDictionary.Words.WORD },
+                    UserDictionary.Words.SHORTCUT + " IS NOT NULL AND "
+                            + UserDictionary.Words.SHORTCUT + " != ''", null, null)) {
+                while (cursor != null && cursor.moveToNext()) {
+                    String shortcut = cursor.getString(0);
+                    String word = cursor.getString(1);
+                    if (!TextUtils.isEmpty(word)) words.putIfAbsent(shortcut, word);
+                }
+                dictionary = Collections.unmodifiableMap(words);
+            } catch (Throwable error) {
+                report(error);
+            }
+        }, TAG).start();
+    }
+
     private static void report(Throwable error) {
         try {
             Log.w(TAG, "Text expander unavailable", error);
@@ -207,17 +259,21 @@ public final class GboardTextExpanderRuntime {
     private static final class Snapshot {
         final boolean enabled;
         final boolean suggestions;
+        final boolean personalDictionary;
         final Map<String, String> shortcuts;
 
-        Snapshot(boolean enabled, boolean suggestions, Map<String, String> shortcuts) {
+        Snapshot(boolean enabled, boolean suggestions, boolean personalDictionary,
+                Map<String, String> shortcuts) {
             this.enabled = enabled;
             this.suggestions = suggestions;
+            this.personalDictionary = personalDictionary;
             this.shortcuts = shortcuts;
         }
 
         static Snapshot read(SharedPreferences preferences) {
             return new Snapshot(GboardTextExpanderSettings.enabled(preferences),
                     GboardTextExpanderSettings.suggestions(preferences),
+                    GboardTextExpanderSettings.personalDictionary(preferences),
                     Collections.unmodifiableMap(GboardTextExpanderSettings.shortcuts(preferences)));
         }
     }

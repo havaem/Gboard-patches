@@ -82,6 +82,17 @@ public final class GboardTextExpanderSettingsFeature implements GboardPatchesSet
                         throw new IllegalStateException("Unable to save text expander");
                     }
                 });
+        var personalDictionary = new GboardPatchesSettingsContract.ToggleRow(
+                text(R.string.gboard_patches_text_expander_personal_dictionary_title),
+                text(R.string.gboard_patches_text_expander_personal_dictionary_summary), writable,
+                GboardTextExpanderSettings.personalDictionary(preferences),
+                value -> {
+                    if (!preferences.edit()
+                            .putBoolean(GboardTextExpanderSettings.PERSONAL_DICTIONARY, value)
+                            .commit()) {
+                        throw new IllegalStateException("Unable to save text expander");
+                    }
+                });
 
         Map<String, String> shortcuts = GboardTextExpanderSettings.shortcuts(preferences);
         List<GboardPatchesSettingsContract.Row> rows = new ArrayList<>();
@@ -111,7 +122,7 @@ public final class GboardTextExpanderSettingsFeature implements GboardPatchesSet
                 text(R.string.gboard_patches_text_expander_summary), List.of(),
                 List.of(new GboardPatchesSettingsContract.Section(
                                 text(R.string.gboard_patches_flag_patch_section_feature),
-                                List.of(toggle, suggestions)),
+                                List.of(toggle, suggestions, personalDictionary)),
                         new GboardPatchesSettingsContract.Section(
                                 text(R.string.gboard_patches_text_expander_section_shortcuts),
                                 rows),

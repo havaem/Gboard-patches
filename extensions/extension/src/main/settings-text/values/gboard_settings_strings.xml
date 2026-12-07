@@ -1150,6 +1150,8 @@
     <string name="gboard_patches_text_expander_section_shortcuts">Shortcuts</string>
     <string name="gboard_patches_text_expander_suggestions_title">Suggest shortcuts while typing</string>
     <string name="gboard_patches_text_expander_suggestions_summary">Shows matching shortcuts above the keyboard. Tap one to expand it.</string>
+    <string name="gboard_patches_text_expander_personal_dictionary_title">Replace personal dictionary shortcuts</string>
+    <string name="gboard_patches_text_expander_personal_dictionary_summary">On Space, also replaces shortcuts from Gboard\'s personal dictionary with their word instead of only suggesting it.</string>
     <string name="gboard_patches_vietnamese_tone_title">Vietnamese Tone Style</string>
     <string name="gboard_patches_vietnamese_tone_summary">Choose where the tone mark goes in oa, oe and uy: hòa or hoà, thủy or thuỷ.</string>
     <string name="gboard_patches_vietnamese_tone_style_title">Tone mark position</string>

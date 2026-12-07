@@ -44,6 +44,8 @@ You can put `{date}`, `{time}` and `{clipboard}` in the text, and `{cursor}` to 
 
 Each shortcut is added and edited in one dialog, with buttons that insert the variables. **Export shortcuts** and **Import shortcuts** move them to another phone.
 
+Gboard's own personal dictionary (**Settings → Dictionary → Personal dictionary**) only offers a word in the suggestion strip when you type its shortcut. Turn on **Replace personal dictionary shortcuts** and Space replaces those shortcuts too. If a Text Expander shortcut has the same name, it wins.
+
 While you type, shortcuts that start with your word show up above the keyboard with the start of their text, so you can tap one instead of remembering it exactly.
 
 ### Vietnamese Tone Style
@@ -197,7 +199,7 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 <details>
   <summary><code>Text Expander</code></summary>
 
-  Type a shortcut and press Space to replace it with longer text you set up. Expansions can use `{date}`, `{time}`, `{clipboard}` and `{cursor}`. Matching shortcuts are suggested above the keyboard while you type, and shortcuts can be exported and imported.
+  Type a shortcut and press Space to replace it with longer text you set up. Expansions can use `{date}`, `{time}`, `{clipboard}` and `{cursor}`. Matching shortcuts are suggested above the keyboard while you type, and shortcuts can be exported and imported. Optionally replaces shortcuts from Gboard's personal dictionary on Space too, instead of only suggesting their word.
 </details>
 
 <details>

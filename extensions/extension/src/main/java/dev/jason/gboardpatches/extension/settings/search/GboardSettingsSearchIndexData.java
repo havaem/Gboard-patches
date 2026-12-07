@@ -211,6 +211,7 @@ final class GboardSettingsSearchIndexData {
             {22, R.string.gboard_patches_shift_delete_title, R.string.gboard_patches_shift_delete_entry_summary, 1},
             {23, R.string.gboard_patches_text_expander_title, R.string.gboard_patches_text_expander_entry_summary, 1},
             {23, R.string.gboard_patches_text_expander_suggestions_title, R.string.gboard_patches_text_expander_suggestions_summary, 0},
+            {23, R.string.gboard_patches_text_expander_personal_dictionary_title, R.string.gboard_patches_text_expander_personal_dictionary_summary, 0},
             {23, R.string.gboard_patches_text_expander_add, R.string.gboard_patches_text_expander_empty, 0},
             {23, R.string.gboard_patches_text_expander_export, R.string.gboard_patches_text_expander_export_summary, 0},
             {23, R.string.gboard_patches_text_expander_import, R.string.gboard_patches_text_expander_import_summary, 0},

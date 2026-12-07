@@ -8,8 +8,13 @@ public final class GboardTextExpanderSettings {
     public static final String ENABLED = "pref_text_expander_enabled";
     public static final String SHORTCUTS = "pref_text_expander_shortcuts";
     public static final String SUGGESTIONS = "pref_text_expander_suggestions";
+    public static final String PERSONAL_DICTIONARY = "pref_text_expander_personal_dictionary";
 
     private GboardTextExpanderSettings() { }
+
+    public static boolean personalDictionary(SharedPreferences preferences) {
+        return preferences != null && preferences.getBoolean(PERSONAL_DICTIONARY, false);
+    }
 
     public static boolean enabled(SharedPreferences preferences) {
         return preferences != null && preferences.getBoolean(ENABLED, true);

@@ -1147,6 +1147,8 @@
     <string name="gboard_patches_text_expander_section_shortcuts">Từ tắt</string>
     <string name="gboard_patches_text_expander_suggestions_title">Gợi ý phím tắt khi gõ</string>
     <string name="gboard_patches_text_expander_suggestions_summary">Hiện các phím tắt khớp phía trên bàn phím. Chạm vào để mở rộng.</string>
+    <string name="gboard_patches_text_expander_personal_dictionary_title">Thay phím tắt trong từ điển cá nhân</string>
+    <string name="gboard_patches_text_expander_personal_dictionary_summary">Khi bấm Space, thay luôn phím tắt trong từ điển cá nhân của Gboard bằng từ của nó thay vì chỉ gợi ý.</string>
     <string name="gboard_patches_vietnamese_tone_title">Kiểu bỏ dấu tiếng Việt</string>
     <string name="gboard_patches_vietnamese_tone_summary">Chọn vị trí dấu thanh trong oa, oe, uy: hòa hay hoà, thủy hay thuỷ.</string>
     <string name="gboard_patches_vietnamese_tone_style_title">Vị trí dấu thanh</string>

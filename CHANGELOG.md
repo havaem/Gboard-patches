@@ -4,6 +4,7 @@
 
 * **Gboard:** new **Emoji Kitchen Browse** patch restores the Emoji Kitchen expand browse button, mix animation and share confirmation preview popup, and turns on search language support.
 * **Gboard / Advanced Voice Typing:** turns on Rambler's **Voice corrections** settings so new voice corrections are saved.
+* **Gboard / Text Expander:** new **Replace personal dictionary shortcuts** switch, off by default. Gboard only suggests the word for a personal dictionary shortcut; with this on, Space replaces the shortcut with its word. Text Expander's own shortcuts win when both use the same name.
 
 ### 🐛 Bug Fixes
 
@@ -20,6 +21,7 @@
 
 * **Gboard:** patch mới **Emoji Kitchen Browse** khôi phục nút mở rộng duyệt Emoji Kitchen, hiệu ứng trộn và cửa sổ xem trước khi chia sẻ, đồng thời bật hỗ trợ ngôn ngữ tìm kiếm.
 * **Gboard / Nhập bằng giọng nói nâng cao:** bật cài đặt **Sửa lỗi giọng nói** của Rambler để các từ sửa mới được lưu.
+* **Gboard / Gõ tắt:** thêm công tắc **Thay phím tắt trong từ điển cá nhân**, mặc định tắt. Gboard chỉ gợi ý từ của phím tắt trong từ điển cá nhân; bật công tắc này thì bấm Space sẽ thay luôn phím tắt bằng từ đó. Nếu trùng tên, phím tắt của Gõ tắt được ưu tiên.
 
 ### 🐛 Sửa lỗi
 

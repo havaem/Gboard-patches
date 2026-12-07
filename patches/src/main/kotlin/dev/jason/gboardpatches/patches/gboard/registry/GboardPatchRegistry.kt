@@ -380,8 +380,8 @@ val gboardVietnameseToneStylePatch = gboardPublicResourcePatch(
 val gboardTextExpanderPatch = gboardPublicResourcePatch(
     featureId = "text_expander",
     name = "Text Expander",
-    description = "輸入縮寫後按空白鍵，自動換成預先設定的長文字。\n" +
-        "Type a shortcut and press Space to replace it with longer text you set up.",
+    description = "輸入縮寫後按空白鍵，自動換成預先設定的長文字，也可直接取代 Gboard 個人字典的捷徑。\n" +
+        "Type a shortcut and press Space to replace it with longer text you set up, or with its word from Gboard's personal dictionary.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)

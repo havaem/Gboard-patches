@@ -1150,6 +1150,8 @@
     <string name="gboard_patches_text_expander_section_shortcuts">縮寫</string>
     <string name="gboard_patches_text_expander_suggestions_title">輸入時建議捷徑</string>
     <string name="gboard_patches_text_expander_suggestions_summary">在鍵盤上方顯示相符的捷徑，輕觸即可展開。</string>
+    <string name="gboard_patches_text_expander_personal_dictionary_title">取代個人字典的捷徑</string>
+    <string name="gboard_patches_text_expander_personal_dictionary_summary">按下空白鍵時，也會將 Gboard 個人字典中的捷徑直接換成對應字詞，而不只是建議。</string>
     <string name="gboard_patches_vietnamese_tone_title">越南語聲調位置</string>
     <string name="gboard_patches_vietnamese_tone_summary">選擇 oa、oe、uy 的聲調位置：hòa 或 hoà，thủy 或 thuỷ。</string>
     <string name="gboard_patches_vietnamese_tone_style_title">聲調位置</string>
