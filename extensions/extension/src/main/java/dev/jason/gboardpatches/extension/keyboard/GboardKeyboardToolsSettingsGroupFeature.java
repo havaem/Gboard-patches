@@ -1,6 +1,7 @@
 package dev.jason.gboardpatches.extension.keyboard;
 
 import android.content.Context;
+import dev.jason.gboardpatches.extension.applanguage.GboardAppLanguageSettingsFeature;
 import dev.jason.gboardpatches.extension.keypresshaptics.GboardKeypressHapticsSettingsFeature;
 
 import java.util.Arrays;
@@ -54,7 +55,8 @@ public final class GboardKeyboardToolsSettingsGroupFeature
                         new GboardKeypressHapticsSettingsFeature(context),
                         new GboardShiftDeleteSettingsFeature(context),
                         new GboardTextExpanderSettingsFeature(context),
-                        new GboardVietnameseToneSettingsFeature(context)));
+                        new GboardVietnameseToneSettingsFeature(context),
+                        new GboardAppLanguageSettingsFeature(context)));
     }
 
     @Override

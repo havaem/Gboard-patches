@@ -57,6 +57,12 @@ Select text with accents and a **Remove accents** chip shows above the keyboard:
 
 Pick where the tone mark goes in words ending in oa, oe and uy: old style `hòa`, `thủy` or new style `hoà`, `thuỷ`. Gboard's own output is kept until you pick one under **Patches → Keyboard Tools & Shortcuts → Vietnamese Tone Style**.
 
+### Per-App Language
+
+Gboard keeps one keyboard language for every app, so you switch to Vietnamese in Zalo, back to English in a terminal or ChatGPT, and again on the way back. **Per-App Language** remembers the language you last used in each app and switches to it when the keyboard opens there. Change the language in an app once and that is what it remembers.
+
+The remembered apps are listed under **Patches → Keyboard Tools & Shortcuts → Per-App Language**; tap one to forget it. It uses Android's own input language switch, so a language you removed from Gboard is simply skipped.
+
 ### Clipboard search
 
 **Clipboard Enhancements** puts a Search button on the right of the clipboard header. Type a word, tap Search, and only matching clips stay. Case and accents don't matter, so `tieng viet` finds `Tiếng Việt`.
@@ -229,6 +235,13 @@ Type a shortcut and press Space to replace it with longer text you set up. Expan
   <summary><code>Vietnamese Tone Style</code></summary>
 
 Choose where Vietnamese tone marks go in words ending in oa, oe and uy: old style (hòa, thủy) or new style (hoà, thuỷ).
+
+</details>
+
+<details>
+  <summary><code>Per-App Language</code></summary>
+
+Remembers the keyboard language you last used in each app and switches back to it when you return to that app.
 
 </details>
 

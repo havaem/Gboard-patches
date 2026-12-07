@@ -93,6 +93,7 @@ import dev.jason.gboardpatches.patches.gboard.features.textexpander.gboardTextEx
 import dev.jason.gboardpatches.patches.gboard.features.textexpander.gboardTextExpanderFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.typingsuggestions.gboardTypingSuggestionsLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.applanguage.gboardAppLanguageFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
@@ -390,6 +391,23 @@ val gboardTextExpanderPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardTextExpanderFeatureMarkerPatch,
         gboardTextExpanderBytecodePatch,
+        gboardTypingSuggestionsLifecyclePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardAppLanguagePatch = gboardPublicResourcePatch(
+    featureId = "app_language",
+    name = "Per-App Language",
+    description = "記住每個應用程式最後使用的鍵盤語言，切換到該應用程式時自動切回。\n" +
+        "Remembers the keyboard language you last used in each app and switches back to it when you return.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardAppLanguageFeatureMarkerPatch,
         gboardTypingSuggestionsLifecyclePatch,
     )
 }
@@ -997,6 +1015,7 @@ object GboardPublishedPatchCatalog {
         gboardShiftDeletePatch,
         gboardTextExpanderPatch,
         gboardVietnameseToneStylePatch,
+        gboardAppLanguagePatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
         gboardCursorTrackpadPatch,

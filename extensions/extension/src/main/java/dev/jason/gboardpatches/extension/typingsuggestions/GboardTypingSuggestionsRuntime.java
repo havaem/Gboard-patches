@@ -26,6 +26,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import dev.jason.gboardpatches.extension.R;
+import dev.jason.gboardpatches.extension.applanguage.GboardAppLanguageRuntime;
 import dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersSuggestions;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
@@ -68,6 +69,7 @@ public final class GboardTypingSuggestionsRuntime {
             dismissedWord = null;
             dismissedSelection = null;
             if (!(receiver instanceof InputMethodService ime)) return;
+            GboardAppLanguageRuntime.onInputViewStarted(ime);
             try {
                 resolveFeatures(ime);
                 if (Boolean.TRUE.equals(expanderPatched)) GboardTextExpanderRuntime.noteApp(ime);
@@ -79,6 +81,9 @@ public final class GboardTypingSuggestionsRuntime {
     }
 
     public static void onWindowHidden(Object receiver) {
+        if (receiver instanceof InputMethodService ime) {
+            MAIN.post(() -> GboardAppLanguageRuntime.onWindowHidden(ime));
+        }
         hide();
     }
 

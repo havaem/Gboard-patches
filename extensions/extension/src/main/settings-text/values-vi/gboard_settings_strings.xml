@@ -1420,4 +1420,10 @@
     <string name="gboard_patches_text_expander_apps_title">Dùng trong các app này</string>
     <string name="gboard_patches_text_expander_apps_empty">Mở bàn phím một lần trong app bạn muốn, app đó sẽ hiện ở đây.</string>
     <string name="gboard_patches_text_expander_variables_help">{date+7d} là 7 ngày sau hôm nay; dùng d, w, m (tháng), y, h hoặc min. {date:dd/MM} và {time:HH:mm} để chọn định dạng. Phím tắt đặt riêng cho một app được ưu tiên hơn phím tắt dùng cho mọi app.</string>
+    <string name="gboard_patches_app_language_title">Ngôn ngữ theo app</string>
+    <string name="gboard_patches_app_language_summary">Tự chuyển về ngôn ngữ bàn phím bạn dùng lần cuối trong từng app.</string>
+    <string name="gboard_patches_app_language_section_apps">App đã nhớ</string>
+    <string name="gboard_patches_app_language_row">%1$s · chạm để quên</string>
+    <string name="gboard_patches_app_language_forget_all">Quên tất cả app</string>
+    <string name="gboard_patches_app_language_empty">Mở bàn phím trong một app và chọn ngôn ngữ, app đó sẽ được nhớ ở đây.</string>
 </resources>

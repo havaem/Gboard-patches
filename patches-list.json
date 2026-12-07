@@ -1,5 +1,5 @@
 {
-  "version": "5.0.2-dev.4",
+  "version": "5.0.2-dev.5",
   "patches": [
     {
       "name": "AI Writing Tools",
@@ -424,6 +424,18 @@
           }
         }
       ]
+    },
+    {
+      "name": "Per-App Language",
+      "description": "記住每個應用程式最後使用的鍵盤語言，切換到該應用程式時自動切回。\nRemembers the keyboard language you last used in each app and switches back to it when you return.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
     },
     {
       "name": "Rounded Keyboard Panel",

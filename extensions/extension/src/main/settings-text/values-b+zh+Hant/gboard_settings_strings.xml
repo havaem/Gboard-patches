@@ -1423,4 +1423,10 @@
     <string name="gboard_patches_text_expander_apps_title">在這些應用程式中使用</string>
     <string name="gboard_patches_text_expander_apps_empty">先在想要的應用程式中開啟一次鍵盤，它就會出現在這裡。</string>
     <string name="gboard_patches_text_expander_variables_help">{date+7d} 代表今天起 7 天後；可用 d、w、m（月）、y、h 或 min。{date:dd/MM} 和 {time:HH:mm} 可指定格式。只套用於單一應用程式的縮寫優先於套用於所有應用程式的縮寫。</string>
+    <string name="gboard_patches_app_language_title">依應用程式切換語言</string>
+    <string name="gboard_patches_app_language_summary">切換到應用程式時，自動改回上次在該應用程式使用的鍵盤語言。</string>
+    <string name="gboard_patches_app_language_section_apps">已記住的應用程式</string>
+    <string name="gboard_patches_app_language_row">%1$s · 輕觸即可忘記</string>
+    <string name="gboard_patches_app_language_forget_all">忘記所有應用程式</string>
+    <string name="gboard_patches_app_language_empty">在應用程式中開啟鍵盤並選擇語言，就會記在這裡。</string>
 </resources>
