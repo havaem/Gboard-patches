@@ -1,3 +1,13 @@
+## [5.0.0-dev.2](https://github.com/havaem/Gboard-patches/compare/v5.0.0-dev.1...v5.0.0-dev.2) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **Gboard / Text Expander:** **Replace personal dictionary shortcuts** did nothing for words added in Gboard's settings. Gboard 18.8.3 keeps its personal dictionary in its own database, not only in Android's; both are now read, and changes are picked up within a second while you type.
+
+### 🐛 Sửa lỗi
+
+* **Gboard / Gõ tắt:** **Thay phím tắt trong từ điển cá nhân** không có tác dụng với các từ thêm trong cài đặt Gboard. Gboard 18.8.3 lưu từ điển cá nhân trong cơ sở dữ liệu riêng, không chỉ trong từ điển của Android; nay đọc cả hai, và thay đổi được cập nhật trong vòng một giây khi đang gõ.
+
 ## [5.0.0-dev.1](https://github.com/havaem/Gboard-patches/compare/v4.7.1...v5.0.0-dev.1) (2026-12-07)
 
 ### ✨ New Features

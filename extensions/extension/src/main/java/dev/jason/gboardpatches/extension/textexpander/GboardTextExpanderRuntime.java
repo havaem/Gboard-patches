@@ -6,9 +6,11 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.database.ContentObserver;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.inputmethodservice.InputMethodService;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.UserDictionary;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -16,6 +18,7 @@ import android.util.Log;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 
+import java.io.File;
 import java.lang.reflect.Array;
 import java.text.DateFormat;
 import java.util.Collections;
@@ -43,6 +46,9 @@ public final class GboardTextExpanderRuntime {
     /** Gboard's personal dictionary, shortcut to word; read off the input thread. */
     private static volatile Map<String, String> dictionary = Collections.emptyMap();
     private static final AtomicBoolean DICTIONARY_WATCHED = new AtomicBoolean();
+    private static final String GBOARD_DICTIONARY = "PersonalDictionary.db";
+    private static volatile long dictionaryCheckedAt = Long.MIN_VALUE / 2;
+    private static volatile long dictionaryStamp = Long.MIN_VALUE;
     private static final SharedPreferences.OnSharedPreferenceChangeListener REFRESH =
             (preferences, key) -> {
                 if (key == null || GboardTextExpanderSettings.ENABLED.equals(key)
@@ -213,41 +219,86 @@ public final class GboardTextExpanderRuntime {
         }, TAG).start();
     }
 
-    /** Reads the dictionary once, then again whenever Gboard or Settings change it. */
+    /**
+     * Reads the dictionary once, then again when it changes. Gboard keeps its own personal
+     * dictionary in PersonalDictionary.db, which has no change notification, so its files are
+     * checked at most once a second while typing; the Android dictionary has an observer.
+     */
     private static void watchDictionary(Context context) {
-        if (!DICTIONARY_WATCHED.compareAndSet(false, true)) return;
         Context app = context.getApplicationContext() != null
                 ? context.getApplicationContext() : context;
-        try {
-            app.getContentResolver().registerContentObserver(UserDictionary.Words.CONTENT_URI,
-                    true, new ContentObserver(new Handler(Looper.getMainLooper())) {
-                        @Override public void onChange(boolean selfChange) {
-                            readDictionary(app);
-                        }
-                    });
-        } catch (Throwable error) {
-            report(error);
+        if (DICTIONARY_WATCHED.compareAndSet(false, true)) {
+            try {
+                app.getContentResolver().registerContentObserver(
+                        UserDictionary.Words.CONTENT_URI, true,
+                        new ContentObserver(new Handler(Looper.getMainLooper())) {
+                            @Override public void onChange(boolean selfChange) {
+                                readDictionary(app);
+                            }
+                        });
+            } catch (Throwable error) {
+                report(error);
+            }
         }
+        long now = SystemClock.uptimeMillis();
+        if (now - dictionaryCheckedAt < 1000L) return;
+        dictionaryCheckedAt = now;
+        long stamp = 0;
+        for (File file : dictionaryFiles(app)) {
+            stamp = 31 * stamp + file.lastModified() + file.length();
+        }
+        if (stamp == dictionaryStamp) return;
+        dictionaryStamp = stamp;
         readDictionary(app);
+    }
+
+    /** Gboard's database may live in credential or device-protected storage. */
+    private static File[] dictionaryFiles(Context app) {
+        File credential = app.getDatabasePath(GBOARD_DICTIONARY);
+        File device = app.createDeviceProtectedStorageContext().getDatabasePath(GBOARD_DICTIONARY);
+        return new File[] { credential, new File(credential.getPath() + "-wal"),
+                device, new File(device.getPath() + "-wal") };
     }
 
     private static void readDictionary(Context app) {
         new Thread(() -> {
             Map<String, String> words = new HashMap<>();
+            // Gboard's own dictionary first: it wins over the Android one on the same shortcut.
+            File[] files = dictionaryFiles(app);
+            for (File file : new File[] { files[0], files[2] }) {
+                if (!file.isFile()) continue;
+                try (SQLiteDatabase database = SQLiteDatabase.openDatabase(file.getPath(), null,
+                        SQLiteDatabase.OPEN_READONLY);
+                        Cursor cursor = database.query("entry",
+                                new String[] { "shortcut", "word" },
+                                // "rambler" rows are Gboard's own voice-typing entries.
+                                "shortcut IS NOT NULL AND shortcut != '' AND shortcut != 'rambler'",
+                                null, null, null, null)) {
+                    addWords(cursor, words);
+                } catch (Throwable error) {
+                    report(error);
+                }
+            }
             try (Cursor cursor = app.getContentResolver().query(UserDictionary.Words.CONTENT_URI,
                     new String[] { UserDictionary.Words.SHORTCUT, UserDictionary.Words.WORD },
                     UserDictionary.Words.SHORTCUT + " IS NOT NULL AND "
                             + UserDictionary.Words.SHORTCUT + " != ''", null, null)) {
-                while (cursor != null && cursor.moveToNext()) {
-                    String shortcut = cursor.getString(0);
-                    String word = cursor.getString(1);
-                    if (!TextUtils.isEmpty(word)) words.putIfAbsent(shortcut, word);
-                }
-                dictionary = Collections.unmodifiableMap(words);
+                addWords(cursor, words);
             } catch (Throwable error) {
                 report(error);
             }
+            dictionary = Collections.unmodifiableMap(words);
         }, TAG).start();
+    }
+
+    private static void addWords(Cursor cursor, Map<String, String> words) {
+        while (cursor != null && cursor.moveToNext()) {
+            String shortcut = cursor.getString(0);
+            String word = cursor.getString(1);
+            if (!TextUtils.isEmpty(shortcut) && !TextUtils.isEmpty(word)) {
+                words.putIfAbsent(shortcut, word);
+            }
+        }
     }
 
     private static void report(Throwable error) {

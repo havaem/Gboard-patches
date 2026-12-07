@@ -44,7 +44,7 @@ You can put `{date}`, `{time}` and `{clipboard}` in the text, and `{cursor}` to 
 
 Each shortcut is added and edited in one dialog, with buttons that insert the variables. **Export shortcuts** and **Import shortcuts** move them to another phone.
 
-Gboard's own personal dictionary (**Settings → Dictionary → Personal dictionary**) only offers a word in the suggestion strip when you type its shortcut. Turn on **Replace personal dictionary shortcuts** and Space replaces those shortcuts too. If a Text Expander shortcut has the same name, it wins.
+Gboard's own personal dictionary (**Settings → Dictionary → Personal dictionary**) only offers a word in the suggestion strip when you type its shortcut. Turn on **Replace personal dictionary shortcuts** and Space replaces those shortcuts too. It reads both Gboard's own personal dictionary and Android's. If a Text Expander shortcut has the same name, it wins.
 
 While you type, shortcuts that start with your word show up above the keyboard with the start of their text, so you can tap one instead of remembering it exactly.
 
