@@ -1,4 +1,4 @@
-## Unreleased
+## [5.0.0-dev.1](https://github.com/havaem/Gboard-patches/compare/v4.7.1...v5.0.0-dev.1) (2026-12-07)
 
 ### ✨ New Features
 
@@ -14,6 +14,7 @@
 ### 🚀 Updated App Support
 
 * **Gboard:** supported Gboard version is now `18.8.3.1022711984-release-arm64-v8a`.
+* **Gboard:** **Custom Stickers**, **Text Expander**, suggestions while typing, **Vietnamese Tone Style**, clipboard **Search** and adding clipboard images as stickers now work on Gboard 18.8.3.
 
 ### ✨ Tính năng mới
 
@@ -29,6 +30,7 @@
 ### 🚀 Cập nhật phiên bản hỗ trợ
 
 * **Gboard:** phiên bản Gboard được hỗ trợ là `18.8.3.1022711984-release-arm64-v8a`.
+* **Gboard:** **Sticker tùy chỉnh**, **Gõ tắt**, gợi ý khi gõ, **Kiểu bỏ dấu tiếng Việt**, **Tìm kiếm** trong bộ nhớ đệm và thêm ảnh từ bộ nhớ đệm làm sticker nay chạy trên Gboard 18.8.3.
 
 ## [4.7.1](https://github.com/havaem/Gboard-patches/compare/v4.7.0...v4.7.1) (2026-12-03)
 
