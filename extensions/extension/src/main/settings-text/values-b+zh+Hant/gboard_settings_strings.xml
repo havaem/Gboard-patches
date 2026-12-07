@@ -1413,8 +1413,6 @@
     <string name="gboard_patches_hide_long_press_accents_presets_title">語言範本</string>
     <string name="gboard_patches_hide_long_press_accents_presets_summary">從一或多種常見語言快速帶入保留字母</string>
     <string name="gboard_patches_hide_long_press_accents_presets_apply">套用</string>
-    <string name="gboard_patches_group_havaem_title">havaem 的功能</string>
-    <string name="gboard_patches_group_havaem_summary">自訂貼圖、文字快捷展開、越南語聲調位置與錯誤回報。</string>
     <string name="gboard_patches_about_support_title">支持我</string>
     <string name="gboard_patches_about_support_summary">在 Ko-fi 請我喝杯咖啡</string>
 </resources>

@@ -1,3 +1,13 @@
+## [5.0.2-dev.4](https://github.com/havaem/Gboard-patches/compare/v5.0.2-dev.3...v5.0.2-dev.4) (2026-12-07)
+
+### ↩️ Reverts
+
+* **Settings:** removed the separate **havaem's features** group. Custom Stickers is back in Keys, Layout & Symbols; Text Expander and Vietnamese Tone Style in Keyboard Tools & Shortcuts; Bug report in More settings. The **About → Support me** row stays.
+
+### ↩️ Hoàn tác
+
+* **Cài đặt:** bỏ nhóm riêng **Tính năng của havaem**. Sticker tùy chỉnh về lại Phím, Bố cục & Biểu tượng; Gõ tắt và Kiểu bỏ dấu tiếng Việt về lại Công cụ & Phím tắt bàn phím; Báo cáo lỗi về lại Cài đặt khác. Dòng **Giới thiệu → Hỗ trợ tôi** vẫn giữ.
+
 ## [5.0.2-dev.3](https://github.com/havaem/Gboard-patches/compare/v5.0.2-dev.2...v5.0.2-dev.3) (2026-12-07)
 
 ### ✨ New Features

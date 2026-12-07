@@ -1410,8 +1410,6 @@
     <string name="gboard_patches_hide_long_press_accents_presets_title">Bộ ngôn ngữ mẫu</string>
     <string name="gboard_patches_hide_long_press_accents_presets_summary">Điền nhanh danh sách từ một hoặc nhiều ngôn ngữ phổ biến</string>
     <string name="gboard_patches_hide_long_press_accents_presets_apply">Áp dụng</string>
-    <string name="gboard_patches_group_havaem_title">Tính năng của havaem</string>
-    <string name="gboard_patches_group_havaem_summary">Sticker tùy chỉnh, Gõ tắt, Kiểu bỏ dấu tiếng Việt và Báo cáo lỗi.</string>
     <string name="gboard_patches_about_support_title">Hỗ trợ tôi</string>
     <string name="gboard_patches_about_support_summary">Mời tôi một ly cà phê trên Ko-fi</string>
 </resources>

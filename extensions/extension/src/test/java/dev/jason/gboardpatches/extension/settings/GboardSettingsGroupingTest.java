@@ -93,7 +93,6 @@ public final class GboardSettingsGroupingTest {
                         + "GboardKeyboardLayoutSettingsGroupFeature.java");
 
         assertInOrder(registrySource,
-                "new GboardHavaemSettingsGroupFeature(context)",
                 "new GboardAiVoiceSettingsGroupFeature(context)",
                 "new GboardLanguageModelSettingsFeature(context)",
                 "new GboardKeyboardToolsSettingsGroupFeature(context)",
@@ -112,7 +111,8 @@ public final class GboardSettingsGroupingTest {
                 "new GboardOcrSettingsFeature(context)",
                 "new GboardFloatingWebSearchSettingsFeature(context)",
                 "new GboardCalculatorSettingsFeature(context)",
-                "new GboardSwipeDismissSettingsFeature(context)");
+                "new GboardSwipeDismissSettingsFeature(context)",
+                "new GboardTextExpanderSettingsFeature(context)");
         assertInOrder(layoutGroupSource.substring(layoutGroupSource.indexOf("Arrays.asList(")),
                 "new GboardSpacebarLogoSettingsFeature(context)",
                 "new GboardCloseProactiveSuggestionsSettingsFeature(context)",
@@ -120,6 +120,7 @@ public final class GboardSettingsGroupingTest {
                 "new GboardEnglishUppercaseToggleSettingsFeature(context)",
                 "new GboardZhuyinBottomRowWeightSettingsFeature(context)",
                 "new GboardSymbolFooterOrderSettingsFeature(context)",
+                "new GboardCustomStickersSettingsFeature(context)",
                 "new GboardSplitKeyboardSettingsFeature(context)",
                 "new GboardAccessibilityLayoutSettingsFeature(context)",
                 "new GboardRoundedKeyboardSettingsFeature(context)",
@@ -132,14 +133,6 @@ public final class GboardSettingsGroupingTest {
                 "new GboardDeveloperOptionsSettingsFeature(context)");
         Assert.assertFalse(registrySource.contains("new GboardLanFtpSettingsFeature"));
         Assert.assertFalse(registrySource.contains("new GboardSettingsHomepageSettingsFeature"));
-        String havaem = readSource("src/main/java/dev/jason/gboardpatches/extension/settings/GboardHavaemSettingsGroupFeature.java");
-        assertInOrder(havaem, "new GboardCustomStickersSettingsFeature(context)",
-                "new GboardTextExpanderSettingsFeature(context)",
-                "new GboardVietnameseToneSettingsFeature(context)",
-                "new GboardBugReportSettingsFeature(context)");
-        Assert.assertFalse(toolsGroupSource.contains("GboardTextExpanderSettingsFeature"));
-        Assert.assertFalse(layoutGroupSource.contains("GboardCustomStickersSettingsFeature"));
-        Assert.assertFalse(more.contains("GboardBugReportSettingsFeature"));
 
     }
 

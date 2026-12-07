@@ -37,7 +37,7 @@ Heads-up: Messenger only treats images with a transparent background as stickers
 
 ### Text Expander
 
-Type a shortcut like `;addr`, hit Space, and it turns into your full address. Shortcuts live in **Patches → havaem's features → Text Expander**.
+Type a shortcut like `;addr`, hit Space, and it turns into your full address. Shortcuts live in **Patches → Keyboard tools → Text Expander**.
 
 You can put `{date}`, `{time}` and `{clipboard}` in the text, and `{cursor}` to say where the cursor ends up. It never fires in password fields, and only the on-screen Space key triggers it.
 
@@ -49,7 +49,7 @@ While you type, shortcuts that start with your word show up above the keyboard w
 
 ### Vietnamese Tone Style
 
-Pick where the tone mark goes in words ending in oa, oe and uy: old style `hòa`, `thủy` or new style `hoà`, `thuỷ`. Gboard's own output is kept until you pick one under **Patches → havaem's features → Vietnamese Tone Style**.
+Pick where the tone mark goes in words ending in oa, oe and uy: old style `hòa`, `thủy` or new style `hoà`, `thuỷ`. Gboard's own output is kept until you pick one under **Patches → Keyboard Tools & Shortcuts → Vietnamese Tone Style**.
 
 ### Clipboard search
 
@@ -61,7 +61,7 @@ Want only one kind of clip? Add `#link`, `#image` or `#text`, e.g. `#link github
 
 - The app is named **GboardHavaem** by default.
 - **Incognito mode** can turn itself on in apps you choose (**Always incognito in these apps**).
-- **havaem's features → Bug report** saves versions, patched features, settings and recent logs in one text file to attach to an issue. Text settings are saved as their length only.
+- **More settings → Bug report** saves versions, patched features, settings and recent logs in one text file to attach to an issue. Text settings are saved as their length only.
 - **Snippets & Scripts** has two more examples that rewrite text with Gemini or Claude using your own API key.
 
 <details>

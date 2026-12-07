@@ -1413,8 +1413,6 @@
     <string name="gboard_patches_hide_long_press_accents_presets_title">Language presets</string>
     <string name="gboard_patches_hide_long_press_accents_presets_summary">Fill the kept list from one or more common languages</string>
     <string name="gboard_patches_hide_long_press_accents_presets_apply">Apply</string>
-    <string name="gboard_patches_group_havaem_title">havaem\'s features</string>
-    <string name="gboard_patches_group_havaem_summary">Custom Stickers, Text Expander, Vietnamese Tone Style and Bug report.</string>
     <string name="gboard_patches_about_support_title">Support me</string>
     <string name="gboard_patches_about_support_summary">Buy me a coffee on Ko-fi</string>
 </resources>
