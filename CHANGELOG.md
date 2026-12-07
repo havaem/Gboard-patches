@@ -1,3 +1,21 @@
+## [5.0.2-dev.6](https://github.com/havaem/Gboard-patches/compare/v5.0.2-dev.5...v5.0.2-dev.6) (2026-12-07)
+
+### ✨ New Features
+
+* **Gboard:** new **Per-App Language** patch remembers the keyboard language you last used in each app and switches back to it when the keyboard opens there, so Zalo stays in Vietnamese and a terminal in English. Remembered apps are listed under **Patches → Keyboard Tools & Shortcuts → Per-App Language**, where each can be forgotten.
+
+### 🐛 Bug Fixes
+
+* **Build:** 5.0.2-dev.5 failed to build (an Android 9 call without a version check), so **Per-App Language** ships in this version. On Android 8 the patch remembers languages but does not switch.
+
+### ✨ Tính năng mới
+
+* **Gboard:** patch mới **Ngôn ngữ theo app** nhớ ngôn ngữ bàn phím bạn dùng lần cuối trong từng app và tự chuyển về khi mở bàn phím ở app đó, nên Zalo luôn là tiếng Việt còn terminal là tiếng Anh. Danh sách app đã nhớ nằm ở **Patches → Công cụ & Phím tắt bàn phím → Ngôn ngữ theo app**, chạm vào để quên từng app.
+
+### 🐛 Sửa lỗi
+
+* **Build:** bản 5.0.2-dev.5 build lỗi (gọi API của Android 9 mà không kiểm tra phiên bản), nên **Ngôn ngữ theo app** có mặt ở bản này. Trên Android 8 patch vẫn nhớ ngôn ngữ nhưng không tự chuyển.
+
 ## [5.0.2-dev.5](https://github.com/havaem/Gboard-patches/compare/v5.0.2-dev.4...v5.0.2-dev.5) (2026-12-07)
 
 ### ✨ New Features

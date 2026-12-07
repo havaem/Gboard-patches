@@ -3,6 +3,7 @@ package dev.jason.gboardpatches.extension.applanguage;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.inputmethodservice.InputMethodService;
+import android.os.Build;
 import android.util.Log;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodInfo;
@@ -50,7 +51,10 @@ public final class GboardAppLanguageRuntime {
             if (saved.subtype == current.hashCode()) return;
             InputMethodInfo self = self(ime, manager);
             InputMethodSubtype target = self == null ? null : find(manager, self, saved.subtype);
-            if (target != null) ime.switchInputMethod(self.getId(), target);
+            // Switching to a subtype needs Android 9; older phones keep the language.
+            if (target != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                ime.switchInputMethod(self.getId(), target);
+            }
         } catch (Throwable error) {
             Log.w(TAG, "Per-app language switch failed", error);
         }
