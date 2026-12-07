@@ -1,3 +1,35 @@
+## Unreleased
+
+### ✨ New Features
+
+* **Gboard:** new **Emoji Kitchen Browse** patch restores the Emoji Kitchen expand browse button, mix animation and share confirmation preview popup, and turns on search language support.
+* **Gboard / Advanced Voice Typing:** turns on Rambler's **Voice corrections** settings so new voice corrections are saved.
+
+### 🐛 Bug Fixes
+
+* **Gboard:** removed three patches Gboard 18.8.3 no longer needs: **Change emoji size** (built in now), **Access Points menu style** and **Quick Insert** (both removed from Gboard).
+* **Gboard / Advanced Voice Typing:** Gboard restarts by itself when switching between **Rambler** and **Standard** voice typing.
+* **Gboard / Enable split keyboard:** **Auto** no longer switches phones in portrait to the split layout.
+
+### 🚀 Updated App Support
+
+* **Gboard:** supported Gboard version is now `18.8.3.1022711984-release-arm64-v8a`.
+
+### ✨ Tính năng mới
+
+* **Gboard:** patch mới **Emoji Kitchen Browse** khôi phục nút mở rộng duyệt Emoji Kitchen, hiệu ứng trộn và cửa sổ xem trước khi chia sẻ, đồng thời bật hỗ trợ ngôn ngữ tìm kiếm.
+* **Gboard / Nhập bằng giọng nói nâng cao:** bật cài đặt **Sửa lỗi giọng nói** của Rambler để các từ sửa mới được lưu.
+
+### 🐛 Sửa lỗi
+
+* **Gboard:** bỏ ba patch không còn cần trên Gboard 18.8.3: **Change emoji size** (đã có sẵn), **Access Points menu style** và **Quick Insert** (Gboard đã bỏ).
+* **Gboard / Nhập bằng giọng nói nâng cao:** Gboard tự khởi động lại khi chuyển giữa **Rambler** và **Tiêu chuẩn**.
+* **Gboard / Bật bàn phím tách đôi:** chế độ **Tự động** không còn tách bàn phím trên điện thoại dựng đứng.
+
+### 🚀 Cập nhật phiên bản hỗ trợ
+
+* **Gboard:** phiên bản Gboard được hỗ trợ là `18.8.3.1022711984-release-arm64-v8a`.
+
 ## [4.7.1](https://github.com/havaem/Gboard-patches/compare/v4.7.0...v4.7.1) (2026-12-03)
 
 ### ✨ New Features
