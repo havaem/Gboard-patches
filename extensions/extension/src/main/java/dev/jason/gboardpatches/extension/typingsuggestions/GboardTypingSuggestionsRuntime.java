@@ -26,6 +26,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import dev.jason.gboardpatches.extension.R;
+import dev.jason.gboardpatches.extension.applanguage.GboardAppLanguageRuntime;
 import dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersSuggestions;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
@@ -34,8 +35,9 @@ import dev.jason.gboardpatches.extension.textexpander.GboardTextExpander;
 import dev.jason.gboardpatches.extension.textexpander.GboardTextExpanderRuntime;
 
 /**
- * Shows Text Expander shortcuts and tagged stickers that match the word being typed, as a row
- * of chips at the top of the keyboard. Called from Gboard's input method service lifecycle.
+ * Shows Text Expander shortcuts and tagged stickers that match the word being typed, or an
+ * accent-free copy of the selected text, as a row of chips at the top of the keyboard. Called
+ * from Gboard's input method service lifecycle.
  */
 public final class GboardTypingSuggestionsRuntime {
     private static final String TAG = "GboardPatches";
@@ -55,15 +57,33 @@ public final class GboardTypingSuggestionsRuntime {
     private static Boolean stickersPatched;
     // Closed with the x chip: stays hidden while the person keeps typing this word.
     private static String dismissedWord;
+    // Closed with the x chip while this text was selected.
+    private static String dismissedSelection;
+    // Longer selections are left alone: reading and rewriting them is slow.
+    private static final int MAX_SELECTION = 2000;
 
     private GboardTypingSuggestionsRuntime() { }
 
     public static void onInputViewStarted(Object receiver) {
-        MAIN.post(() -> dismissedWord = null);
+        MAIN.post(() -> {
+            dismissedWord = null;
+            dismissedSelection = null;
+            if (!(receiver instanceof InputMethodService ime)) return;
+            GboardAppLanguageRuntime.onInputViewStarted(ime);
+            try {
+                resolveFeatures(ime);
+                if (Boolean.TRUE.equals(expanderPatched)) GboardTextExpanderRuntime.noteApp(ime);
+            } catch (Throwable failure) {
+                Log.w(TAG, "Failed to note the app being typed in", failure);
+            }
+        });
         hide();
     }
 
     public static void onWindowHidden(Object receiver) {
+        if (receiver instanceof InputMethodService ime) {
+            MAIN.post(() -> GboardAppLanguageRuntime.onWindowHidden(ime));
+        }
         hide();
     }
 
@@ -92,11 +112,16 @@ public final class GboardTypingSuggestionsRuntime {
     private static void refresh(InputMethodService ime, long current) {
         resolveFeatures(ime);
         InputConnection input = ime.getCurrentInputConnection();
-        if (input == null || GboardTextExpanderRuntime.isSecret(ime.getCurrentInputEditorInfo())
-                || !TextUtils.isEmpty(input.getSelectedText(0))) {
+        if (input == null || GboardTextExpanderRuntime.isSecret(ime.getCurrentInputEditorInfo())) {
             hideNow();
             return;
         }
+        CharSequence selected = input.getSelectedText(0);
+        if (!TextUtils.isEmpty(selected)) {
+            showStripAccents(ime, selected.toString());
+            return;
+        }
+        dismissedSelection = null;
         String token = GboardTextExpander.trailingToken(
                 input.getTextBeforeCursor(GboardTextExpander.MAX_SHORTCUT_LENGTH + 1, 0));
         if (token == null || token.length() > GboardTextExpander.MAX_SHORTCUT_LENGTH) {
@@ -165,6 +190,40 @@ public final class GboardTypingSuggestionsRuntime {
 
                     @Override public void dismiss() {
                         dismissedWord = token;
+                        hideNow();
+                    }
+                });
+    }
+
+    /** Offers the selected text without accents; tapping it replaces the selection. */
+    private static void showStripAccents(InputMethodService ime, String selected) {
+        String plain = selected.length() > MAX_SELECTION || selected.equals(dismissedSelection)
+                || !Boolean.TRUE.equals(expanderPatched)
+                || !GboardTextExpanderRuntime.stripAccentsOffered(ime)
+                ? null : GboardTextExpander.stripAccents(selected);
+        FrameLayout host = plain == null || plain.equals(selected) ? null : findInputView(ime);
+        if (host == null) {
+            hideNow();
+            return;
+        }
+        String label = GboardSettingsText.get(ime,
+                R.string.gboard_patches_text_expander_strip_accents_chip);
+        GboardTypingSuggestionsView.show(host, Collections.singletonMap(label, plain),
+                Collections.emptyList(), new GboardTypingSuggestionsView.Actions() {
+                    @Override public void shortcut(String ignored) {
+                        hideNow();
+                        InputConnection input = ime.getCurrentInputConnection();
+                        // Only if the same text is still selected.
+                        if (input != null && selected.contentEquals(
+                                String.valueOf(input.getSelectedText(0)))) {
+                            input.commitText(plain, 1);
+                        }
+                    }
+
+                    @Override public void sticker(GboardCustomStickersSuggestions.Match match) { }
+
+                    @Override public void dismiss() {
+                        dismissedSelection = selected;
                         hideNow();
                     }
                 });
