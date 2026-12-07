@@ -4,6 +4,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.database.ContentObserver;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -21,12 +22,14 @@ import android.view.inputmethod.InputConnection;
 import java.io.File;
 import java.lang.reflect.Array;
 import java.text.DateFormat;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import dev.jason.gboardpatches.extension.manualincognito.GboardManualIncognitoSettings;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 import dev.jason.gboardpatches.extension.shiftdelete.GboardShiftDeleteEventBinding;
 
@@ -54,7 +57,8 @@ public final class GboardTextExpanderRuntime {
                 if (key == null || GboardTextExpanderSettings.ENABLED.equals(key)
                         || GboardTextExpanderSettings.SHORTCUTS.equals(key)
                         || GboardTextExpanderSettings.SUGGESTIONS.equals(key)
-                        || GboardTextExpanderSettings.PERSONAL_DICTIONARY.equals(key)) {
+                        || GboardTextExpanderSettings.PERSONAL_DICTIONARY.equals(key)
+                        || GboardTextExpanderSettings.STRIP_ACCENTS.equals(key)) {
                     snapshot = Snapshot.read(preferences);
                 }
             };
@@ -79,7 +83,8 @@ public final class GboardTextExpanderRuntime {
                     || !isSpacePress(event)) {
                 return false;
             }
-            return expand(ime, current.shortcuts, words);
+            return expand(ime, GboardTextExpander.forApp(current.shortcuts, packageOf(ime)),
+                    words);
         } catch (Throwable error) {
             failure = error;
             report(error);
@@ -95,8 +100,56 @@ public final class GboardTextExpanderRuntime {
             load(ime);
             return Collections.emptyMap();
         }
-        return current.enabled && current.suggestions ? current.shortcuts
+        return current.enabled && current.suggestions
+                ? GboardTextExpander.forApp(current.shortcuts, packageOf(ime))
                 : Collections.emptyMap();
+    }
+
+    /** Whether to offer the accent-free copy of selected text above the keyboard. */
+    public static boolean stripAccentsOffered(InputMethodService ime) {
+        if (failure != null || ime == null) return false;
+        Snapshot current = snapshot;
+        if (current == null) {
+            load(ime);
+            return false;
+        }
+        return current.enabled && current.stripAccents;
+    }
+
+    /** Remembers the app being typed in, so a shortcut can be limited to it in settings. */
+    public static void noteApp(InputMethodService ime) {
+        try {
+            Snapshot current = snapshot;
+            String packageName = packageOf(ime);
+            if (current == null || !current.enabled || packageName == null
+                    || packageName.equals(ime.getPackageName())) {
+                return;
+            }
+            SharedPreferences preferences = GboardPatchesSettings.preferencesOrNull(ime);
+            if (preferences == null) return;
+            Map<String, String> recent = GboardTextExpanderSettings.recentApps(preferences);
+            // Already the newest: nothing to write on every keyboard open in the same app.
+            if (packageName.equals(recent.keySet().stream().findFirst().orElse(null))) return;
+            String label = packageName;
+            try {
+                PackageManager packages = ime.getPackageManager();
+                label = String.valueOf(packages.getApplicationLabel(
+                        packages.getApplicationInfo(packageName, 0)));
+            } catch (PackageManager.NameNotFoundException ignored) {
+                // Keep the package name as the label.
+            }
+            preferences.edit().putString(GboardTextExpanderSettings.RECENT_APPS,
+                    GboardManualIncognitoSettings.encodeApps(
+                            GboardManualIncognitoSettings.withRecent(recent, packageName, label)))
+                    .apply();
+        } catch (Throwable error) {
+            report(error);
+        }
+    }
+
+    private static String packageOf(InputMethodService ime) {
+        EditorInfo editor = ime == null ? null : ime.getCurrentInputEditorInfo();
+        return editor == null ? null : editor.packageName;
     }
 
     /** A tapped suggestion: replaces the word being typed when it still leads to the shortcut. */
@@ -104,7 +157,7 @@ public final class GboardTextExpanderRuntime {
         try {
             Snapshot current = snapshot;
             String template = current == null || !current.enabled ? null
-                    : current.shortcuts.get(shortcut);
+                    : GboardTextExpander.forApp(current.shortcuts, packageOf(ime)).get(shortcut);
             InputConnection input = ime == null ? null : ime.getCurrentInputConnection();
             if (template == null || input == null || isSecret(ime.getCurrentInputEditorInfo())
                     || !TextUtils.isEmpty(input.getSelectedText(0))) {
@@ -311,13 +364,15 @@ public final class GboardTextExpanderRuntime {
         final boolean enabled;
         final boolean suggestions;
         final boolean personalDictionary;
+        final boolean stripAccents;
         final Map<String, String> shortcuts;
 
         Snapshot(boolean enabled, boolean suggestions, boolean personalDictionary,
-                Map<String, String> shortcuts) {
+                boolean stripAccents, Map<String, String> shortcuts) {
             this.enabled = enabled;
             this.suggestions = suggestions;
             this.personalDictionary = personalDictionary;
+            this.stripAccents = stripAccents;
             this.shortcuts = shortcuts;
         }
 
@@ -325,24 +380,28 @@ public final class GboardTextExpanderRuntime {
             return new Snapshot(GboardTextExpanderSettings.enabled(preferences),
                     GboardTextExpanderSettings.suggestions(preferences),
                     GboardTextExpanderSettings.personalDictionary(preferences),
+                    GboardTextExpanderSettings.stripAccents(preferences),
                     Collections.unmodifiableMap(GboardTextExpanderSettings.shortcuts(preferences)));
         }
     }
 
     private static final class Variables implements GboardTextExpander.Variables {
         private final Context context;
-        private final Date now = new Date();
 
         Variables(Context context) {
             this.context = context;
         }
 
-        @Override public String date() {
-            return DateFormat.getDateInstance(DateFormat.SHORT).format(now);
+        @Override public Calendar now() {
+            return Calendar.getInstance();
         }
 
-        @Override public String time() {
-            return DateFormat.getTimeInstance(DateFormat.SHORT).format(now);
+        @Override public String date(Date when) {
+            return DateFormat.getDateInstance(DateFormat.SHORT).format(when);
+        }
+
+        @Override public String time(Date when) {
+            return DateFormat.getTimeInstance(DateFormat.SHORT).format(when);
         }
 
         @Override public String clipboard() {

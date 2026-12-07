@@ -1143,7 +1143,7 @@
     <string name="gboard_patches_shift_delete_summary">Giữ Shift và nhấn Backspace để xóa ký tự phía sau con trỏ, tương tự phím Delete trên bàn phím máy tính. Giữ để xóa liên tục; thả Shift để quay lại xóa lùi.</string>
     <string name="gboard_patches_text_expander_title">Gõ tắt</string>
     <string name="gboard_patches_text_expander_entry_summary">Gõ một từ tắt rồi nhấn Cách để chèn đoạn văn dài.</string>
-    <string name="gboard_patches_text_expander_summary">Gõ từ tắt như ;dc rồi nhấn Cách để thay bằng nội dung của nó. Nội dung có thể dùng {date}, {time}, {clipboard} và {cursor} để đặt con trỏ. Bỏ qua ô mật khẩu.</string>
+    <string name="gboard_patches_text_expander_summary">Gõ từ tắt như ;dc rồi nhấn Cách để thay bằng nội dung của nó. Nội dung có thể dùng {date}, {time}, {date+7d}, {date:dd/MM}, {clipboard} và {cursor} để đặt con trỏ. Có thể giới hạn phím tắt trong một số app. Bỏ qua ô mật khẩu.</string>
     <string name="gboard_patches_text_expander_section_shortcuts">Từ tắt</string>
     <string name="gboard_patches_text_expander_suggestions_title">Gợi ý phím tắt khi gõ</string>
     <string name="gboard_patches_text_expander_suggestions_summary">Hiện các phím tắt khớp phía trên bàn phím. Chạm vào để mở rộng.</string>
@@ -1412,4 +1412,12 @@
     <string name="gboard_patches_hide_long_press_accents_presets_apply">Áp dụng</string>
     <string name="gboard_patches_about_support_title">Hỗ trợ tôi</string>
     <string name="gboard_patches_about_support_summary">Mời tôi một ly cà phê trên Ko-fi</string>
+    <string name="gboard_patches_text_expander_strip_accents_title">Bỏ dấu đoạn đã chọn</string>
+    <string name="gboard_patches_text_expander_strip_accents_summary">Chọn một đoạn có dấu, phía trên bàn phím sẽ hiện bản không dấu, ví dụ Nguyễn Văn Á → Nguyen Van A. Chạm vào để thay đoạn đã chọn.</string>
+    <string name="gboard_patches_text_expander_strip_accents_chip">Bỏ dấu</string>
+    <string name="gboard_patches_text_expander_apps_all">Mọi app</string>
+    <string name="gboard_patches_text_expander_apps_only">Chỉ trong %1$s</string>
+    <string name="gboard_patches_text_expander_apps_title">Dùng trong các app này</string>
+    <string name="gboard_patches_text_expander_apps_empty">Mở bàn phím một lần trong app bạn muốn, app đó sẽ hiện ở đây.</string>
+    <string name="gboard_patches_text_expander_variables_help">{date+7d} là 7 ngày sau hôm nay; dùng d, w, m (tháng), y, h hoặc min. {date:dd/MM} và {time:HH:mm} để chọn định dạng. Phím tắt đặt riêng cho một app được ưu tiên hơn phím tắt dùng cho mọi app.</string>
 </resources>

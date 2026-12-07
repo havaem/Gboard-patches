@@ -41,11 +41,17 @@ Type a shortcut like `;addr`, hit Space, and it turns into your full address. Sh
 
 You can put `{date}`, `{time}` and `{clipboard}` in the text, and `{cursor}` to say where the cursor ends up. It never fires in password fields, and only the on-screen Space key triggers it.
 
+Dates and times can be shifted and formatted: `{date+7d}` is a week from today, `{date-1m}` a month ago (units `d`, `w`, `m` for months, `y`, `h`, `min`), and `{date:dd/MM/yyyy}` or `{time:HH:mm}` picks the format. They combine, like `{date+1d:EEEE dd/MM}`.
+
+A shortcut can be limited to some apps with **Every app / Only in** in its dialog, so `;hi` can be formal in Gmail and casual everywhere else: the one set for the app wins. The list offers apps you have opened the keyboard in, since Android doesn't let a keyboard see every installed app.
+
 Each shortcut is added and edited in one dialog, with buttons that insert the variables. **Export shortcuts** and **Import shortcuts** move them to another phone.
 
 Gboard's own personal dictionary (**Settings → Dictionary → Personal dictionary**) only offers a word in the suggestion strip when you type its shortcut. Turn on **Replace personal dictionary shortcuts** and Space replaces those shortcuts too. It reads both Gboard's own personal dictionary and Android's. If a Text Expander shortcut has the same name, it wins.
 
 While you type, shortcuts that start with your word show up above the keyboard with the start of their text, so you can tap one instead of remembering it exactly.
+
+Select text with accents and a **Remove accents** chip shows above the keyboard: `Nguyễn Văn Á` becomes `Nguyen Van A`, handy for usernames, file names and plain SMS. Turn it off with **Remove accents from selected text**.
 
 ### Vietnamese Tone Style
 
@@ -215,7 +221,7 @@ Hold Shift and press Backspace to delete the character after the cursor, like th
 <details>
   <summary><code>Text Expander</code></summary>
 
-Type a shortcut and press Space to replace it with longer text you set up. Expansions can use `{date}`, `{time}`, `{clipboard}` and `{cursor}`. Matching shortcuts are suggested above the keyboard while you type, and shortcuts can be exported and imported. Optionally replaces shortcuts from Gboard's personal dictionary on Space too, instead of only suggesting their word.
+Type a shortcut and press Space to replace it with longer text you set up. Expansions can use `{date}`, `{time}`, shifted and formatted dates like `{date+7d}` and `{date:dd/MM}`, `{clipboard}` and `{cursor}`, and a shortcut can be limited to some apps. Selected text can have its accents removed with one tap. Matching shortcuts are suggested above the keyboard while you type, and shortcuts can be exported and imported. Optionally replaces shortcuts from Gboard's personal dictionary on Space too, instead of only suggesting their word.
 
 </details>
 

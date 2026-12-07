@@ -1146,7 +1146,7 @@
     <string name="gboard_patches_shift_delete_summary">Hold Shift and press Backspace to delete the character after the cursor, like the Delete key on a computer keyboard. Hold to repeat; releasing Shift restores backward deletion.</string>
     <string name="gboard_patches_text_expander_title">Text Expander</string>
     <string name="gboard_patches_text_expander_entry_summary">Type a shortcut and press Space to insert longer text.</string>
-    <string name="gboard_patches_text_expander_summary">Type a shortcut such as ;addr and press Space to replace it with its text. Expansions can use {date}, {time}, {clipboard} and {cursor} to place the cursor. Password fields are skipped.</string>
+    <string name="gboard_patches_text_expander_summary">Type a shortcut such as ;addr and press Space to replace it with its text. Expansions can use {date}, {time}, {date+7d}, {date:dd/MM}, {clipboard} and {cursor} to place the cursor. A shortcut can be limited to some apps. Password fields are skipped.</string>
     <string name="gboard_patches_text_expander_section_shortcuts">Shortcuts</string>
     <string name="gboard_patches_text_expander_suggestions_title">Suggest shortcuts while typing</string>
     <string name="gboard_patches_text_expander_suggestions_summary">Shows matching shortcuts above the keyboard. Tap one to expand it.</string>
@@ -1415,4 +1415,12 @@
     <string name="gboard_patches_hide_long_press_accents_presets_apply">Apply</string>
     <string name="gboard_patches_about_support_title">Support me</string>
     <string name="gboard_patches_about_support_summary">Buy me a coffee on Ko-fi</string>
+    <string name="gboard_patches_text_expander_strip_accents_title">Remove accents from selected text</string>
+    <string name="gboard_patches_text_expander_strip_accents_summary">Select text with accents and a chip above the keyboard offers it without them, for example Nguyễn Văn Á → Nguyen Van A. Tap it to replace the selection.</string>
+    <string name="gboard_patches_text_expander_strip_accents_chip">Remove accents</string>
+    <string name="gboard_patches_text_expander_apps_all">Every app</string>
+    <string name="gboard_patches_text_expander_apps_only">Only in %1$s</string>
+    <string name="gboard_patches_text_expander_apps_title">Use in these apps</string>
+    <string name="gboard_patches_text_expander_apps_empty">Open the keyboard once in the app you want, then it shows up here.</string>
+    <string name="gboard_patches_text_expander_variables_help">{date+7d} is 7 days from today; use d, w, m (months), y, h or min. {date:dd/MM} and {time:HH:mm} pick the format. A shortcut set for one app wins over the one for every app.</string>
 </resources>

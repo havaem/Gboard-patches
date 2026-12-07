@@ -1,8 +1,20 @@
 ## [5.0.2-dev.4](https://github.com/havaem/Gboard-patches/compare/v5.0.2-dev.3...v5.0.2-dev.4) (2026-12-07)
 
+### ✨ New Features
+
+* **Gboard / Text Expander:** select text with accents and a **Remove accents** chip shows above the keyboard: `Nguyễn Văn Á` becomes `Nguyen Van A`. Turn it off with **Remove accents from selected text**.
+* **Gboard / Text Expander:** dates and times can be shifted and formatted: `{date+7d}`, `{date-1m}`, `{time+2h}`, `{date:dd/MM/yyyy}`, `{time:HH:mm}`, or both, like `{date+1d:EEEE dd/MM}`.
+* **Gboard / Text Expander:** a shortcut can be limited to some apps (**Every app / Only in** in its dialog). In those apps it wins over a shortcut with the same name for every app, so `;hi` can be formal in Gmail and casual elsewhere.
+
 ### ↩️ Reverts
 
 * **Settings:** removed the separate **havaem's features** group. Custom Stickers is back in Keys, Layout & Symbols; Text Expander and Vietnamese Tone Style in Keyboard Tools & Shortcuts; Bug report in More settings. The **About → Support me** row stays.
+
+### ✨ Tính năng mới
+
+* **Gboard / Gõ tắt:** chọn một đoạn có dấu, phía trên bàn phím hiện nút **Bỏ dấu**: `Nguyễn Văn Á` thành `Nguyen Van A`. Tắt bằng **Bỏ dấu đoạn đã chọn**.
+* **Gboard / Gõ tắt:** ngày giờ có thể cộng trừ và chọn định dạng: `{date+7d}`, `{date-1m}`, `{time+2h}`, `{date:dd/MM/yyyy}`, `{time:HH:mm}`, hoặc kết hợp như `{date+1d:EEEE dd/MM}`.
+* **Gboard / Gõ tắt:** giới hạn phím tắt trong một số app (**Mọi app / Chỉ trong** trong hộp thoại). Trong các app đó nó được ưu tiên hơn phím tắt cùng tên dùng cho mọi app, nên `;chao` có thể trang trọng trong Gmail và thân mật ở chỗ khác.
 
 ### ↩️ Hoàn tác
 
