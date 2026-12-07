@@ -1429,4 +1429,10 @@
     <string name="gboard_patches_app_language_row">%1$s · 輕觸即可忘記</string>
     <string name="gboard_patches_app_language_forget_all">忘記所有應用程式</string>
     <string name="gboard_patches_app_language_empty">在應用程式中開啟鍵盤並選擇語言，就會記在這裡。</string>
+    <string name="gboard_patches_app_suggestions_title">依應用程式關閉建議</string>
+    <string name="gboard_patches_app_suggestions_summary">在你選擇的應用程式中關閉建議列與自動更正，例如終端機或單字卡應用程式。</string>
+    <string name="gboard_patches_app_suggestions_apps_title">不顯示建議的應用程式</string>
+    <string name="gboard_patches_app_suggestions_apps_off">尚未選擇。挑選自動更正會造成困擾的應用程式。</string>
+    <string name="gboard_patches_app_suggestions_apps_empty">先在想要的應用程式中開啟一次鍵盤，它就會出現在這裡。</string>
+    <string name="gboard_patches_app_suggestions_apps_save">儲存</string>
 </resources>

@@ -1429,4 +1429,10 @@
     <string name="gboard_patches_app_language_row">%1$s · tap to forget</string>
     <string name="gboard_patches_app_language_forget_all">Forget all apps</string>
     <string name="gboard_patches_app_language_empty">Open the keyboard in an app and pick a language; it is remembered here.</string>
+    <string name="gboard_patches_app_suggestions_title">Per-App Suggestions Off</string>
+    <string name="gboard_patches_app_suggestions_summary">Turns off the suggestion strip and autocorrect in the apps you pick, such as a terminal or a flashcard app.</string>
+    <string name="gboard_patches_app_suggestions_apps_title">Apps without suggestions</string>
+    <string name="gboard_patches_app_suggestions_apps_off">None. Pick apps where autocorrect gets in the way.</string>
+    <string name="gboard_patches_app_suggestions_apps_empty">Open the keyboard once in the app you want, then it shows up here.</string>
+    <string name="gboard_patches_app_suggestions_apps_save">Save</string>
 </resources>

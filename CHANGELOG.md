@@ -3,6 +3,7 @@
 ### ✨ New Features
 
 * **Gboard:** new **Per-App Language** patch remembers the keyboard language you last used in each app and switches back to it when the keyboard opens there, so Zalo stays in Vietnamese and a terminal in English. Remembered apps are listed under **Patches → Keyboard Tools & Shortcuts → Per-App Language**, where each can be forgotten.
+* **Gboard:** new **Per-App Suggestions Off** patch turns off the suggestion strip and autocorrect in the apps you pick, such as a terminal or a flashcard app. Gboard itself only honors an app's request to hide suggestions in Google's own apps.
 
 ### 🐛 Bug Fixes
 
@@ -11,6 +12,7 @@
 ### ✨ Tính năng mới
 
 * **Gboard:** patch mới **Ngôn ngữ theo app** nhớ ngôn ngữ bàn phím bạn dùng lần cuối trong từng app và tự chuyển về khi mở bàn phím ở app đó, nên Zalo luôn là tiếng Việt còn terminal là tiếng Anh. Danh sách app đã nhớ nằm ở **Patches → Công cụ & Phím tắt bàn phím → Ngôn ngữ theo app**, chạm vào để quên từng app.
+* **Gboard:** patch mới **Tắt gợi ý theo app** tắt dải gợi ý và tự sửa trong các app bạn chọn, ví dụ terminal hay app học từ vựng. Bản thân Gboard chỉ nghe yêu cầu ẩn gợi ý từ các app của Google.
 
 ### 🐛 Sửa lỗi
 

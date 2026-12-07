@@ -63,6 +63,10 @@ Gboard keeps one keyboard language for every app, so you switch to Vietnamese in
 
 The remembered apps are listed under **Patches → Keyboard Tools & Shortcuts → Per-App Language**; tap one to forget it. It uses Android's own input language switch, so a language you removed from Gboard is simply skipped.
 
+### Per-App Suggestions Off
+
+Gboard has one switch for suggestions and autocorrect, for every app. It ignores an app's own request to hide suggestions unless the app is one of Google's, which is why autocorrect still mangles commands in a terminal or answers in a flashcard app. **Per-App Suggestions Off** turns off the suggestion strip and autocorrect only in the apps you pick under **Patches → Keyboard Tools & Shortcuts → Per-App Suggestions Off**. The list offers apps you have opened the keyboard in.
+
 ### Clipboard search
 
 **Clipboard Enhancements** puts a Search button on the right of the clipboard header. Type a word, tap Search, and only matching clips stay. Case and accents don't matter, so `tieng viet` finds `Tiếng Việt`.
@@ -242,6 +246,13 @@ Choose where Vietnamese tone marks go in words ending in oa, oe and uy: old styl
   <summary><code>Per-App Language</code></summary>
 
 Remembers the keyboard language you last used in each app and switches back to it when you return to that app.
+
+</details>
+
+<details>
+  <summary><code>Per-App Suggestions Off</code></summary>
+
+Turns off suggestions and autocorrect in the apps you pick, and leaves every other app alone.
 
 </details>
 
