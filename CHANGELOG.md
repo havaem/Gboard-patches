@@ -1,3 +1,19 @@
+## Unreleased
+
+### ✨ New Features
+
+* **Gboard / Second Toolbar Row:** new **Icons per row** slider under **Patches → Second Toolbar Row → Layout** sets 3 to 10 icons per row, or **Sync** (far left) to follow the main toolbar.
+* **Gboard / Snippets & Scripts:** actions can be pinned to the toolbar and to **Second Toolbar Row**, with an auto badge, a borderless text icon or one of 15 built-in icons, and your own badge text (multi-line).
+* **Gboard / Snippets & Scripts:** text replaced by a JavaScript action can be undone and redone. The floating panel shows **Undo last** while there is something to undo, and Gboard's undo/redo and the **Undo**/**Redo** entries in **Long-Press Editing Shortcuts** revert the script text first.
+* **Gboard / Frosted Glass:** **Key transparency** now also covers suggestion chips, toolbar menu items and clipboard cards.
+
+### ✨ Tính năng mới
+
+* **Gboard / Hàng thanh công cụ thứ hai:** thanh trượt **Biểu tượng mỗi hàng** mới trong **Patches → Hàng thanh công cụ thứ hai → Bố cục** chọn 3 đến 10 biểu tượng mỗi hàng, hoặc **Đồng bộ** (kéo hết sang trái) để theo thanh công cụ chính.
+* **Gboard / Đoạn văn & Kịch bản:** ghim được hành động lên thanh công cụ và **Hàng thanh công cụ thứ hai**, với huy hiệu tự tạo, biểu tượng chữ không viền hoặc một trong 15 biểu tượng có sẵn, và chữ huy hiệu tự đặt (nhiều dòng).
+* **Gboard / Đoạn văn & Kịch bản:** hoàn tác và làm lại được đoạn chữ mà hành động JavaScript đã thay. Bảng nổi hiện nút hoàn tác khi còn thứ để hoàn tác, và hoàn tác/làm lại của Gboard cùng mục **Hoàn tác**/**Làm lại** trong **Phím tắt chỉnh sửa khi nhấn giữ** sẽ trả lại chữ của script trước.
+* **Gboard / Kính mờ:** **Độ trong suốt phím** giờ áp dụng cả cho chip gợi ý, mục menu thanh công cụ và thẻ bộ nhớ tạm.
+
 ## [5.0.2](https://github.com/havaem/Gboard-patches/compare/v5.0.1...v5.0.2) (2026-12-08)
 
 ### ✨ New Features

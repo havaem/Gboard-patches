@@ -133,7 +133,7 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 <details>
   <summary><code>Frosted Glass</code></summary>
 
-Adds live background blur and custom-theme transparency to the keyboard. Available on Android 12+ devices that support cross-window blur, with custom themes such as Animal Black.
+Adds live background blur and custom-theme transparency to the keyboard. Available on Android 12+ devices that support cross-window blur, with custom themes such as Animal Black. Key transparency also covers suggestion chips, toolbar menu items and clipboard cards.
 
 </details>
 
@@ -173,7 +173,8 @@ settings language.
 
 Insert saved text snippets or run JavaScript scripts from a floating panel opened by a
 toolbar button. Actions can be organized into groups and reordered. Examples include
-rewriting text with Gemini or Claude using your own API key.
+rewriting text with Gemini or Claude using your own API key. Actions can be pinned to the
+toolbar or the second toolbar row, and text a script replaced can be undone.
 
 </details>
 
@@ -182,7 +183,8 @@ rewriting text with Gemini or Claude using your own API key.
 
 Keep a persistent second row of Gboard toolbar buttons visible even while typing. Choose
 which toolbar buttons appear, reorder them, place the row above or below the primary
-toolbar, and show or hide it instantly with a toggle button on the primary toolbar.
+toolbar, set how many icons fit in one row, and show or hide it instantly with a toggle
+button on the primary toolbar.
 
 </details>
 
