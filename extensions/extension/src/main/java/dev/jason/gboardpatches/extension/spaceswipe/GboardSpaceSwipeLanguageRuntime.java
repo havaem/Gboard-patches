@@ -121,6 +121,8 @@ public final class GboardSpaceSwipeLanguageRuntime {
     }
 
     private static void switchLanguage(InputMethodService ime, int direction) {
+        // Switching to a subtype needs Android 9 (also checked in takeOver; lint needs it here).
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return;
         InputMethodManager manager = ime.getSystemService(InputMethodManager.class);
         if (manager == null || self == null || languages.size() < 2) return;
         int current = languages.indexOf(manager.getCurrentInputMethodSubtype());
