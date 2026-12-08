@@ -15,6 +15,17 @@
 
 * **Gboard / Custom Stickers:** tagged stickers are no longer suggested above the keyboard in fields that cannot take images, or in fields that do not take that sticker's image type.
 
+### 🔒 Security
+
+* **Gboard / Web Clipboard:** wrong pairing codes are limited to 10 every 5 minutes (5 per device), so the 4-digit code can no longer be guessed in minutes. Browsers that already paired are never locked out. Codes are compared in constant time.
+* **Gboard / Web Clipboard:** only this phone, private-network addresses and VPN addresses such as Tailscale (100.64.0.0/10) can connect, at most 16 requests are read at once, and a request may have at most 100 header lines, so another device cannot crash the keyboard by opening many connections.
+* **Gboard / Web Clipboard:** HTTPS now uses a key made on your phone and kept in Android Keystore instead of one shared by every install. Browsers ask you to accept the new certificate once.
+* **Gboard / FTP Server:** anonymous login is now off by default, and anonymous users can only read files, never upload, rename or delete. Your saved setting is kept.
+* **Gboard / Snippets & Scripts:** importing a scripts file now asks first, shows how many actions it replaces, and shows the file's Global JavaScript, which runs before every script.
+* **Gboard / Snippets & Scripts:** the Gemini, Claude and OpenAI examples read the API key from **Script persistent storage** instead of the script text, and scripts refuse to send `Authorization`, API key or token headers over plain `http://` to internet addresses.
+* **Gboard / Snippets & Scripts:** a script that timed out can no longer type into the field when its network reply arrives late.
+* **Gboard / Backup & Restore:** backups no longer contain the FTP password, the Web Clipboard pairing code and token, or script storage entries whose name looks like a secret (such as `geminiApiKey`), and restoring keeps those values on the phone. The rest of script storage is still backed up. LAN FTP and Web Clipboard are no longer ticked by default when restoring.
+
 ### ✨ Tính năng mới
 
 * **Gboard / Hàng thanh công cụ thứ hai:** thanh trượt **Biểu tượng mỗi hàng** mới trong **Patches → Hàng thanh công cụ thứ hai → Bố cục** chọn 3 đến 10 biểu tượng mỗi hàng, hoặc **Đồng bộ** (kéo hết sang trái) để theo thanh công cụ chính.
@@ -29,6 +40,17 @@
 ### 🐛 Sửa lỗi
 
 * **Gboard / Sticker tùy chỉnh:** không còn gợi ý sticker đã gắn thẻ phía trên bàn phím ở ô nhập không nhận ảnh, hoặc không nhận định dạng ảnh của sticker đó.
+
+### 🔒 Bảo mật
+
+* **Gboard / Web Clipboard:** nhập sai mã ghép đôi bị giới hạn 10 lần mỗi 5 phút (5 lần mỗi thiết bị), nên không còn đoán được mã 4 chữ số trong vài phút. Trình duyệt đã ghép đôi không bao giờ bị chặn. Mã được so sánh trong thời gian không đổi.
+* **Gboard / Web Clipboard:** chỉ điện thoại này, địa chỉ mạng nội bộ và địa chỉ VPN như Tailscale (100.64.0.0/10) được kết nối, đọc tối đa 16 yêu cầu cùng lúc và tối đa 100 dòng header mỗi yêu cầu, nên máy khác không thể làm sập bàn phím bằng cách mở thật nhiều kết nối.
+* **Gboard / Web Clipboard:** HTTPS giờ dùng khoá tạo trên chính điện thoại, lưu trong Android Keystore, thay cho khoá dùng chung cho mọi bản cài. Trình duyệt sẽ hỏi chấp nhận chứng chỉ mới một lần.
+* **Gboard / FTP Server:** đăng nhập ẩn danh giờ mặc định tắt, và người dùng ẩn danh chỉ được đọc, không tải lên, đổi tên hay xoá. Cài đặt bạn đã lưu được giữ nguyên.
+* **Gboard / Đoạn văn & Kịch bản:** nhập file scripts giờ hỏi trước, cho biết số hành động bị thay và hiện Global JavaScript trong file, đoạn sẽ chạy trước mọi script.
+* **Gboard / Đoạn văn & Kịch bản:** ví dụ Gemini, Claude và OpenAI đọc API key từ **Bộ nhớ lâu dài của script** thay vì ghi trong script, và script từ chối gửi header `Authorization`, API key hay token qua `http://` thường tới địa chỉ Internet.
+* **Gboard / Đoạn văn & Kịch bản:** script đã hết giờ không còn gõ chữ vào ô nhập khi phản hồi mạng về muộn.
+* **Gboard / Sao lưu & Khôi phục:** bản sao lưu không còn chứa mật khẩu FTP, mã ghép đôi và token của Web Clipboard, hay các mục trong bộ nhớ script có tên giống thông tin bí mật (như `geminiApiKey`), và khôi phục giữ nguyên các giá trị đó trên điện thoại. Phần còn lại của bộ nhớ script vẫn được sao lưu. LAN FTP và Web Clipboard không còn được chọn sẵn khi khôi phục.
 
 ## [5.0.2](https://github.com/havaem/Gboard-patches/compare/v5.0.1...v5.0.2) (2026-12-08)
 

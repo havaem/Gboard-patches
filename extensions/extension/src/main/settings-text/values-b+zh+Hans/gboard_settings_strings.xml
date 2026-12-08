@@ -196,7 +196,8 @@
     <string name="gboard_patches_top_row_export_summary">将分组、所有动作、面板列数、全局 JavaScript 与运行限制导出为 JSON 文件。</string>
     <string name="gboard_patches_top_row_import_title">导入设置</string>
     <string name="gboard_patches_top_row_import_summary">打开 JSON 文件，替换当前的分组、所有动作、面板列数、全局 JavaScript 与运行限制。</string>
-    <string name="gboard_patches_top_row_export_done">已导出设置</string>
+    <string name="gboard_patches_top_row_export_done">已导出设置。脚本会原样保存：分享文件前请先删除 API 密钥。</string>
+    <string name="gboard_patches_top_row_import_confirm_message">这会用文件中的 %2$d 个动作替换你全部 %1$d 个动作和全局 JavaScript。全局 JavaScript 会在每个脚本之前运行，可读取脚本发送的内容，包括 API 密钥。只导入你信任的文件。\n\n文件中的全局 JavaScript：\n%3$s</string>
     <string name="gboard_patches_top_row_import_done">已导入设置</string>
     <string name="gboard_patches_top_row_import_failed_title">导入失败</string>
     <string name="gboard_patches_top_row_import_failed_summary">无法导入所选文件。</string>
@@ -814,7 +815,7 @@
     <string name="gboard_patches_lan_ftp_password_hint">六位小写字母</string>
     <string name="gboard_patches_lan_ftp_password_invalid">密码必须为恰好六位小写英文字母。</string>
     <string name="gboard_patches_lan_ftp_anonymous_title">允许匿名登录</string>
-    <string name="gboard_patches_lan_ftp_anonymous_summary">客户端可使用 anonymous 账号免密登录。</string>
+    <string name="gboard_patches_lan_ftp_anonymous_summary">客户端可使用 anonymous 账号免密登录，仅可读取。</string>
     <string name="gboard_patches_lan_ftp_regenerate_title">重新生成密码</string>
     <string name="gboard_patches_lan_ftp_regenerate_summary">服务器重新加载时会断开现有会话。</string>
     <string name="gboard_patches_lan_ftp_runtime_title">运行状态</string>

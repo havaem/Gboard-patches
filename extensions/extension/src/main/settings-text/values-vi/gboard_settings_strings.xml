@@ -195,7 +195,8 @@
     <string name="gboard_patches_top_row_export_summary">Lưu nhóm, tất cả hành động, số cột bảng, JavaScript toàn cục và giới hạn thực thi thành tệp JSON.</string>
     <string name="gboard_patches_top_row_import_title">Nhập cài đặt</string>
     <string name="gboard_patches_top_row_import_summary">Mở tệp JSON và thay thế nhóm, tất cả hành động, số cột bảng, JavaScript toàn cục và giới hạn thực thi.</string>
-    <string name="gboard_patches_top_row_export_done">Đã xuất cài đặt</string>
+    <string name="gboard_patches_top_row_export_done">Đã xuất cài đặt. Script được lưu nguyên văn: hãy xoá API key trước khi chia sẻ file.</string>
+    <string name="gboard_patches_top_row_import_confirm_message">Thao tác này thay toàn bộ %1$d hành động và Global JavaScript của bạn bằng %2$d hành động trong file. Global JavaScript chạy trước mọi script và đọc được những gì script gửi đi, kể cả API key. Chỉ nhập file bạn tin tưởng.\n\nGlobal JavaScript trong file:\n%3$s</string>
     <string name="gboard_patches_top_row_import_done">Đã nhập cài đặt</string>
     <string name="gboard_patches_top_row_import_failed_title">Nhập thất bại</string>
     <string name="gboard_patches_top_row_import_failed_summary">Không thể nhập tệp đã chọn.</string>
@@ -828,7 +829,7 @@
     <string name="gboard_patches_lan_ftp_password_hint">Sáu chữ cái thường</string>
     <string name="gboard_patches_lan_ftp_password_invalid">Mật khẩu phải gồm đúng sáu chữ cái thường.</string>
     <string name="gboard_patches_lan_ftp_anonymous_title">Cho phép đăng nhập ẩn danh</string>
-    <string name="gboard_patches_lan_ftp_anonymous_summary">Máy khách có thể đăng nhập với tài khoản anonymous mà không cần mật khẩu.</string>
+    <string name="gboard_patches_lan_ftp_anonymous_summary">Máy khách có thể đăng nhập với tài khoản anonymous mà không cần mật khẩu, chỉ được đọc.</string>
     <string name="gboard_patches_lan_ftp_regenerate_title">Tạo lại mật khẩu</string>
     <string name="gboard_patches_lan_ftp_regenerate_summary">Ngắt các phiên hiện có khi máy chủ tải lại.</string>
     <string name="gboard_patches_lan_ftp_runtime_title">Trạng thái chạy</string>

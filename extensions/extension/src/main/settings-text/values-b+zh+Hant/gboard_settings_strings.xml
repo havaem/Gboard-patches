@@ -196,7 +196,8 @@
     <string name="gboard_patches_top_row_export_summary">將分組、所有動作、面板欄數、全域 JavaScript 與執行限制匯出成 JSON 檔。</string>
     <string name="gboard_patches_top_row_import_title">匯入設定</string>
     <string name="gboard_patches_top_row_import_summary">開啟 JSON 檔，取代目前的分組、所有動作、面板欄數、全域 JavaScript 與執行限制。</string>
-    <string name="gboard_patches_top_row_export_done">已匯出設定</string>
+    <string name="gboard_patches_top_row_export_done">已匯出設定。腳本會原樣儲存：分享檔案前請先移除 API 金鑰。</string>
+    <string name="gboard_patches_top_row_import_confirm_message">這會用檔案中的 %2$d 個動作取代你全部 %1$d 個動作和全域 JavaScript。全域 JavaScript 會在每個腳本之前執行，可讀取腳本送出的內容，包括 API 金鑰。只匯入你信任的檔案。\n\n檔案中的全域 JavaScript：\n%3$s</string>
     <string name="gboard_patches_top_row_import_done">已匯入設定</string>
     <string name="gboard_patches_top_row_import_failed_title">匯入失敗</string>
     <string name="gboard_patches_top_row_import_failed_summary">無法匯入選取的檔案。</string>
@@ -830,7 +831,7 @@
     <string name="gboard_patches_lan_ftp_password_hint">六位英文小寫字母</string>
     <string name="gboard_patches_lan_ftp_password_invalid">密碼必須是恰好六位英文小寫字母。</string>
     <string name="gboard_patches_lan_ftp_anonymous_title">允許匿名登入</string>
-    <string name="gboard_patches_lan_ftp_anonymous_summary">用戶端可使用 anonymous 帳號登入，不需要密碼。</string>
+    <string name="gboard_patches_lan_ftp_anonymous_summary">用戶端可使用 anonymous 帳號登入，不需要密碼，僅能讀取。</string>
     <string name="gboard_patches_lan_ftp_regenerate_title">重新產生密碼</string>
     <string name="gboard_patches_lan_ftp_regenerate_summary">伺服器重新載入時會中斷現有連線。</string>
     <string name="gboard_patches_lan_ftp_runtime_title">執行狀態</string>

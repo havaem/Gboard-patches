@@ -672,6 +672,8 @@ public final class GboardQuickJsFeature {
         private final int defaultStorageLimitBytes;
         private final AtomicBoolean editorMutated = new AtomicBoolean(false);
         private final AtomicBoolean customToastShown = new AtomicBoolean(false);
+        /** Set when the run timed out: a late script must not type into the field. */
+        private final AtomicBoolean cancelled = new AtomicBoolean(false);
         private volatile GboardTopRowSwipeStorage.Session storageSession;
 
         ImeHostEnvironment(InputMethodService imeService,
@@ -690,6 +692,10 @@ public final class GboardQuickJsFeature {
 
         boolean wasCustomToastShown() {
             return customToastShown.get();
+        }
+
+        void cancel() {
+            cancelled.set(true);
         }
 
         @Override
@@ -997,6 +1003,9 @@ public final class GboardQuickJsFeature {
         }
 
         private InputConnection requireActiveConnection() {
+            if (cancelled.get()) {
+                throw new IllegalStateException("Script run was cancelled");
+            }
             InputConnection current = imeService != null
                     ? imeService.getCurrentInputConnection() : null;
             InputConnection verified = commitConnectionForResult(launchConnection, current);
@@ -1118,6 +1127,9 @@ public final class GboardQuickJsFeature {
         try {
             ScheduledFuture<?> timeoutFuture = timeoutExecutor().schedule(() -> {
                 if (completed.compareAndSet(false, true)) {
+                    if (hostEnvironment != null) {
+                        hostEnvironment.cancel();
+                    }
                     cancelFuture(workerFutureRef.get());
                     if (!postToMainThread(() -> finishSlotScript(
                             inputMethodService,

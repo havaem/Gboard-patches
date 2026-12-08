@@ -196,7 +196,8 @@
     <string name="gboard_patches_top_row_export_summary">Save groups, all actions, panel columns, Global JavaScript, and runtime limits as a JSON file.</string>
     <string name="gboard_patches_top_row_import_title">Import settings</string>
     <string name="gboard_patches_top_row_import_summary">Open a JSON file and replace groups, all actions, panel columns, Global JavaScript, and runtime limits.</string>
-    <string name="gboard_patches_top_row_export_done">Exported settings</string>
+    <string name="gboard_patches_top_row_export_done">Exported settings. Scripts are saved as written: remove API keys before you share the file.</string>
+    <string name="gboard_patches_top_row_import_confirm_message">This replaces all %1$d of your actions and your Global JavaScript with the %2$d actions in the file. Global JavaScript runs before every script and can read what scripts send, API keys included. Only import files you trust.\n\nGlobal JavaScript in the file:\n%3$s</string>
     <string name="gboard_patches_top_row_import_done">Imported settings</string>
     <string name="gboard_patches_top_row_import_failed_title">Import failed</string>
     <string name="gboard_patches_top_row_import_failed_summary">The selected file could not be imported.</string>
@@ -830,7 +831,7 @@
     <string name="gboard_patches_lan_ftp_password_hint">Six lowercase letters</string>
     <string name="gboard_patches_lan_ftp_password_invalid">Password must contain exactly six lowercase letters.</string>
     <string name="gboard_patches_lan_ftp_anonymous_title">Allow anonymous login</string>
-    <string name="gboard_patches_lan_ftp_anonymous_summary">Clients can sign in as anonymous without a password.</string>
+    <string name="gboard_patches_lan_ftp_anonymous_summary">Clients can sign in as anonymous without a password, read-only.</string>
     <string name="gboard_patches_lan_ftp_regenerate_title">Regenerate password</string>
     <string name="gboard_patches_lan_ftp_regenerate_summary">Disconnects existing sessions when the server reloads.</string>
     <string name="gboard_patches_lan_ftp_runtime_title">Runtime status</string>

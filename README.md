@@ -138,7 +138,7 @@ Lets you enhance clipboard retention time, item count limits, preview lines, cou
 <details>
   <summary><code>Web Clipboard</code></summary>
 
-Hosts a phone-powered Web Clipboard portal that lets desktop browsers sync with Gboard over the same LAN, with a pairing code gate and an optional Quick Settings Tile.
+Hosts a phone-powered Web Clipboard portal that lets desktop browsers sync with Gboard over the same LAN, with a rate-limited pairing code gate, a per-phone HTTPS key and an optional Quick Settings Tile.
 
 Preview:
 
@@ -172,7 +172,7 @@ Adds live background blur and custom-theme transparency to the keyboard. Availab
 <details>
   <summary><code>FTP Server</code></summary>
 
-Hosts an FTP server on your phone so desktop FTP clients can browse, upload, download, and resume file transfers over the same LAN. It supports anonymous or password-protected access, a configurable control and passive port range, read-only mode, <code>/sdcard</code> or a user-selected folder as the root, live transfer progress, retained partial uploads, and an optional Quick Settings Tile.
+Hosts an FTP server on your phone so desktop FTP clients can browse, upload, download, and resume file transfers over the same LAN. It supports password-protected access or optional read-only anonymous access, a configurable control and passive port range, read-only mode, <code>/sdcard</code> or a user-selected folder as the root, live transfer progress, retained partial uploads, and an optional Quick Settings Tile.
 
 </details>
 
@@ -205,7 +205,8 @@ settings language.
 
 Insert saved text snippets or run JavaScript scripts from a floating panel opened by a
 toolbar button. Actions can be organized into groups and reordered. Examples include
-rewriting text with Gemini or Claude using your own API key. Actions can be pinned to the
+rewriting text with Gemini or Claude using your own API key, kept in script storage so exported
+scripts do not contain it. Actions can be pinned to the
 toolbar or the second toolbar row, and text a script replaced can be undone.
 
 </details>

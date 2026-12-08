@@ -108,6 +108,7 @@ public final class GboardTopRowSwipeStrings {
     final String importFailedTitle;
     final String importFailedSummary;
     final String importInvalidSummary;
+    final String importConfirmMessageFormat;
     final String resetTitle;
     final String resetSummary;
     final String resetPickGroupTitle;
@@ -473,6 +474,8 @@ public final class GboardTopRowSwipeStrings {
                 R.string.gboard_patches_top_row_import_failed_summary);
         importInvalidSummary = GboardSettingsText.get(context,
                 R.string.gboard_patches_top_row_import_invalid_summary);
+        importConfirmMessageFormat = GboardSettingsText.get(context,
+                R.string.gboard_patches_top_row_import_confirm_message);
         resetTitle = GboardSettingsText.get(context,
                 R.string.gboard_patches_top_row_reset_title);
         resetSummary = GboardSettingsText.get(context,
@@ -821,6 +824,12 @@ public final class GboardTopRowSwipeStrings {
 
     String slotTitle(int index) {
         return String.format(slotTitleFormat, index + 1);
+    }
+
+    String importConfirmMessage(int currentActions, int importedActions,
+            String globalJavaScript) {
+        return String.format(importConfirmMessageFormat, currentActions, importedActions,
+                globalJavaScript == null || globalJavaScript.isBlank() ? "-" : globalJavaScript);
     }
 
     String resetConfirmTitle(String groupName) {
