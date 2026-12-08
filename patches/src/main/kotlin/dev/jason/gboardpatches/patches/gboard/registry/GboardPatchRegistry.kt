@@ -439,8 +439,7 @@ val gboardAppSuggestionsPatch = gboardPublicResourcePatch(
 val gboardSuggestionSlotsPatch = gboardPublicResourcePatch(
     featureId = "suggestion_slots",
     name = "Suggestion Strip Slots",
-    description = "讓鍵盤上方的建議列顯示 5 個字詞，而不是 3 個。
-" +
+    description = "讓鍵盤上方的建議列顯示 5 個字詞，而不是 3 個。\n" +
         "Shows 5 words in the suggestion strip above the keys instead of 3.",
     default = true,
 ) {
@@ -457,8 +456,7 @@ val gboardSuggestionSlotsPatch = gboardPublicResourcePatch(
 val gboardSpaceSwipeLanguagePatch = gboardPublicResourcePatch(
     featureId = "space_swipe_language",
     name = "Swipe Space to Switch Language",
-    description = "在空白鍵上左右滑動切換鍵盤語言，而不是移動游標。
-" +
+    description = "在空白鍵上左右滑動切換鍵盤語言，而不是移動游標。\n" +
         "Swipe left or right on the space bar to switch keyboard language instead of moving the cursor.",
     default = false,
 ) {
