@@ -217,7 +217,7 @@ Adds a dedicated symbols tab and a quick access entry from the comma long-press 
 <details>
   <summary><code>Custom Stickers</code></summary>
 
-Create your own sticker packs from PNG, WebP, JPEG, or GIF images and use them in Gboard's Stickers tab alongside the official packs. Tag stickers to have them suggested above the keyboard when you type a matching word.
+Create your own sticker packs from PNG, WebP, JPEG, or GIF images and use them in Gboard's Stickers tab alongside the official packs. Tag stickers to have them suggested above the keyboard when you type a matching word, in fields that accept images.
 
 </details>
 
