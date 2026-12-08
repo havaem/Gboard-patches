@@ -48,6 +48,8 @@ Features built in this fork on top of everything upstream ships.
   Optionally, Space also replaces shortcuts from Gboard's and Android's personal dictionary, which Gboard normally only offers as a suggestion. A Text Expander shortcut with the same name takes priority.
 
   Selecting accented text shows a <b>Remove accents</b> chip that turns <code>Nguyễn Văn Á</code> into <code>Nguyen Van A</code>, handy for usernames, file names, and plain SMS.
+
+  Optionally (off by default), with text selected, typing an opening mark such as <code>(</code>, <code>[</code>, <code>"</code>, <code>*</code> or <code>“</code> wraps the selection instead of replacing it: <code>word</code> becomes <code>(word)</code>. The text stays selected, so typing <code>*</code> twice makes <code>**word**</code>.
 </details>
 
 <details>
@@ -66,6 +68,24 @@ Features built in this fork on top of everything upstream ships.
   <summary><code>Per-App Suggestions Off</code></summary>
 
   Turns off the suggestion strip and autocorrect only in the apps you choose, such as terminals or flashcard apps. Gboard otherwise ignores an app's request to hide suggestions unless the app is one of Google's.
+</details>
+
+<details>
+  <summary><code>Suggestion Strip Slots</code></summary>
+
+  Shows 5 words in the suggestion strip above the keys instead of Gboard's 3, set under <b>Patches → Keyboard Tools &amp; Shortcuts → Suggestion Strip Slots</b>. The best match stays in the middle. A new count shows after the keyboard reloads, for example after switching apps.
+</details>
+
+<details>
+  <summary><code>Swipe Space to Switch Language</code></summary>
+
+  Swipe right on the space bar for the next keyboard language and left for the previous one, instead of moving the cursor. With only one language enabled, the swipe still moves the cursor. Off by default in the patch list; needs Android 9 or later.
+</details>
+
+<details>
+  <summary><code>Autocorrect Toolbar Button</code></summary>
+
+  <b>Toolbar Editing Buttons</b> gains an <b>Autocorrect on/off</b> button that flips Gboard's own Auto-correction setting with one tap and shows whether it is now on or off.
 </details>
 
 <details>
@@ -174,7 +194,7 @@ Hide accented Latin letter variants in letter long-press popups while keeping lo
   <summary><code>Toolbar Editing Buttons</code></summary>
 
 Add editing and cursor buttons such as Select All, Copy, Cut, Paste, Forward Delete,
-Home/End, Tab, and arrows to the menu. Drag them to the top toolbar and use them with
+Home/End, Tab, arrows, and an Autocorrect on/off switch to the menu. Drag them to the top toolbar and use them with
 different keyboard languages in supported editors. Button labels follow the Patches
 settings language.
 
@@ -245,7 +265,7 @@ Hold Shift and press Backspace to delete the character after the cursor, like th
 <details>
   <summary><code>Text Expander</code></summary>
 
-Type a shortcut and press Space to replace it with longer text you set up. Expansions can use `{date}`, `{time}`, shifted and formatted dates like `{date+7d}` and `{date:dd/MM}`, `{clipboard}` and `{cursor}`, and a shortcut can be limited to some apps. Selected text can have its accents removed with one tap. Matching shortcuts are suggested above the keyboard while you type, and shortcuts can be exported and imported. Optionally replaces shortcuts from Gboard's personal dictionary on Space too, instead of only suggesting their word.
+Type a shortcut and press Space to replace it with longer text you set up. Expansions can use `{date}`, `{time}`, shifted and formatted dates like `{date+7d}` and `{date:dd/MM}`, `{clipboard}` and `{cursor}`, and a shortcut can be limited to some apps. Selected text can have its accents removed with one tap, and optionally typing ( [ " * or another opening mark wraps the selection instead of replacing it. Matching shortcuts are suggested above the keyboard while you type, and shortcuts can be exported and imported. Optionally replaces shortcuts from Gboard's personal dictionary on Space too, instead of only suggesting their word.
 
 </details>
 
@@ -267,6 +287,20 @@ Remembers the keyboard language you last used in each app and switches back to i
   <summary><code>Per-App Suggestions Off</code></summary>
 
 Turns off suggestions and autocorrect in the apps you pick, and leaves every other app alone.
+
+</details>
+
+<details>
+  <summary><code>Suggestion Strip Slots</code></summary>
+
+Shows 5 words in the suggestion strip above the keys instead of 3.
+
+</details>
+
+<details>
+  <summary><code>Swipe Space to Switch Language</code></summary>
+
+Swipe left or right on the space bar to switch keyboard language instead of moving the cursor.
 
 </details>
 

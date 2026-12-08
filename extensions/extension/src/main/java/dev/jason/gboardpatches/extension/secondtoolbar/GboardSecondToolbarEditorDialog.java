@@ -309,6 +309,7 @@ final class GboardSecondToolbarEditorDialog {
             case "text_edit_arrow_right" -> R.string.gboard_edit_ap_label_arrow_right;
             case "text_edit_arrow_up" -> R.string.gboard_edit_ap_label_arrow_up;
             case "text_edit_arrow_down" -> R.string.gboard_edit_ap_label_arrow_down;
+            case "text_edit_autocorrect" -> R.string.gboard_edit_ap_label_autocorrect;
             default -> 0;
         };
     }

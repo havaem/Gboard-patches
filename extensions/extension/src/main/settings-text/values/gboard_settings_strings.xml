@@ -1016,6 +1016,7 @@
     <string name="gboard_edit_ap_arrow_right">Right</string>
     <string name="gboard_edit_ap_arrow_up">Up</string>
     <string name="gboard_edit_ap_arrow_down">Down</string>
+    <string name="gboard_edit_ap_autocorrect">Autocorrect on/off</string>
     <string name="gboard_edit_ap_error">Editing buttons settings unavailable. Reopen settings and try again.</string>
     <string name="gboard_edit_ap_select_all_unselected_title">Select all when nothing is selected</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">When no text is selected, the toolbar Copy/Cut buttons copy or cut all text in the input field.</string>
@@ -1032,6 +1033,9 @@
     <string name="gboard_edit_ap_label_arrow_right">Right</string>
     <string name="gboard_edit_ap_label_arrow_up">Up</string>
     <string name="gboard_edit_ap_label_arrow_down">Down</string>
+    <string name="gboard_edit_ap_label_autocorrect">Autocorrect</string>
+    <string name="gboard_edit_ap_autocorrect_on">Autocorrect on</string>
+    <string name="gboard_edit_ap_autocorrect_off">Autocorrect off</string>
     <string name="gboard_patches_section_settings">Settings</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Restart Gboard (%1$d change waiting to apply)</item>
@@ -1429,6 +1433,8 @@
     <string name="gboard_patches_text_expander_strip_accents_title">Remove accents from selected text</string>
     <string name="gboard_patches_text_expander_strip_accents_summary">Select text with accents and a chip above the keyboard offers it without them, for example Nguyễn Văn Á → Nguyen Van A. Tap it to replace the selection.</string>
     <string name="gboard_patches_text_expander_strip_accents_chip">Remove accents</string>
+    <string name="gboard_patches_text_expander_wrap_selection_title">Wrap selected text in brackets and quotes</string>
+    <string name="gboard_patches_text_expander_wrap_selection_summary">Select text and type an opening mark such as ( [ { &lt; * _ ~ ` “ or a quote to wrap it, for example word → (word). The text stays selected, so typing * twice makes **word**.</string>
     <string name="gboard_patches_text_expander_apps_all">Every app</string>
     <string name="gboard_patches_text_expander_apps_only">Only in %1$s</string>
     <string name="gboard_patches_text_expander_apps_title">Use in these apps</string>
@@ -1444,6 +1450,13 @@
     <string name="gboard_patches_app_suggestions_summary">Turns off the suggestion strip and autocorrect in the apps you pick, such as a terminal or a flashcard app.</string>
     <string name="gboard_patches_app_suggestions_apps_title">Apps without suggestions</string>
     <string name="gboard_patches_app_suggestions_apps_off">None. Pick apps where autocorrect gets in the way.</string>
+    <string name="gboard_patches_suggestion_slots_title">Suggestion Strip Slots</string>
+    <string name="gboard_patches_suggestion_slots_summary">Shows 5 words in the suggestion strip above the keys instead of 3, so more predictions are one tap away. The best match stays in the middle.</string>
+    <string name="gboard_patches_suggestion_slots_count_title">Words in the suggestion strip</string>
+    <string name="gboard_patches_suggestion_slots_count_summary">3 is Gboard’s default. The new count shows after the keyboard reloads, for example after switching apps or themes.</string>
+    <string name="gboard_patches_suggestion_slots_reset">Reset to 5</string>
+    <string name="gboard_patches_space_swipe_language_title">Swipe Space to Switch Language</string>
+    <string name="gboard_patches_space_swipe_language_summary">Swipe right on the space bar for the next keyboard language and left for the previous one, instead of moving the cursor. With only one language, the swipe still moves the cursor.</string>
     <string name="gboard_patches_app_suggestions_apps_empty">Open the keyboard once in the app you want, then it shows up here.</string>
     <string name="gboard_patches_app_suggestions_apps_save">Save</string>
 </resources>

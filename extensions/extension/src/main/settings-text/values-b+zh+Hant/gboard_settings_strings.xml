@@ -1016,6 +1016,7 @@
     <string name="gboard_edit_ap_arrow_right">向右</string>
     <string name="gboard_edit_ap_arrow_up">向上</string>
     <string name="gboard_edit_ap_arrow_down">向下</string>
+    <string name="gboard_edit_ap_autocorrect">自動修正開關</string>
     <string name="gboard_edit_ap_error">編輯按鈕設定無法載入，請重新開啟設定再試一次。</string>
     <string name="gboard_edit_ap_select_all_unselected_title">未選取時自動全選</string>
     <string name="gboard_edit_ap_select_all_unselected_summary">未選取文字時，工具列的複製/剪下會複製或剪下輸入框內的全部文字。</string>
@@ -1032,6 +1033,9 @@
     <string name="gboard_edit_ap_label_arrow_right">向右</string>
     <string name="gboard_edit_ap_label_arrow_up">向上</string>
     <string name="gboard_edit_ap_label_arrow_down">向下</string>
+    <string name="gboard_edit_ap_label_autocorrect">自動修正</string>
+    <string name="gboard_edit_ap_autocorrect_on">已開啟自動修正</string>
+    <string name="gboard_edit_ap_autocorrect_off">已關閉自動修正</string>
     <string name="gboard_patches_section_settings">設定</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">重新啟動 Gboard（有 %1$d 項變更待套用）</item>
@@ -1429,6 +1433,8 @@
     <string name="gboard_patches_text_expander_strip_accents_title">移除所選文字的變音符號</string>
     <string name="gboard_patches_text_expander_strip_accents_summary">選取含變音符號的文字後，鍵盤上方會提供去除符號的版本，例如 Nguyễn Văn Á → Nguyen Van A。輕觸即可取代所選文字。</string>
     <string name="gboard_patches_text_expander_strip_accents_chip">移除變音符號</string>
+    <string name="gboard_patches_text_expander_wrap_selection_title">以括號與引號包住所選文字</string>
+    <string name="gboard_patches_text_expander_wrap_selection_summary">選取文字後輸入 ( [ { &lt; * _ ~ ` “ 或引號等開頭符號即可包住它，例如 文字 → (文字)。文字會保持選取，因此輸入兩次 * 會變成 **文字**。</string>
     <string name="gboard_patches_text_expander_apps_all">所有應用程式</string>
     <string name="gboard_patches_text_expander_apps_only">僅限 %1$s</string>
     <string name="gboard_patches_text_expander_apps_title">在這些應用程式中使用</string>
@@ -1444,6 +1450,13 @@
     <string name="gboard_patches_app_suggestions_summary">在你選擇的應用程式中關閉建議列與自動更正，例如終端機或單字卡應用程式。</string>
     <string name="gboard_patches_app_suggestions_apps_title">不顯示建議的應用程式</string>
     <string name="gboard_patches_app_suggestions_apps_off">尚未選擇。挑選自動更正會造成困擾的應用程式。</string>
+    <string name="gboard_patches_suggestion_slots_title">建議列字數</string>
+    <string name="gboard_patches_suggestion_slots_summary">鍵盤上方的建議列改為顯示 5 個字詞，而不是 3 個，讓更多預測字詞一鍵可得。最佳建議仍位於中間。</string>
+    <string name="gboard_patches_suggestion_slots_count_title">建議列字詞數量</string>
+    <string name="gboard_patches_suggestion_slots_count_summary">Gboard 預設為 3。新數量會在鍵盤重新載入後生效，例如切換應用程式或主題後。</string>
+    <string name="gboard_patches_suggestion_slots_reset">重設為 5</string>
+    <string name="gboard_patches_space_swipe_language_title">滑動空白鍵切換語言</string>
+    <string name="gboard_patches_space_swipe_language_summary">在空白鍵上向右滑動切換到下一個鍵盤語言，向左滑動回到上一個，而不是移動游標。只有一種語言時，滑動仍會移動游標。</string>
     <string name="gboard_patches_app_suggestions_apps_empty">先在想要的應用程式中開啟一次鍵盤，它就會出現在這裡。</string>
     <string name="gboard_patches_app_suggestions_apps_save">儲存</string>
 </resources>
