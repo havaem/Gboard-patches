@@ -439,8 +439,8 @@ val gboardAppSuggestionsPatch = gboardPublicResourcePatch(
 val gboardSuggestionSlotsPatch = gboardPublicResourcePatch(
     featureId = "suggestion_slots",
     name = "Suggestion Strip Slots",
-    description = "讓鍵盤上方的建議列顯示 5 個字詞，而不是 3 個。\n" +
-        "Shows 5 words in the suggestion strip above the keys instead of 3.",
+    description = "讓鍵盤上方的建議列可顯示 5 個字詞，而不是 3 個（預設仍為 3）。\n" +
+        "Lets the suggestion strip above the keys show 5 words instead of 3 (3 by default).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)

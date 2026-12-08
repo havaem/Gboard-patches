@@ -6,7 +6,7 @@
 * **Gboard / Snippets & Scripts:** actions can be pinned to the toolbar and to **Second Toolbar Row**, with an auto badge, a borderless text icon or one of 15 built-in icons, and your own badge text (multi-line).
 * **Gboard / Snippets & Scripts:** text replaced by a JavaScript action can be undone and redone. The floating panel shows **Undo last** while there is something to undo, and Gboard's undo/redo and the **Undo**/**Redo** entries in **Long-Press Editing Shortcuts** revert the script text first.
 * **Gboard / Frosted Glass:** **Key transparency** now also covers suggestion chips, toolbar menu items and clipboard cards.
-* **Gboard:** new **Suggestion Strip Slots** patch shows 5 words in the suggestion strip instead of 3, set under **Patches → Keyboard Tools & Shortcuts → Suggestion Strip Slots**. A new count shows after the keyboard reloads.
+* **Gboard:** new **Suggestion Strip Slots** patch lets the suggestion strip show 5 words instead of 3. It stays at 3 until you pick 5 under **Patches → Keyboard Tools & Shortcuts → Suggestion Strip Slots**. A new count shows after the keyboard reloads.
 * **Gboard:** new **Swipe Space to Switch Language** patch (off by default) turns a swipe on the space bar into a language switch: right for the next language, left for the previous one. With one language the swipe still moves the cursor. Needs Android 9 or later.
 * **Gboard / Text Expander:** with text selected, typing an opening mark such as `(`, `[`, `"`, `*` or `“` wraps the selection instead of replacing it, and keeps it selected so `*` twice makes `**bold**`. Off by default; switch it on under **Wrap selected text in brackets and quotes**.
 * **Gboard / Toolbar Editing Buttons:** new **Autocorrect on/off** button flips Gboard's Auto-correction setting with one tap.
@@ -32,7 +32,7 @@
 * **Gboard / Đoạn văn & Kịch bản:** ghim được hành động lên thanh công cụ và **Hàng thanh công cụ thứ hai**, với huy hiệu tự tạo, biểu tượng chữ không viền hoặc một trong 15 biểu tượng có sẵn, và chữ huy hiệu tự đặt (nhiều dòng).
 * **Gboard / Đoạn văn & Kịch bản:** hoàn tác và làm lại được đoạn chữ mà hành động JavaScript đã thay. Bảng nổi hiện nút hoàn tác khi còn thứ để hoàn tác, và hoàn tác/làm lại của Gboard cùng mục **Hoàn tác**/**Làm lại** trong **Phím tắt chỉnh sửa khi nhấn giữ** sẽ trả lại chữ của script trước.
 * **Gboard / Kính mờ:** **Độ trong suốt phím** giờ áp dụng cả cho chip gợi ý, mục menu thanh công cụ và thẻ bộ nhớ tạm.
-* **Gboard:** patch mới **Số ô gợi ý** (Suggestion Strip Slots) cho thanh gợi ý hiện 5 từ thay vì 3, chỉnh trong **Patches → Công cụ & Phím tắt bàn phím → Số ô gợi ý**. Số mới có hiệu lực sau khi bàn phím tải lại.
+* **Gboard:** patch mới **Số ô gợi ý** (Suggestion Strip Slots) cho thanh gợi ý hiện được 5 từ thay vì 3. Mặc định vẫn là 3, chọn 5 trong **Patches → Công cụ & Phím tắt bàn phím → Số ô gợi ý**. Số mới có hiệu lực sau khi bàn phím tải lại.
 * **Gboard:** patch mới **Vuốt phím cách để đổi ngôn ngữ** (Swipe Space to Switch Language, mặc định tắt): vuốt phải sang ngôn ngữ kế tiếp, vuốt trái về ngôn ngữ trước. Nếu chỉ có một ngôn ngữ, vuốt vẫn di chuyển con trỏ. Cần Android 9 trở lên.
 * **Gboard / Text Expander:** khi đang chọn chữ, gõ dấu mở như `(`, `[`, `"`, `*` hoặc `“` sẽ bao đoạn đã chọn thay vì xoá nó, và đoạn vẫn được chọn nên gõ `*` hai lần thành `**đậm**`. Mặc định tắt; bật trong **Bao đoạn đã chọn bằng ngoặc và dấu nháy**.
 * **Gboard / Nút chỉnh sửa trên thanh công cụ:** nút mới **Bật/tắt tự động sửa** đổi cài đặt Tự động sửa của Gboard chỉ bằng một chạm.

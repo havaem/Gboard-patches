@@ -1452,10 +1452,10 @@
     <string name="gboard_patches_app_suggestions_apps_title">Apps without suggestions</string>
     <string name="gboard_patches_app_suggestions_apps_off">None. Pick apps where autocorrect gets in the way.</string>
     <string name="gboard_patches_suggestion_slots_title">Suggestion Strip Slots</string>
-    <string name="gboard_patches_suggestion_slots_summary">Shows 5 words in the suggestion strip above the keys instead of 3, so more predictions are one tap away. The best match stays in the middle.</string>
+    <string name="gboard_patches_suggestion_slots_summary">Lets the suggestion strip above the keys show 5 words instead of 3, so more predictions are one tap away. It stays at 3 until you pick 5. The best match stays in the middle.</string>
     <string name="gboard_patches_suggestion_slots_count_title">Words in the suggestion strip</string>
     <string name="gboard_patches_suggestion_slots_count_summary">3 is Gboard’s default. The new count shows after the keyboard reloads, for example after switching apps or themes.</string>
-    <string name="gboard_patches_suggestion_slots_reset">Reset to 5</string>
+    <string name="gboard_patches_suggestion_slots_reset">Reset to 3</string>
     <string name="gboard_patches_space_swipe_language_title">Swipe Space to Switch Language</string>
     <string name="gboard_patches_space_swipe_language_summary">Swipe right on the space bar for the next keyboard language and left for the previous one, instead of moving the cursor. With only one language, the swipe still moves the cursor.</string>
     <string name="gboard_patches_app_suggestions_apps_empty">Open the keyboard once in the app you want, then it shows up here.</string>

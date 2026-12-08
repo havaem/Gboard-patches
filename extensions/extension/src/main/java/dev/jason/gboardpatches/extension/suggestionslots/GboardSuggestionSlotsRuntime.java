@@ -16,7 +16,7 @@ public final class GboardSuggestionSlotsRuntime {
     public static final String PREF_COUNT = "pref_suggestion_slots_count";
     public static final int STOCK = 3;
     public static final int MAX = 5;
-    public static final int DEFAULT = 5;
+    public static final int DEFAULT = STOCK;
 
     private GboardSuggestionSlotsRuntime() { }
 

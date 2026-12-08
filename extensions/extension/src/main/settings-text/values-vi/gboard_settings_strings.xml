@@ -1449,10 +1449,10 @@
     <string name="gboard_patches_app_suggestions_apps_title">App không có gợi ý</string>
     <string name="gboard_patches_app_suggestions_apps_off">Chưa có. Chọn những app mà tự sửa hay làm phiền.</string>
     <string name="gboard_patches_suggestion_slots_title">Số ô gợi ý</string>
-    <string name="gboard_patches_suggestion_slots_summary">Thanh gợi ý phía trên bàn phím hiện 5 từ thay vì 3, nên có nhiều từ dự đoán để chạm hơn. Từ khớp nhất vẫn nằm ở giữa.</string>
+    <string name="gboard_patches_suggestion_slots_summary">Cho thanh gợi ý phía trên bàn phím hiện 5 từ thay vì 3, nên có nhiều từ dự đoán để chạm hơn. Vẫn là 3 cho đến khi bạn chọn 5. Từ khớp nhất vẫn nằm ở giữa.</string>
     <string name="gboard_patches_suggestion_slots_count_title">Số từ trên thanh gợi ý</string>
     <string name="gboard_patches_suggestion_slots_count_summary">Gboard mặc định là 3. Số mới có hiệu lực sau khi bàn phím tải lại, ví dụ khi chuyển ứng dụng hoặc đổi giao diện.</string>
-    <string name="gboard_patches_suggestion_slots_reset">Đặt lại về 5</string>
+    <string name="gboard_patches_suggestion_slots_reset">Đặt lại về 3</string>
     <string name="gboard_patches_space_swipe_language_title">Vuốt phím cách để đổi ngôn ngữ</string>
     <string name="gboard_patches_space_swipe_language_summary">Vuốt phải trên phím cách để sang ngôn ngữ bàn phím kế tiếp, vuốt trái để về ngôn ngữ trước, thay vì di chuyển con trỏ. Nếu chỉ có một ngôn ngữ, vuốt vẫn di chuyển con trỏ.</string>
     <string name="gboard_patches_app_suggestions_apps_empty">Mở bàn phím một lần trong app bạn muốn, app đó sẽ hiện ở đây.</string>
