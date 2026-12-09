@@ -1,3 +1,37 @@
+## [5.0.3-dev.2](https://github.com/havaem/Gboard-patches/compare/v5.0.3-dev.1...v5.0.3-dev.2) (2026-12-09)
+
+### ✨ New Features
+
+* **Gboard / Web Clipboard:** the pairing code can be your own code of 4 to 20 letters or digits. Generated codes are still 4 digits. (upstream)
+* **Gboard / Web Clipboard:** settings list **Blocked IP addresses (last 24 hours)** and mark the ones still blocked. The web portal shows a countdown while blocked. (upstream)
+* **Gboard / Dictionaries & Predictions:** newer dictionary and grammar model versions. (upstream)
+
+### 🐛 Bug Fixes
+
+* **Gboard / Frosted Glass:** the floating toolbar shows again with a hardware keyboard or a stylus, and the keyboard no longer flickers and disappears when switching from the on-screen keyboard to a stylus. (upstream)
+* **Gboard / Frosted Glass:** on Android 12L the restore time follows the system animation speed when the keyboard closes, and window attributes are no longer rewritten each time the keyboard shows. (upstream)
+
+### 🔒 Security
+
+* **Gboard / Web Clipboard:** the wrong code limit now follows upstream: after 5 different wrong codes an IP address (or IPv6 /64) is blocked for 1 minute, even with the right code. Already-paired browsers on the same address are no longer exempt, so a device guessing behind the same address cannot bypass the limit. Turning Web Clipboard off and on clears all blocks. The fork's limits stay: only this phone, private networks and VPN addresses such as Tailscale can connect, with at most 16 requests at once.
+* **Gboard / Backup & Restore:** the new list of blocked Web Clipboard addresses stays on the phone: it is not backed up, and restoring keeps the phone's own list.
+
+### ✨ Tính năng mới
+
+* **Gboard / Web Clipboard:** mã ghép đôi có thể tự đặt, 4 đến 20 chữ cái hoặc chữ số. Mã tự tạo vẫn là 4 chữ số. (upstream)
+* **Gboard / Web Clipboard:** cài đặt có thêm **Địa chỉ IP bị chặn (24 giờ qua)** và đánh dấu các địa chỉ còn đang bị chặn. Trang web hiện đếm ngược trong lúc bị chặn. (upstream)
+* **Gboard / Từ điển & Dự đoán:** cập nhật phiên bản mô hình từ điển và ngữ pháp. (upstream)
+
+### 🐛 Sửa lỗi
+
+* **Gboard / Kính mờ:** thanh công cụ nổi hiện lại khi dùng bàn phím rời hoặc bút cảm ứng, và bàn phím không còn nháy rồi biến mất khi chuyển từ bàn phím ảo sang bút. (upstream)
+* **Gboard / Kính mờ:** trên Android 12L thời gian khôi phục theo tốc độ hoạt ảnh của hệ thống khi bàn phím đóng, và thuộc tính cửa sổ không còn bị ghi lại mỗi lần bàn phím hiện. (upstream)
+
+### 🔒 Bảo mật
+
+* **Gboard / Web Clipboard:** giới hạn nhập sai mã nay theo upstream: sau 5 mã sai khác nhau, địa chỉ IP (hoặc mạng IPv6 /64) bị chặn 1 phút, kể cả khi nhập đúng mã. Trình duyệt đã ghép đôi cùng địa chỉ không còn được miễn, để thiết bị dò mã chung địa chỉ không lách được giới hạn. Tắt rồi bật lại Web Clipboard sẽ xóa mọi lệnh chặn. Các giới hạn riêng của fork vẫn giữ: chỉ điện thoại này, mạng nội bộ và địa chỉ VPN như Tailscale được kết nối, tối đa 16 yêu cầu cùng lúc.
+* **Gboard / Sao lưu & Khôi phục:** danh sách địa chỉ bị Web Clipboard chặn chỉ nằm trên điện thoại: không được sao lưu, và khi khôi phục vẫn giữ danh sách của máy.
+
 ## [5.0.3-dev.1](https://github.com/havaem/Gboard-patches/compare/v5.0.2...v5.0.3-dev.1) (2026-12-08)
 
 ### ✨ New Features
