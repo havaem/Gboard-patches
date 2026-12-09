@@ -1019,6 +1019,10 @@
     <string name="gboard_edit_ap_label_arrow_right">Kanan</string>
     <string name="gboard_edit_ap_label_arrow_up">Atas</string>
     <string name="gboard_edit_ap_label_arrow_down">Bawah</string>
+    <string name="gboard_edit_ap_autocorrect">Koreksi otomatis aktif/nonaktif</string>
+    <string name="gboard_edit_ap_label_autocorrect">Koreksi otomatis</string>
+    <string name="gboard_edit_ap_autocorrect_on">Koreksi otomatis aktif</string>
+    <string name="gboard_edit_ap_autocorrect_off">Koreksi otomatis nonaktif</string>
     <string name="gboard_patches_section_settings">Setelan</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="other">Mulai ulang Gboard (%1$d perubahan menunggu diterapkan)</item>

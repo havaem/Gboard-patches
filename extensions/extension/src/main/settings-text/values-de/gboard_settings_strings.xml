@@ -1021,6 +1021,10 @@
     <string name="gboard_edit_ap_label_arrow_right">Rechts</string>
     <string name="gboard_edit_ap_label_arrow_up">Hoch</string>
     <string name="gboard_edit_ap_label_arrow_down">Runter</string>
+    <string name="gboard_edit_ap_autocorrect">Autokorrektur an/aus</string>
+    <string name="gboard_edit_ap_label_autocorrect">Autokorrektur</string>
+    <string name="gboard_edit_ap_autocorrect_on">Autokorrektur an</string>
+    <string name="gboard_edit_ap_autocorrect_off">Autokorrektur aus</string>
     <string name="gboard_patches_section_settings">Einstellungen</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Gboard neu starten (%1$d ausstehende Änderung)</item>

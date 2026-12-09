@@ -1021,6 +1021,10 @@
     <string name="gboard_edit_ap_label_arrow_right">Sağ</string>
     <string name="gboard_edit_ap_label_arrow_up">Yukarı</string>
     <string name="gboard_edit_ap_label_arrow_down">Aşağı</string>
+    <string name="gboard_edit_ap_autocorrect">Otomatik düzeltmeyi aç/kapat</string>
+    <string name="gboard_edit_ap_label_autocorrect">Otomatik düzeltme</string>
+    <string name="gboard_edit_ap_autocorrect_on">Otomatik düzeltme açık</string>
+    <string name="gboard_edit_ap_autocorrect_off">Otomatik düzeltme kapalı</string>
     <string name="gboard_patches_section_settings">Ayarlar</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Gboard\'u yeniden başlat (%1$d değişiklik uygulanmayı bekliyor)</item>

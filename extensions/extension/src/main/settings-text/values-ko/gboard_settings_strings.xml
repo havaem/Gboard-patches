@@ -1019,6 +1019,10 @@
     <string name="gboard_edit_ap_label_arrow_right">오른쪽</string>
     <string name="gboard_edit_ap_label_arrow_up">위</string>
     <string name="gboard_edit_ap_label_arrow_down">아래</string>
+    <string name="gboard_edit_ap_autocorrect">자동 수정 켜기/끄기</string>
+    <string name="gboard_edit_ap_label_autocorrect">자동 수정</string>
+    <string name="gboard_edit_ap_autocorrect_on">자동 수정 켜짐</string>
+    <string name="gboard_edit_ap_autocorrect_off">자동 수정 꺼짐</string>
     <string name="gboard_patches_section_settings">설정</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="other">Gboard 다시 시작 (적용 대기 중인 변경사항 %1$d개)</item>

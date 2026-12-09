@@ -1025,6 +1025,10 @@
     <string name="gboard_edit_ap_label_arrow_right">Вправо</string>
     <string name="gboard_edit_ap_label_arrow_up">Вверх</string>
     <string name="gboard_edit_ap_label_arrow_down">Вниз</string>
+    <string name="gboard_edit_ap_autocorrect">Автозамена вкл./выкл.</string>
+    <string name="gboard_edit_ap_label_autocorrect">Автозамена</string>
+    <string name="gboard_edit_ap_autocorrect_on">Автозамена включена</string>
+    <string name="gboard_edit_ap_autocorrect_off">Автозамена выключена</string>
     <string name="gboard_patches_section_settings">Настройки</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Перезапустить Gboard (ожидает применения %1$d изменение)</item>

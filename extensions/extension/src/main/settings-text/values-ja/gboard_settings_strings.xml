@@ -1019,6 +1019,10 @@
     <string name="gboard_edit_ap_label_arrow_right">右へ</string>
     <string name="gboard_edit_ap_label_arrow_up">上へ</string>
     <string name="gboard_edit_ap_label_arrow_down">下へ</string>
+    <string name="gboard_edit_ap_autocorrect">自動修正のオン/オフ</string>
+    <string name="gboard_edit_ap_label_autocorrect">自動修正</string>
+    <string name="gboard_edit_ap_autocorrect_on">自動修正をオンにしました</string>
+    <string name="gboard_edit_ap_autocorrect_off">自動修正をオフにしました</string>
     <string name="gboard_patches_section_settings">設定</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="other">Gboard を再起動（%1$d 件の変更が未適用）</item>

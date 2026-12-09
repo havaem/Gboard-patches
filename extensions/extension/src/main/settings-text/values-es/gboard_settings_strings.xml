@@ -1021,6 +1021,10 @@
     <string name="gboard_edit_ap_label_arrow_right">Derecha</string>
     <string name="gboard_edit_ap_label_arrow_up">Arriba</string>
     <string name="gboard_edit_ap_label_arrow_down">Abajo</string>
+    <string name="gboard_edit_ap_autocorrect">Activar/desactivar autocorrección</string>
+    <string name="gboard_edit_ap_label_autocorrect">Autocorrección</string>
+    <string name="gboard_edit_ap_autocorrect_on">Autocorrección activada</string>
+    <string name="gboard_edit_ap_autocorrect_off">Autocorrección desactivada</string>
     <string name="gboard_patches_section_settings">Configuración</string>
     <plurals name="gboard_patches_restart_action_pending">
         <item quantity="one">Reiniciar Gboard (%1$d cambio pendiente por aplicar)</item>
