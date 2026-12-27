@@ -1,3 +1,10 @@
+## [5.0.5-dev.3](https://github.com/havaem/Gboard-patches/compare/v5.0.5-dev.2...v5.0.5-dev.3) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **Gboard / Select all when nothing is selected:** copy and cut now work on the first try. In some apps the first try only selected the text. This covers toolbar buttons, long-press shortcuts and globe-key drags. (upstream)
+  * A waiting copy or cut is canceled if you switch text fields, change the selection or do another edit.
+
 ## [5.0.5-dev.2](https://github.com/havaem/Gboard-patches/compare/v5.0.5-dev.1...v5.0.5-dev.2) (2026-12-24)
 
 ### ✨ New Features

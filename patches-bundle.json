@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T10:04:50",
-  "description": "### ✨ New Features\n\n* **Gboard:** add **Per-App Correction Off**. Turns off autocorrect in the apps you pick and keeps suggestions. No app is picked at first.\n* **Gboard:** add **Show All Emoji**. Gboard hides emoji that your system font can't draw; turn this on to keep them in the emoji panel. Its settings page downloads emoji images from Google Noto Emoji.",
-  "download_url": "https://github.com/havaem/Gboard-patches/releases/download/v5.0.5-dev.2/patches-5.0.5-dev.2.mpp",
+  "created_at": "2026-12-27T21:02:11",
+  "description": "### 🐛 Bug Fixes\n\n* **Gboard / Select all when nothing is selected:** copy and cut now work on the first try. In some apps the first try only selected the text. This covers toolbar buttons, long-press shortcuts and globe-key drags. (upstream)\n  * A waiting copy or cut is canceled if you switch text fields, change the selection or do another edit.",
+  "download_url": "https://github.com/havaem/Gboard-patches/releases/download/v5.0.5-dev.3/patches-5.0.5-dev.3.mpp",
   "signature_download_url": "",
-  "version": "5.0.5-dev.2"
+  "version": "5.0.5-dev.3"
 }
