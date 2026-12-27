@@ -9,8 +9,8 @@
     <string name="gboard_patches_frosted_glass_enabled_summary">Android 12 veya üzeri ve pencereler arası bulanıklığı destekleyen bir cihaz gerektirir.</string>
     <string name="gboard_patches_frosted_glass_transparency_help_title">Arka plan saydamlığı ve bulanıklık</string>
     <string name="gboard_patches_frosted_glass_transparency_help_summary">Tema arka planı opaksa, bulanıklık efektini görmek için aşağıdaki Arka plan saydamlığı altında Özel seçeneğini belirleyip değerini artırın. Resmi temalar varsayılan olarak opak arka plan kullandığından arka plan saydamlıklarının geçersiz kılınması gerekir. Yalnızca Tuş saydamlığını değiştirmek arka planı saydam yapmaz.</string>
-    <string name="gboard_patches_frosted_glass_radius_title">Bulanıklık şiddeti</string>
-    <string name="gboard_patches_frosted_glass_radius_summary">Canlı bulanıklık şiddetini 1 ile 100 arasında ayarlayın.</string>
+    <string name="gboard_patches_frosted_glass_radius_title">Bulanıklık yoğunluğu</string>
+    <string name="gboard_patches_frosted_glass_radius_summary">Canlı bulanıklık yoğunluğunu 1 ile 100 arasında ayarlayın.</string>
     <string name="gboard_patches_frosted_glass_radius_hint">Şiddet girin (1-100)</string>
     <string name="gboard_patches_frosted_glass_transparency_title">Arka plan saydamlığı</string>
     <string name="gboard_patches_frosted_glass_transparency_summary">Temayı izleyin veya özel klavye arka plan saydamlığı ayarlayın.</string>
@@ -1267,4 +1267,15 @@
     <string name="gboard_patches_hide_long_press_accents_presets_title">Dil ön ayarları</string>
     <string name="gboard_patches_hide_long_press_accents_presets_summary">Bir veya daha fazla yaygın dilden listeyi doldurun</string>
     <string name="gboard_patches_hide_long_press_accents_presets_apply">Uygula</string>
+    <string name="gboard_patches_show_all_emoji_title">Tüm emojileri göster</string>
+    <string name="gboard_patches_show_all_emoji_summary">Sistem yazı tipinin gösteremediği emojileri panelde tutar.</string>
+    <string name="gboard_patches_show_all_emoji_help">Gboard, sistem yazı tipinin gösteremediği emojileri gizler. Bu ayar etkinleştirildiğinde bu emojiler panelde kalır ve genellikle boş kutu olarak görünür. Alıcı bunları normal görebilir.</string>
+    <string name="gboard_patches_show_all_emoji_missing_title">Sistem yazı tipinde bulunmayan emojiler</string>
+    <string name="gboard_patches_show_all_emoji_missing_count">Eksik: %1$d / %2$d</string>
+    <string name="gboard_patches_show_all_emoji_missing_variants">Ten renkleri ve diğer varyantlar dahil: %1$d</string>
+    <string name="gboard_patches_show_all_emoji_neighbors">Ortadaki eksik emojidir; yanlarındakiler emoji panelindeki komşularıdır.</string>
+    <string name="gboard_patches_show_all_emoji_none_missing">Sistem yazı tipi, Gboard\'daki tüm emojileri gösterebilir.</string>
+    <string name="gboard_patches_show_all_emoji_checking">Sistem yazı tipi kontrol ediliyor…</string>
+    <string name="gboard_patches_show_all_emoji_unavailable">Gboard\'un emoji listesi okunamıyor.</string>
+    <string name="gboard_patches_show_all_emoji_image_source">Resimler: Google Noto Emoji.</string>
 </resources>
