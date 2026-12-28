@@ -55,13 +55,15 @@ final class GboardCustomStickersPackFeature implements GboardPatchesSettingsCont
         try {
             Context hostContext = host == null ? null : host.getContext();
             if (hostContext == null) return ui.errorScreen();
-            GboardCustomStickersStore.Pack pack =
+            GboardCustomStickersStore.Pack stored =
                     GboardCustomStickersStore.findPack(hostContext, packId);
-            if (pack == null) {
+            if (stored == null) {
                 return ui.statusScreen(ui.entryTitle, ui.text(
                         R.string.gboard_patches_custom_stickers_pack_missing,
                         "This sticker pack no longer exists."));
             }
+            GboardCustomStickersStore.Pack pack =
+                    GboardCustomStickersStore.sorted(hostContext, stored);
             if (selection != null) selection.retainAll(pack.stickers);
             List<GboardPatchesSettingsContract.Section> sections = new ArrayList<>();
             List<GboardPatchesSettingsContract.Row> stickerRows = new ArrayList<>();
@@ -169,6 +171,13 @@ final class GboardCustomStickersPackFeature implements GboardPatchesSettingsCont
                                 () -> GboardPatchesSettingsContract.openFeature(host,
                                         new GboardCustomStickersTagListFeature(ui, packId)))));
             }
+            if (pack.stickers.size() > 1) {
+                packRows.add(new GboardPatchesSettingsContract.SelectorRow(
+                        ui.text(R.string.gboard_patches_custom_stickers_sort, "Sort stickers"),
+                        "", sortLabel(pack.sort), true,
+                        () -> runSafely("choose sticker order",
+                                () -> chooseSort(host, hostContext, pack.sort))));
+            }
             packRows.add(new GboardPatchesSettingsContract.ActionRow(
                     ui.text(R.string.gboard_patches_custom_stickers_rename, "Rename pack"),
                     "", true,
@@ -219,6 +228,47 @@ final class GboardCustomStickersPackFeature implements GboardPatchesSettingsCont
                 ui.progressBlocks(busy), sections,
                 GboardPatchesSettingsContract.RefreshPolicy.none(),
                 GboardPatchesSettingsContract.PanelStyle.FLAT, primaryAction);
+    }
+
+    private String sortLabel(GboardCustomStickersStore.Sort sort) {
+        switch (sort) {
+            case NEWEST:
+                return ui.text(R.string.gboard_patches_custom_stickers_sort_newest,
+                        "Newest first");
+            case OLDEST:
+                return ui.text(R.string.gboard_patches_custom_stickers_sort_oldest,
+                        "Oldest first");
+            case USED:
+                return ui.text(R.string.gboard_patches_custom_stickers_sort_used,
+                        "Most used first");
+            default:
+                return ui.text(R.string.gboard_patches_custom_stickers_sort_manual,
+                        "My own order");
+        }
+    }
+
+    private void chooseSort(GboardPatchesSettingsContract.FeatureHost host, Context hostContext,
+            GboardCustomStickersStore.Sort current) {
+        GboardCustomStickersStore.Sort[] sorts = GboardCustomStickersStore.Sort.values();
+        String[] labels = new String[sorts.length];
+        String[] values = new String[sorts.length];
+        for (int i = 0; i < sorts.length; i++) {
+            labels[i] = sortLabel(sorts[i]);
+            values[i] = sorts[i].name();
+        }
+        GboardPatchesSettingsContract.showChoiceDialog(host,
+                ui.text(R.string.gboard_patches_custom_stickers_sort, "Sort stickers"),
+                labels, values, current.name(), null, null,
+                value -> runSafely("save sticker order", () -> {
+                    try {
+                        GboardCustomStickersStore.setSort(hostContext, packId,
+                                GboardCustomStickersStore.Sort.valueOf(value));
+                    } catch (Throwable failure) {
+                        Log.w(TAG, "Failed to save sticker order", failure);
+                        ui.showSaveFailed(host);
+                    }
+                    GboardPatchesSettingsContract.refresh(host);
+                }));
     }
 
     private List<String> picked(GboardCustomStickersStore.Pack pack) {

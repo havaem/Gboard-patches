@@ -49,6 +49,66 @@ public class GboardCustomStickersStoreTest {
         assertNull(GboardCustomStickersStore.findPack(context, pack.id));
     }
 
+    @Test public void sortingChangesTheShownOrderUntilAStickerIsDragged() throws Exception {
+        String id = GboardCustomStickersStore.createPack(context, "Sorted").id;
+        for (int size : new int[] {16, 24, 32}) {
+            GboardCustomStickersStore.addSticker(context, id, png(size, size));
+        }
+        List<String> own = GboardCustomStickersStore.findPack(context, id).stickers;
+        String a = own.get(0), b = own.get(1), c = own.get(2);
+        // Added in the order b, c, a.
+        long[] times = {3_000_000L, 1_000_000L, 2_000_000L};
+        for (int i = 0; i < 3; i++) {
+            assertTrue(GboardCustomStickersStore.stickerFile(context, id, own.get(i))
+                    .setLastModified(times[i]));
+        }
+        assertEquals(own, shown(id));
+        GboardCustomStickersStore.setSort(context, id, GboardCustomStickersStore.Sort.OLDEST);
+        assertEquals(List.of(b, c, a), shown(id));
+        GboardCustomStickersStore.setSort(context, id, GboardCustomStickersStore.Sort.NEWEST);
+        assertEquals(List.of(a, c, b), shown(id));
+        GboardCustomStickersStore.recordUse(context, id, c);
+        GboardCustomStickersStore.recordUse(context, id, c);
+        GboardCustomStickersStore.recordUse(context, id, b);
+        GboardCustomStickersStore.recordUse(context, id, "not in the pack.png");
+        GboardCustomStickersStore.setSort(context, id, GboardCustomStickersStore.Sort.USED);
+        assertEquals(List.of(c, b, a), shown(id));
+        GboardCustomStickersStore.setSort(context, id, GboardCustomStickersStore.Sort.NEWEST);
+        // The dragged order is kept underneath, and the choice survives saving.
+        assertEquals(own, GboardCustomStickersStore.findPack(context, id).stickers);
+        assertEquals(GboardCustomStickersStore.Sort.NEWEST, GboardCustomStickersStore.fromJson(
+                GboardCustomStickersStore.toJson(GboardCustomStickersStore.load(context)))
+                .get(0).sort);
+
+        GboardCustomStickersStore.moveStickers(context, id, List.of(b), 0);
+        GboardCustomStickersStore.Pack dragged = GboardCustomStickersStore.findPack(context, id);
+        assertEquals(GboardCustomStickersStore.Sort.MANUAL, dragged.sort);
+        assertEquals(List.of(b, a, c), dragged.stickers);
+    }
+
+    /** Stands in for Gboard's Image, whose id is the public field "h". */
+    public static final class FakeImage {
+        public final String h;
+        public FakeImage(String id) { h = id; }
+    }
+
+    @Test public void onlyTheSettingsTileKeepsATapFromBeingSent() throws Exception {
+        assertTrue(GboardCustomStickersRuntime.onStickerTapped(
+                new FakeImage(GboardCustomStickersRuntime.SETTINGS_TILE_ID)));
+        assertFalse(GboardCustomStickersRuntime.onStickerTapped(new FakeImage("stock")));
+        assertFalse(GboardCustomStickersRuntime.onStickerTapped(new FakeImage(null)));
+        assertFalse(GboardCustomStickersRuntime.onStickerTapped("no id field"));
+        Bitmap tile = BitmapFactory.decodeFile(
+                GboardCustomStickersStore.settingsTile(context).getPath());
+        assertEquals(255, Color.alpha(tile.getPixel(128, 128)));
+        assertEquals(0, Color.alpha(tile.getPixel(0, 0)));
+    }
+
+    private List<String> shown(String id) {
+        return GboardCustomStickersStore.sorted(context,
+                GboardCustomStickersStore.findPack(context, id)).stickers;
+    }
+
     @Test public void tagsAreSavedCleanedAndFoundWhileTyping() throws Exception {
         GboardCustomStickersStore.Pack pack = GboardCustomStickersStore.createPack(context, "Tags");
         GboardCustomStickersStore.addSticker(context, pack.id, png(16, 16));

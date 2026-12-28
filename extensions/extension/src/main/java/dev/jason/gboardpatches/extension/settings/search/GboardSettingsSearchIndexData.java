@@ -270,6 +270,7 @@ final class GboardSettingsSearchIndexData {
             {37, R.string.gboard_patches_symbol_footer_reset_title, R.string.gboard_patches_symbol_footer_reset_summary, 0},
             {38, R.string.gboard_patches_custom_stickers_title, R.string.gboard_patches_custom_stickers_summary, 1},
             {38, R.string.gboard_patches_custom_stickers_import_pack, R.string.gboard_patches_custom_stickers_import_pack_summary, 0},
+            {38, R.string.gboard_patches_custom_stickers_web_import, R.string.gboard_patches_custom_stickers_web_import_summary, 0},
             {38, R.string.gboard_patches_custom_stickers_suggestions_title, R.string.gboard_patches_custom_stickers_suggestions_summary, 0},
             {39, R.string.gboard_patches_split_keyboard_title, 0, 1},
             {39, R.string.gboard_patches_split_keyboard_toggle_title, 0, 0},

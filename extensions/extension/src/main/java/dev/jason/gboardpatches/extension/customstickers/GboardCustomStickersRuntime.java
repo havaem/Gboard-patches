@@ -1,6 +1,7 @@
 package dev.jason.gboardpatches.extension.customstickers;
 
 import android.content.Context;
+import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
 
@@ -13,11 +14,16 @@ import java.util.Collections;
 import java.util.List;
 
 import dev.jason.gboardpatches.extension.flagsettings.GboardFlagRuntimeContext;
+import dev.jason.gboardpatches.extension.keyboard.GboardKeyboardLayoutSettingsGroupFeature;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsActivity;
+import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
+import dev.jason.gboardpatches.extension.R;
 
 /** Adds the user's packs in front of the packs Gboard parsed from its sticker service. */
 public final class GboardCustomStickersRuntime {
     private static final String TAG = "GboardPatches";
     static final String PACK_ID_PREFIX = "gboard_patches_custom_stickers_";
+    static final String SETTINGS_TILE_ID = "gboard_patches_custom_stickers_settings";
 
     private GboardCustomStickersRuntime() { }
 
@@ -87,6 +93,78 @@ public final class GboardCustomStickersRuntime {
         return favorites;
     }
 
+    /** Opens the Custom Stickers settings from the keyboard. */
+    public static void openSettings(Context context) {
+        context.startActivity(new Intent(context, GboardPatchesSettingsActivity.class)
+                .putStringArrayListExtra(GboardPatchesSettingsActivity.EXTRA_NAVIGATION_PATH,
+                        new ArrayList<>(List.of(
+                                GboardKeyboardLayoutSettingsGroupFeature.class.getName(),
+                                GboardCustomStickersSettingsFeature.class.getName())))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+    }
+
+    /**
+     * Patched in where the sticker panels send a tapped sticker. True when the tap was on the
+     * "+" tile and must not be sent; otherwise a tap on one of the user's stickers is counted.
+     */
+    public static boolean onStickerTapped(Object image) {
+        boolean settingsTile = false;
+        try {
+            // shortcut: obfuscated Gboard 18.8.3 field (Image id); see StickerTypes.
+            Object id = image.getClass().getField("h").get(image);
+            settingsTile = SETTINGS_TILE_ID.equals(id);
+            Context context = GboardFlagRuntimeContext.resolveContext();
+            int slash = id == null ? -1 : id.toString().indexOf('/');
+            if (settingsTile) {
+                if (context != null) openSettings(context);
+            } else if (slash > 0 && context != null) {
+                GboardCustomStickersStore.recordUse(context, id.toString().substring(0, slash),
+                        id.toString().substring(slash + 1));
+            }
+        } catch (Throwable failure) {
+            Log.w(TAG, "Failed to handle a sticker tap", failure);
+        }
+        return settingsTile;
+    }
+
+    /** Patched in where the sticker panels read the recent stickers. */
+    public static List<?> prependSettingsTile(List<?> recents) {
+        try {
+            // Gboard shows its "no recent stickers" message for an empty list.
+            if (recents == null || recents.isEmpty()) return recents;
+            Context context = GboardFlagRuntimeContext.resolveContext();
+            if (context == null || !GboardFlagRuntimeContext.isUserUnlocked(context)) {
+                return recents;
+            }
+            StickerTypes types = StickerTypes.resolve(
+                    GboardCustomStickersRuntime.class.getClassLoader());
+            Object tile = settingsTile(context, types);
+            if (tile == null) return recents;
+            List<Object> shown = new ArrayList<>();
+            shown.add(tile.getClass().getMethod("t").invoke(tile));
+            shown.addAll(recents);
+            return shown;
+        } catch (Throwable failure) {
+            Log.w(TAG, "Failed to add the sticker settings tile", failure);
+            return recents;
+        }
+    }
+
+    /** The "+" shown as the first sticker, or null when it cannot be made. */
+    private static Object settingsTile(Context context, StickerTypes types) {
+        try {
+            return types.newSticker(SETTINGS_TILE_ID,
+                    Uri.fromFile(GboardCustomStickersStore.settingsTile(context)),
+                    GboardSettingsText.get(context,
+                            R.string.gboard_patches_custom_stickers_open_settings),
+                    types.copyOf(Collections.emptyList()));
+        } catch (Throwable failure) {
+            Log.w(TAG, "Failed to make the sticker settings tile", failure);
+            return null;
+        }
+    }
+
     /** Patched in before the sticker pack parser returns its ImmutableList of packs. */
     public static Object appendCustomPacks(Object stockPacks) {
         try {
@@ -109,11 +187,12 @@ public final class GboardCustomStickersRuntime {
             List<GboardCustomStickersStore.Pack> packs) throws ReflectiveOperationException {
         StickerTypes types = StickerTypes.resolve(stockPacks.getClass().getClassLoader());
         Object noKeywords = types.copyOf(Collections.emptyList());
+        Object tile = settingsTile(context, types);
         List<Object> merged = new ArrayList<>();
         for (GboardCustomStickersStore.Pack pack : packs) {
             List<Object> stickers = new ArrayList<>();
             Uri cover = null;
-            for (String fileName : pack.stickers) {
+            for (String fileName : GboardCustomStickersStore.sorted(context, pack).stickers) {
                 File file = GboardCustomStickersStore.stickerFile(context, pack.id, fileName);
                 if (!file.isFile()) continue;
                 Uri uri = Uri.fromFile(file);
@@ -122,6 +201,7 @@ public final class GboardCustomStickersRuntime {
             }
             // Gboard rejects packs without stickers, so empty packs stay hidden.
             if (cover == null) continue;
+            if (tile != null) stickers.add(0, tile);
             merged.add(types.newPack(PACK_ID_PREFIX + pack.id, cover, pack.name,
                     types.copyOf(stickers)));
         }
@@ -132,7 +212,7 @@ public final class GboardCustomStickersRuntime {
 
     /**
      * shortcut: obfuscated Gboard 18.8.3 names (wyx ImmutableList, hbk StickerPack, hbe Sticker,
-     * qnz network feature, hbj tab, xri content type); move to version bindings when porting.
+     * hbe.t() Sticker to Image, qnz network feature, hbj tab, xri content type); move to version bindings when porting.
      */
     private static final class StickerTypes {
         private static volatile StickerTypes cached;

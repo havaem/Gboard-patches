@@ -39,6 +39,7 @@ import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCurs
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.customstickers.gboardCustomStickersFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.customstickers.gboardCustomStickersPackListPatch
+import dev.jason.gboardpatches.patches.gboard.features.customstickers.gboardCustomStickersPanelPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeAssetsPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeManifestPatch
@@ -785,6 +786,7 @@ val gboardCustomStickersPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardCustomStickersFeatureMarkerPatch,
         gboardCustomStickersPackListPatch,
+        gboardCustomStickersPanelPatch,
         gboardTypingSuggestionsLifecyclePatch,
     )
 }

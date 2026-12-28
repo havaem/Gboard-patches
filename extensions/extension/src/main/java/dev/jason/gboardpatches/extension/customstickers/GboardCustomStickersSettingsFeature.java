@@ -86,6 +86,12 @@ public final class GboardCustomStickersSettingsFeature
                     ui.text(R.string.gboard_patches_custom_stickers_import_pack, "Import pack"),
                     ui.text(R.string.gboard_patches_custom_stickers_import_pack_summary, ""), true,
                     () -> runSafely("import sticker pack", () -> importPack(host, hostContext))));
+            packRows.add(new GboardPatchesSettingsContract.ActionRow(
+                    ui.text(R.string.gboard_patches_custom_stickers_web_import,
+                            "Import from web page"),
+                    ui.text(R.string.gboard_patches_custom_stickers_web_import_summary, ""), true,
+                    () -> runSafely("import web page images",
+                            () -> importWebPage(host, hostContext))));
             if (!packs.isEmpty()) {
                 packRows.add(new GboardPatchesSettingsContract.ActionRow(
                         ui.text(R.string.gboard_patches_custom_stickers_export_all,
@@ -205,6 +211,27 @@ public final class GboardCustomStickersSettingsFeature
                     GboardPatchesSettingsContract.showMessage(host, message);
                     GboardPatchesSettingsContract.refresh(host);
                 });
+    }
+
+    private void importWebPage(GboardPatchesSettingsContract.FeatureHost host,
+            Context hostContext) {
+        GboardPatchesSettingsContract.showTextInputDialog(host,
+                ui.text(R.string.gboard_patches_custom_stickers_web_import,
+                        "Import from web page"),
+                ui.text(R.string.gboard_patches_custom_stickers_web_link_hint, "Page link"), "",
+                input -> runSafely("open sticker web page", () -> {
+                    String link = GboardCustomStickersWebPage.linkIn(input);
+                    if (link == null) {
+                        GboardPatchesSettingsContract.showMessage(host, ui.text(
+                                R.string.gboard_patches_custom_stickers_web_bad_link,
+                                "This is not a web link."));
+                        return;
+                    }
+                    GboardCustomStickersWebImportFeature feature =
+                            new GboardCustomStickersWebImportFeature(ui);
+                    GboardPatchesSettingsContract.openFeature(host, feature);
+                    feature.load(host, hostContext, link);
+                }));
     }
 
     /** The zip is streamed straight into the picked file on a worker thread. */
