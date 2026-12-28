@@ -1,3 +1,11 @@
+## [5.0.6-dev.2](https://github.com/havaem/Gboard-patches/compare/v5.0.6-dev.1...v5.0.6-dev.2) (2026-12-28)
+
+### ✨ New Features
+
+* **Gboard / Custom Stickers:** add **Import from web page**. Paste a link, pick from the images on that page and turn them into a sticker pack. Only import images you have the right to use.
+* **Gboard / Custom Stickers:** sort the stickers in a pack by newest, oldest or most used, or keep your own order.
+* **Gboard / Custom Stickers:** a **+** tile in front of your packs, recent stickers and typing suggestions opens the sticker settings.
+
 ## [5.0.6-dev.1](https://github.com/havaem/Gboard-patches/compare/v5.0.5...v5.0.6-dev.1) (2026-12-28)
 
 ### ✨ New Features

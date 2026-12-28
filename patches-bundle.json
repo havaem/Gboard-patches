@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-28T19:52:00",
-  "description": "### ✨ New Features\n\n* **Gboard / Simple Calculator:** understands more expressions and gives more precise answers. (upstream)\n  * Percentages and discounts in a row (`350×15%`, `100-10%-10%`), powers, square roots, `π`, implicit multiplication such as `3(2+5)`, thousands separators, scientific notation and full-width characters.\n  * Answers show up to 6 decimal places instead of 3.\n  * A **×** button closes the current suggestion. A new **Supported range and limits** page lists examples.\n\n### 🐛 Bug Fixes\n\n* **Gboard / Simple Calculator:** tapping a long expression quickly now inserts the result. The result is no longer added after the expression when an app refuses to delete text or the text field changes. The calculator no longer reads password fields. (upstream)\n* **Gboard / Clipboard Enhancements:** new clips show in **Recent** again, and Gboard no longer crashes, when you have more than 100 pinned clips. **Max count** now applies only to unpinned clips, and automatic cleanup no longer deletes pinned ones. (upstream)\n* **Gboard:** fix patching errors (`Helper assembler already supplied exception metadata`) on Morphe Manager 2.14.0-dev.1. (upstream)",
-  "download_url": "https://github.com/havaem/Gboard-patches/releases/download/v5.0.6-dev.1/patches-5.0.6-dev.1.mpp",
+  "created_at": "2026-12-28T21:48:20",
+  "description": "### ✨ New Features\n\n* **Gboard / Custom Stickers:** add **Import from web page**. Paste a link, pick from the images on that page and turn them into a sticker pack. Only import images you have the right to use.\n* **Gboard / Custom Stickers:** sort the stickers in a pack by newest, oldest or most used, or keep your own order.\n* **Gboard / Custom Stickers:** a **+** tile in front of your packs, recent stickers and typing suggestions opens the sticker settings.",
+  "download_url": "https://github.com/havaem/Gboard-patches/releases/download/v5.0.6-dev.2/patches-5.0.6-dev.2.mpp",
   "signature_download_url": "",
-  "version": "5.0.6-dev.1"
+  "version": "5.0.6-dev.2"
 }
