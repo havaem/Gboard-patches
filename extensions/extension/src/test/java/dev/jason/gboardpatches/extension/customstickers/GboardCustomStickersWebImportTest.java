@@ -37,7 +37,7 @@ public final class GboardCustomStickersWebImportTest {
                 }
             };
     private final GboardCustomStickersWebImportFeature feature =
-            new GboardCustomStickersWebImportFeature(new GboardCustomStickersUi(context));
+            new GboardCustomStickersWebImportFeature(new GboardCustomStickersUi(context), null);
 
     @Test public void findsTheLinkInPastedText() {
         assertEquals("https://example.com/a?b=1",
@@ -75,7 +75,7 @@ public final class GboardCustomStickersWebImportTest {
                 .getAction().run();
         assertTrue(feature.buildScreen(host).getPrimaryAction().isEnabled());
 
-        feature.save(host, context, "Cats", files);
+        feature.save(host, context, null, "Cats", files);
         List<GboardCustomStickersStore.Pack> packs = GboardCustomStickersStore.load(context);
         assertEquals(1, packs.size());
         assertEquals("Cats", packs.get(0).name);
@@ -84,9 +84,27 @@ public final class GboardCustomStickersWebImportTest {
     }
 
     @Test public void leavesNoEmptyPackWhenNothingCouldBeAdded() throws Exception {
-        feature.save(host, context, "Cats", List.of(file("broken".getBytes())));
+        feature.save(host, context, null, "Cats", List.of(file("broken".getBytes())));
         assertTrue(GboardCustomStickersStore.load(context).isEmpty());
         assertFalse(closed);
+    }
+
+    @Test public void addsToAnExistingPackAndNeverDeletesIt() throws Exception {
+        String id = GboardCustomStickersStore.createPack(context, "Mine").id;
+        feature.save(host, context, id, null, List.of(file("broken".getBytes())));
+        assertFalse(closed);
+        assertEquals(1, GboardCustomStickersStore.load(context).size());
+
+        feature.save(host, context, id, null, List.of(file(png(130)), file(png(140))));
+        assertTrue(closed);
+        List<GboardCustomStickersStore.Pack> packs = GboardCustomStickersStore.load(context);
+        assertEquals(1, packs.size());
+        assertEquals("Mine", packs.get(0).name);
+        assertEquals(2, packs.get(0).stickers.size());
+
+        // Importing the page again adds only what is new.
+        feature.save(host, context, id, null, List.of(file(png(130)), file(png(150))));
+        assertEquals(3, GboardCustomStickersStore.load(context).get(0).stickers.size());
     }
 
     private static byte[] png(int size) {

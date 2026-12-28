@@ -37,7 +37,7 @@
     <img width="400" alt="Sticker editor with background, corner and outline sliders" src="assets/readme/sticker_editor.png">
   </p>
 
-  Packs export as a ZIP, or all at once into one backup ZIP, and import from those ZIPs, WhatsApp <code>.wastickers</code> files, or a plain ZIP of images. <b>Import from web page</b> opens a link you paste, shows the images on that page, and makes a pack from the ones you pick. Only import images you have the right to use.
+  Packs export as a ZIP, or all at once into one backup ZIP, and import from those ZIPs, WhatsApp <code>.wastickers</code> files, or a plain ZIP of images, as new packs or into an existing one. <b>Import from web page</b> opens a link you paste, shows the images on that page, and adds the ones you pick to a new or existing pack. Images a pack already has are skipped. Selected stickers can be moved to another or a new pack. Only import images you have the right to use.
 
   Stickers can carry any number of tags, such as <code>cười</code> or <code>haha</code>. Typing a matching word, ignoring case and accents, shows the sticker above the keyboard to send with one tap. Tagged stickers show a <b>#</b> on the grid, and <b>Tag stickers</b> lists every sticker in a pack with its tags.
 

@@ -1300,6 +1300,7 @@
     <string name="gboard_patches_custom_stickers_pack_list_hint">按住並拖曳貼圖包即可調整順序。</string>
     <string name="gboard_patches_custom_stickers_import_pack">匯入貼圖包</string>
     <string name="gboard_patches_custom_stickers_import_pack_summary">貼圖 .zip 檔或 WhatsApp 的 .wastickers 檔。</string>
+    <string name="gboard_patches_custom_stickers_import_file">從檔案匯入</string>
     <string name="gboard_patches_custom_stickers_imported">已匯入貼圖包 %1$s。</string>
     <string name="gboard_patches_custom_stickers_import_failed">這個檔案不是貼圖包。</string>
     <string name="gboard_patches_custom_stickers_export_pack">匯出貼圖包</string>
@@ -1332,6 +1333,7 @@
     <string name="gboard_patches_custom_stickers_edit_selected">編輯已選取的貼圖</string>
     <string name="gboard_patches_custom_stickers_select_all">全選</string>
     <string name="gboard_patches_custom_stickers_clear_selection">取消全選</string>
+    <string name="gboard_patches_custom_stickers_move_selected">將已選取的貼圖移至其他貼圖包</string>
     <string name="gboard_patches_custom_stickers_delete_selected">刪除已選取的貼圖</string>
     <string name="gboard_patches_custom_stickers_delete_selected_confirm">要刪除已選取的貼圖嗎？</string>
     <string name="gboard_patches_custom_stickers_done">完成</string>
@@ -1358,6 +1360,7 @@
     <string name="gboard_patches_custom_stickers_sticker_missing">這張貼圖已不存在。</string>
     <string name="gboard_patches_custom_stickers_delete_sticker_confirm">要刪除這張貼圖嗎？</string>
     <string name="gboard_patches_custom_stickers_added">已新增 %1$d 張貼圖。</string>
+    <string name="gboard_patches_custom_stickers_skipped">%1$d 張已在貼圖包中。</string>
     <string name="gboard_patches_custom_stickers_add_failed">已新增 %1$d 張，%2$d 張無法新增。</string>
     <string name="gboard_patches_custom_stickers_save_failed">無法儲存變更。</string>
     <string name="gboard_patches_custom_stickers_pack_missing">這個貼圖包已不存在。</string>

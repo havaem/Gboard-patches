@@ -16,7 +16,7 @@ import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeCallId
 import dev.jason.gboardpatches.patches.shared.Constants.COMPATIBILITY_GBOARD
 
 internal val gboardCustomStickersPanelPatch = bytecodePatch(
-    description = "在貼圖面板最前面加入開啟貼圖設定的「+」，並記錄自訂貼圖的使用次數。",
+    description = "在貼圖面板最前面加入開啟貼圖設定的「+」，記錄自訂貼圖的使用次數，並讓最近使用的貼圖跟隨移動後的位置。",
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardPatchesExtensionCarrierPatch)
@@ -36,6 +36,19 @@ internal val gboardCustomStickersPanelPatch = bytecodePatch(
                 parameterTypes = emptyList(),
             ).applyRecentsSettingsTile()
         }
+        findMutableMethodOrThrow(
+            classType = QUICK_INSERT_CLASS,
+            name = "r",
+            returnType = "Lj$/util/Optional;",
+            parameterTypes = listOf(
+                "Landroid/content/Context;",
+                "Landroid/view/inputmethod/EditorInfo;",
+                "Lkbf;",
+                "Ljava/util/List;",
+                "Ljava/util/List;",
+                "Ljwf;",
+            ),
+        ).applyQuickInsertRecents()
     }
 }
 
@@ -84,6 +97,22 @@ internal fun MutableMethod.applyRecentsSettingsTile() {
     )
 }
 
+/** The quick insert panel builds its recent GIFs (p4) and stickers (p5) here. */
+internal fun MutableMethod.applyQuickInsertRecents() {
+    val call = RuntimeCallId.CUSTOM_STICKERS_RUNTIME_FOLLOW_RECENT_STICKERS
+    val instructions = implementation?.instructions
+        ?: error("No instructions in $definingClass->$name")
+    val reference = RuntimeAbiCatalog.abi(call).reference
+    if (instructions.any { it.isMethodReference(reference) }) return
+    addInstructions(
+        0,
+        """
+            ${RuntimeCallEmitter.invoke(call, "p5")}
+            move-result-object p5
+        """.trimIndent(),
+    )
+}
+
 private class StickerPanel(
     val classType: String,
     val sendMethod: String,
@@ -98,5 +127,7 @@ private val STICKER_PANELS = listOf(
     StickerPanel("Ljuf;", "w", "j", "Ljava/util/List;"),
     StickerPanel("Ljto;", "n", "e", "Lwyx;"),
 )
+// ExpressionQueryResultsSuperInsertItemProvider, 18.8.3.
+private const val QUICK_INSERT_CLASS = "Ljwc;"
 private const val IMAGE_CLASS = "Lozf;"
 private const val RECENT_IMAGES_LIST = "Lgtt;->e(Z)Ljava/util/List;"

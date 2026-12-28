@@ -25,6 +25,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     CURSOR_TRACKPAD_RUNTIME_APPLY_BOOLEAN_PREFERENCE("Ldev/jason/gboardpatches/extension/cursortrackpad/GboardCursorTrackpadRuntime;->applyBooleanPreference(Ljava/lang/String;Z)Z"),
     CURSOR_TRACKPAD_RUNTIME_APPLY_RESOURCE_BOOLEAN_PREFERENCE("Ldev/jason/gboardpatches/extension/cursortrackpad/GboardCursorTrackpadRuntime;->applyResourceBooleanPreference(IZ)Z"),
     CUSTOM_STICKERS_RUNTIME_APPEND_CUSTOM_PACKS("Ldev/jason/gboardpatches/extension/customstickers/GboardCustomStickersRuntime;->appendCustomPacks(Ljava/lang/Object;)Ljava/lang/Object;"),
+    CUSTOM_STICKERS_RUNTIME_FOLLOW_RECENT_STICKERS("Ldev/jason/gboardpatches/extension/customstickers/GboardCustomStickersRuntime;->followRecentStickers(Ljava/util/List;)Ljava/util/List;"),
     CUSTOM_STICKERS_RUNTIME_ON_STICKER_TAPPED("Ldev/jason/gboardpatches/extension/customstickers/GboardCustomStickersRuntime;->onStickerTapped(Ljava/lang/Object;)Z"),
     CUSTOM_STICKERS_RUNTIME_PREPEND_SETTINGS_TILE("Ldev/jason/gboardpatches/extension/customstickers/GboardCustomStickersRuntime;->prependSettingsTile(Ljava/util/List;)Ljava/util/List;"),
     EDITING_ACCESS_POINTS_START("Ldev/jason/gboardpatches/extension/editingaccesspoints/GboardEditingAccessPointsRuntime;->start(Ljava/lang/Object;)V"),

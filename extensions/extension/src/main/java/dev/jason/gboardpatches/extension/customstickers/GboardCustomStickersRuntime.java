@@ -7,11 +7,15 @@ import android.util.Log;
 
 import java.io.File;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 import dev.jason.gboardpatches.extension.flagsettings.GboardFlagRuntimeContext;
 import dev.jason.gboardpatches.extension.keyboard.GboardKeyboardLayoutSettingsGroupFeature;
@@ -128,7 +132,10 @@ public final class GboardCustomStickersRuntime {
         return settingsTile;
     }
 
-    /** Patched in where the sticker panels read the recent stickers. */
+    /**
+     * Patched in where the sticker panels read the recent stickers: adds the "+" tile and
+     * points the user's stickers at where they are now.
+     */
     public static List<?> prependSettingsTile(List<?> recents) {
         try {
             // Gboard shows its "no recent stickers" message for an empty list.
@@ -139,16 +146,83 @@ public final class GboardCustomStickersRuntime {
             }
             StickerTypes types = StickerTypes.resolve(
                     GboardCustomStickersRuntime.class.getClassLoader());
-            Object tile = settingsTile(context, types);
-            if (tile == null) return recents;
-            List<Object> shown = new ArrayList<>();
-            shown.add(tile.getClass().getMethod("t").invoke(tile));
-            shown.addAll(recents);
+            List<Object> shown = currentRecents(context, types, recents);
+            Object tile = shown.isEmpty() ? null : settingsTile(context, types);
+            if (tile != null) shown.add(0, types.imageOf(tile));
             return shown;
         } catch (Throwable failure) {
             Log.w(TAG, "Failed to add the sticker settings tile", failure);
             return recents;
         }
+    }
+
+    /**
+     * Patched in where the quick insert panel gets the recent stickers, which it reads with
+     * the time each was sent.
+     */
+    public static List<?> followRecentStickers(List<?> recents) {
+        try {
+            if (recents == null || recents.isEmpty()) return recents;
+            Context context = GboardFlagRuntimeContext.resolveContext();
+            if (context == null || !GboardFlagRuntimeContext.isUserUnlocked(context)) {
+                return recents;
+            }
+            StickerTypes types = StickerTypes.resolve(
+                    GboardCustomStickersRuntime.class.getClassLoader());
+            List<Object> shown = new ArrayList<>();
+            Set<String> seen = new HashSet<>();
+            for (Object recent : recents) {
+                // shortcut: obfuscated Gboard 18.8.3 gtr(Image a, Instant b); see StickerTypes.
+                Field image = recent.getClass().getField("a");
+                Field sentAt = recent.getClass().getField("b");
+                Object old = image.get(recent);
+                Object current = currentImage(context, types, old, seen);
+                if (current == null) continue;
+                shown.add(current == old ? recent : recent.getClass()
+                        .getConstructor(image.getType(), sentAt.getType())
+                        .newInstance(current, sentAt.get(recent)));
+            }
+            return shown;
+        } catch (Throwable failure) {
+            Log.w(TAG, "Failed to follow the recent stickers", failure);
+            return recents;
+        }
+    }
+
+    private static List<Object> currentRecents(Context context, StickerTypes types,
+            List<?> recents) throws ReflectiveOperationException {
+        List<Object> shown = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        for (Object image : recents) {
+            Object current = currentImage(context, types, image, seen);
+            if (current != null) shown.add(current);
+        }
+        return shown;
+    }
+
+    /**
+     * Gboard remembers a recent sticker by its file, which is gone once the sticker is moved,
+     * edited again or deleted. Follows the first two; null for a deleted one, or one in
+     * {@code seen}: sending a followed sticker makes Gboard remember its new file as well.
+     */
+    private static Object currentImage(Context context, StickerTypes types, Object image,
+            Set<String> seen) throws ReflectiveOperationException {
+        // shortcut: obfuscated Gboard 18.8.3 field (Image id); see StickerTypes.
+        String id = (String) image.getClass().getField("h").get(image);
+        String current = GboardCustomStickersStore.currentId(context, id);
+        if (Objects.equals(id, current)) {
+            // Stock stickers may share an empty id, so only the user's own are compared.
+            return id == null || id.indexOf('/') < 0 || seen.add(id) ? image : null;
+        }
+        if (current == null || !seen.add(current)) return null;
+        int slash = current.indexOf('/');
+        GboardCustomStickersStore.Pack pack = GboardCustomStickersStore.findPack(
+                context, current.substring(0, slash));
+        if (pack == null) return null;
+        return types.imageOf(types.newSticker(current,
+                Uri.fromFile(GboardCustomStickersStore.stickerFile(
+                        context, pack.id, current.substring(slash + 1))),
+                pack.name, types.copyOf(Collections.emptyList())));
     }
 
     /** The "+" shown as the first sticker, or null when it cannot be made. */
@@ -261,6 +335,11 @@ public final class GboardCustomStickersRuntime {
                 throws ReflectiveOperationException {
             return stickerConstructor.newInstance(id, uri, description, localFeature, "sticker",
                     stickerContentType, keywords);
+        }
+
+        /** The Image that Gboard's panels show and send for a sticker. */
+        Object imageOf(Object sticker) throws ReflectiveOperationException {
+            return sticker.getClass().getMethod("t").invoke(sticker);
         }
 
         Object newPack(String id, Uri cover, String name, Object stickers)

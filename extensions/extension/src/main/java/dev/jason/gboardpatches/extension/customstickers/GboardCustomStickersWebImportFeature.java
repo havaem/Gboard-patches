@@ -1,5 +1,6 @@
 package dev.jason.gboardpatches.extension.customstickers;
 
+import static dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersUi.background;
 import static dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersUi.runSafely;
 
 import android.content.Context;
@@ -17,10 +18,12 @@ import java.util.Set;
 import dev.jason.gboardpatches.extension.R;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
 
-/** Shows the images of a linked web page; the picked ones become a new sticker pack. */
+/** Shows the images of a linked web page; the picked ones go to a new or existing sticker pack. */
 final class GboardCustomStickersWebImportFeature implements GboardPatchesSettingsContract.Feature {
     private static final String TAG = "GboardPatches";
     private final GboardCustomStickersUi ui;
+    // The pack this page was opened from; null when opened from the pack list.
+    private final String targetPackId;
     private final Set<File> selected = new LinkedHashSet<>();
     private volatile List<File> images = Collections.emptyList();
     private volatile String title = "";
@@ -28,8 +31,31 @@ final class GboardCustomStickersWebImportFeature implements GboardPatchesSetting
     private volatile String busy;
     private volatile boolean saving;
 
-    GboardCustomStickersWebImportFeature(GboardCustomStickersUi ui) {
+    GboardCustomStickersWebImportFeature(GboardCustomStickersUi ui, String targetPackId) {
         this.ui = ui;
+        this.targetPackId = targetPackId;
+    }
+
+    /** Asks for a link, then opens the page's images; {@code targetPackId} may be null. */
+    static void askLink(GboardCustomStickersUi ui, GboardPatchesSettingsContract.FeatureHost host,
+            Context context, String targetPackId) {
+        GboardPatchesSettingsContract.showTextInputDialog(host,
+                ui.text(R.string.gboard_patches_custom_stickers_web_import,
+                        "Import from web page"),
+                ui.text(R.string.gboard_patches_custom_stickers_web_link_hint, "Page link"), "",
+                input -> runSafely("open sticker web page", () -> {
+                    String link = GboardCustomStickersWebPage.linkIn(input);
+                    if (link == null) {
+                        GboardPatchesSettingsContract.showMessage(host, ui.text(
+                                R.string.gboard_patches_custom_stickers_web_bad_link,
+                                "This is not a web link."));
+                        return;
+                    }
+                    GboardCustomStickersWebImportFeature feature =
+                            new GboardCustomStickersWebImportFeature(ui, targetPackId);
+                    GboardPatchesSettingsContract.openFeature(host, feature);
+                    feature.load(host, context, link);
+                }));
     }
 
     @Override
@@ -143,15 +169,29 @@ final class GboardCustomStickersWebImportFeature implements GboardPatchesSetting
                     GboardPatchesSettingsContract.RefreshPolicy.none(),
                     GboardPatchesSettingsContract.PanelStyle.FLAT,
                     new GboardPatchesSettingsContract.CommandRow(
-                            ui.text(R.string.gboard_patches_custom_stickers_create,
-                                    "Create sticker pack"),
+                            ui.text(R.string.gboard_patches_custom_stickers_add, "Add stickers"),
                             "", idle && !selected.isEmpty(),
-                            () -> runSafely("name web sticker pack",
-                                    () -> askName(host, context))));
+                            () -> runSafely("add web stickers",
+                                    () -> chooseTarget(host, context))));
         } catch (Throwable throwable) {
             Log.w(TAG, "Failed to render web page images", throwable);
             return ui.errorScreen();
         }
+    }
+
+    private void chooseTarget(GboardPatchesSettingsContract.FeatureHost host, Context context) {
+        if (targetPackId != null) {
+            startSaving(host, context, targetPackId, null);
+            return;
+        }
+        List<GboardCustomStickersStore.Pack> packs = GboardCustomStickersStore.load(context);
+        if (packs.isEmpty()) {
+            askName(host, context);
+            return;
+        }
+        ui.choosePack(host, ui.text(R.string.gboard_patches_custom_stickers_add, "Add stickers"),
+                packs, () -> askName(host, context),
+                packId -> startSaving(host, context, packId, null));
     }
 
     private void askName(GboardPatchesSettingsContract.FeatureHost host, Context context) {
@@ -159,63 +199,62 @@ final class GboardCustomStickersWebImportFeature implements GboardPatchesSetting
                 ui.text(R.string.gboard_patches_custom_stickers_create, "Create sticker pack"),
                 ui.text(R.string.gboard_patches_custom_stickers_name_hint, "Pack name"),
                 GboardCustomStickersStore.cleanName(title),
-                name -> runSafely("save web sticker pack", () -> {
-                    if (saving) return;
-                    // Page order, not the order they were tapped in.
-                    List<File> picked = new ArrayList<>(images);
-                    picked.retainAll(selected);
-                    saving = true;
-                    background(() -> save(host, context, name, picked));
-                }));
+                name -> startSaving(host, context, null, name));
     }
 
-    void save(GboardPatchesSettingsContract.FeatureHost host, Context context, String name,
-            List<File> picked) {
-        GboardCustomStickersStore.Pack pack = null;
+    private void startSaving(GboardPatchesSettingsContract.FeatureHost host, Context context,
+            String packId, String newName) {
+        runSafely("save web stickers", () -> {
+            if (saving) return;
+            // Page order, not the order they were tapped in.
+            List<File> picked = new ArrayList<>(images);
+            picked.retainAll(selected);
+            saving = true;
+            background(() -> save(host, context, packId, newName, picked));
+        });
+    }
+
+    /** Adds to {@code packId}, or to a new pack called {@code newName} when it is null. */
+    void save(GboardPatchesSettingsContract.FeatureHost host, Context context, String packId,
+            String newName, List<File> picked) {
+        boolean isNew = packId == null;
         int added = 0;
+        int skipped = 0;
         try {
-            pack = GboardCustomStickersStore.createPack(context, name);
+            if (isNew) packId = GboardCustomStickersStore.createPack(context, newName).id;
             for (int i = 0; i < picked.size(); i++) {
                 busy = String.format(Locale.ROOT, ui.text(
                         R.string.gboard_patches_custom_stickers_adding_progress,
                         "Adding stickers: %1$d done"), i);
                 GboardPatchesSettingsContract.refresh(host);
                 try {
-                    GboardCustomStickersStore.addSticker(context, pack.id,
-                            Files.readAllBytes(picked.get(i).toPath()));
-                    added++;
+                    if (GboardCustomStickersStore.addIfNew(context, packId,
+                            Files.readAllBytes(picked.get(i).toPath()))) {
+                        added++;
+                    } else {
+                        skipped++;
+                    }
                 } catch (Throwable failure) {
                     Log.w(TAG, "Failed to add web sticker", failure);
                 }
             }
-            if (added == 0) GboardCustomStickersStore.deletePack(context, pack.id);
+            if (isNew && added == 0) GboardCustomStickersStore.deletePack(context, packId);
         } catch (Throwable failure) {
-            Log.w(TAG, "Failed to create web sticker pack", failure);
+            Log.w(TAG, "Failed to save web stickers", failure);
         }
         busy = null;
         saving = false;
-        if (added == 0) {
+        if (added + skipped == 0) {
             ui.showSaveFailed(host);
             GboardPatchesSettingsContract.refresh(host);
             return;
         }
-        GboardCustomStickersRuntime.setShownInKeyboard(context, pack.id, true);
+        // An existing pack keeps its own choice.
+        if (isNew) GboardCustomStickersRuntime.setShownInKeyboard(context, packId, true);
         GboardCustomStickersWebPage.clear(context);
-        int failed = picked.size() - added;
-        GboardPatchesSettingsContract.showMessage(host, failed == 0
-                ? String.format(Locale.ROOT, ui.text(
-                        R.string.gboard_patches_custom_stickers_added,
-                        "%1$d stickers added."), added)
-                : String.format(Locale.ROOT, ui.text(
-                        R.string.gboard_patches_custom_stickers_add_failed,
-                        "%1$d added, %2$d could not be added."), added, failed));
-        // Back to the pack list, where the new pack is.
+        GboardPatchesSettingsContract.showMessage(host,
+                ui.addedMessage(added, picked.size() - added - skipped, skipped));
+        // Back to the pack list or the pack this was opened from.
         GboardPatchesSettingsContract.closeFeature(host);
-    }
-
-    private static void background(Runnable work) {
-        Thread thread = new Thread(work, "GboardStickerWebImport");
-        thread.setDaemon(true);
-        thread.start();
     }
 }

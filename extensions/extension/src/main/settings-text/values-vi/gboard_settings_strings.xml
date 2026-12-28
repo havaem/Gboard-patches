@@ -1297,6 +1297,7 @@
     <string name="gboard_patches_custom_stickers_pack_list_hint">Giữ rồi kéo một gói để đổi thứ tự.</string>
     <string name="gboard_patches_custom_stickers_import_pack">Nhập gói</string>
     <string name="gboard_patches_custom_stickers_import_pack_summary">File .zip chứa sticker hoặc file .wastickers của WhatsApp.</string>
+    <string name="gboard_patches_custom_stickers_import_file">Nhập từ file</string>
     <string name="gboard_patches_custom_stickers_imported">Đã nhập gói %1$s.</string>
     <string name="gboard_patches_custom_stickers_import_failed">Không tìm thấy sticker nào trong file này.</string>
     <string name="gboard_patches_custom_stickers_export_pack">Xuất gói</string>
@@ -1329,6 +1330,7 @@
     <string name="gboard_patches_custom_stickers_edit_selected">Sửa các sticker đã chọn</string>
     <string name="gboard_patches_custom_stickers_select_all">Chọn tất cả</string>
     <string name="gboard_patches_custom_stickers_clear_selection">Bỏ chọn</string>
+    <string name="gboard_patches_custom_stickers_move_selected">Chuyển các sticker đã chọn sang gói khác</string>
     <string name="gboard_patches_custom_stickers_delete_selected">Xóa các sticker đã chọn</string>
     <string name="gboard_patches_custom_stickers_delete_selected_confirm">Xóa các sticker đã chọn?</string>
     <string name="gboard_patches_custom_stickers_done">Xong</string>
@@ -1355,6 +1357,7 @@
     <string name="gboard_patches_custom_stickers_sticker_missing">Sticker này đã bị xóa.</string>
     <string name="gboard_patches_custom_stickers_delete_sticker_confirm">Xóa sticker này?</string>
     <string name="gboard_patches_custom_stickers_added">Đã thêm %1$d sticker.</string>
+    <string name="gboard_patches_custom_stickers_skipped">%1$d ảnh đã có trong gói.</string>
     <string name="gboard_patches_custom_stickers_add_failed">Đã thêm %1$d, %2$d ảnh không thêm được.</string>
     <string name="gboard_patches_custom_stickers_save_failed">Không lưu được thay đổi.</string>
     <string name="gboard_patches_custom_stickers_pack_missing">Gói sticker này đã bị xóa.</string>

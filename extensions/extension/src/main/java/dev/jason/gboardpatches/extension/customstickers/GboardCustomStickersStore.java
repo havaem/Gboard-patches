@@ -279,6 +279,30 @@ public final class GboardCustomStickersStore {
         return pack.withStickers(stickers, pack.cover, pack.edited);
     }
 
+    /**
+     * Where a sticker sent earlier as {@code <packId>/<file>} is now: moving keeps its file
+     * name, and an edited one is found by its original. Null when it is gone; ids that are not
+     * ours come back unchanged.
+     */
+    static String currentId(Context context, String id) {
+        int slash = id == null ? -1 : id.indexOf('/');
+        if (slash < 0 || !PACK_ID.matcher(id.substring(0, slash)).matches()) return id;
+        String fileName = id.substring(slash + 1);
+        List<Pack> packs = new ArrayList<>();
+        // Two packs can hold the same file name after an import; its own pack goes first.
+        Pack own = findPack(context, id.substring(0, slash));
+        if (own != null) packs.add(own);
+        packs.addAll(load(context));
+        for (Pack pack : packs) {
+            for (String sticker : pack.stickers) {
+                if (sticker.equals(fileName) || pack.sourceOf(sticker).equals(fileName)) {
+                    return pack.id + "/" + sticker;
+                }
+            }
+        }
+        return null;
+    }
+
     /** Counts one use of a sticker, by its original image so edits keep the count. */
     static void recordUse(Context context, String packId, String fileName) {
         Pack pack = findPack(context, packId);
@@ -344,6 +368,76 @@ public final class GboardCustomStickersStore {
         save(context, packs);
     }
 
+    /**
+     * Moves stickers to the end of another pack with their originals, edits, tags, added times
+     * and use counts. Nothing changes if it fails. Off the UI thread.
+     */
+    public static synchronized void moveToPack(Context context, String packId,
+            List<String> fileNames, String targetId) throws IOException {
+        if (packId.equals(targetId)) return;
+        List<Pack> packs = new ArrayList<>(load(context));
+        int from = indexOf(packs, packId);
+        int to = indexOf(packs, targetId);
+        Pack old = packs.get(from);
+        Pack target = packs.get(to);
+        List<String> left = new ArrayList<>(old.stickers);
+        List<String> stickers = new ArrayList<>(target.stickers);
+        Map<String, Edited> edited = new LinkedHashMap<>(target.edited);
+        Map<String, String> tags = new LinkedHashMap<>(target.tags);
+        List<File> copies = new ArrayList<>();
+        List<File> moved = new ArrayList<>();
+        try {
+            for (String fileName : fileNames) {
+                if (!left.remove(fileName)) continue;
+                String source = old.sourceOf(fileName);
+                String newSource = copyTo(context, packId, source, targetId, copies);
+                moved.add(stickerFile(context, packId, source));
+                String shown = newSource;
+                if (!source.equals(fileName)) {
+                    shown = copyTo(context, packId, fileName, targetId, copies);
+                    moved.add(stickerFile(context, packId, fileName));
+                    edited.put(shown, new Edited(newSource, old.editsOf(fileName)));
+                }
+                stickers.add(shown);
+                tags.put(newSource, old.tagsOf(fileName));
+            }
+            packs.set(from, old.withStickers(left, old.cover, old.edited));
+            packs.set(to, target.withStickers(stickers, target.cover, edited).withTags(tags));
+            save(context, packs);
+        } catch (IOException | RuntimeException failure) {
+            for (File copy : copies) {
+                //noinspection ResultOfMethodCallIgnored
+                copy.delete();
+            }
+            throw failure;
+        }
+        for (File file : moved) {
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+        }
+    }
+
+    /** Keeps the file name, which use counts go by, unless a twice imported pack took it. */
+    private static String copyTo(Context context, String packId, String fileName,
+            String targetId, List<File> copies) throws IOException {
+        File directory = packDirectory(context, targetId);
+        if (!directory.isDirectory() && !directory.mkdirs()) {
+            throw new IOException("Sticker folder could not be created");
+        }
+        File copy = new File(directory, fileName);
+        if (copy.exists()) {
+            copy = new File(directory, newId() + fileName.substring(fileName.lastIndexOf('.')));
+        }
+        copies.add(copy);
+        java.nio.file.Files.copy(stickerFile(context, packId, fileName).toPath(), copy.toPath(),
+                java.nio.file.StandardCopyOption.COPY_ATTRIBUTES);
+        // The original is deleted next, so the copy must survive a power loss.
+        try (java.io.RandomAccessFile written = new java.io.RandomAccessFile(copy, "rw")) {
+            written.getFD().sync();
+        }
+        return copy.getName();
+    }
+
     public static synchronized void movePack(Context context, String packId, int target)
             throws IOException {
         List<Pack> packs = new ArrayList<>(load(context));
@@ -375,11 +469,41 @@ public final class GboardCustomStickersStore {
      */
     public static synchronized void addSticker(Context context, String packId, byte[] source)
             throws IOException {
+        addEncoded(context, packId, keptOrEncoded(source));
+    }
+
+    /** Like {@link #addSticker}, but returns false if the pack already has the same image. */
+    static synchronized boolean addIfNew(Context context, String packId, byte[] source)
+            throws IOException {
+        Encoded encoded = keptOrEncoded(source);
+        List<Pack> packs = load(context);
+        if (hasImage(context, packs.get(indexOf(packs, packId)), encoded.bytes, null)) {
+            return false;
+        }
+        addEncoded(context, packId, encoded);
+        return true;
+    }
+
+    /** Whether the pack has exactly this original image, with these edits unless null. */
+    private static boolean hasImage(Context context, Pack pack, byte[] bytes, Edits edits)
+            throws IOException {
+        for (String sticker : pack.stickers) {
+            if (edits != null && !edits.equals(pack.editsOf(sticker))) continue;
+            File image = stickerFile(context, pack.id, pack.sourceOf(sticker));
+            if (image.length() == bytes.length && java.util.Arrays.equals(bytes,
+                    java.nio.file.Files.readAllBytes(image.toPath()))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void addEncoded(Context context, String packId, Encoded encoded)
+            throws IOException {
         List<Pack> packs = new ArrayList<>(load(context));
         int index = indexOf(packs, packId);
         Pack pack = packs.get(index);
-        String added = insertSticker(context, packs, index, pack.stickers.size(),
-                keptOrEncoded(source));
+        String added = insertSticker(context, packs, index, pack.stickers.size(), encoded);
         if (!pack.defaults.isEmpty()) saveEdited(context, packId, added, pack.defaults);
     }
 
@@ -770,6 +894,53 @@ public final class GboardCustomStickersStore {
             }
             throw failure;
         }
+    }
+
+    /**
+     * Adds the stickers of an archive to an existing pack, skipping images it already has.
+     * Stickers without edits of their own get the pack's default edits. Returns how many were
+     * added and how many skipped. Off the UI thread, and not synchronized as a whole: rendering
+     * many edits under one lock would freeze the keyboard while it waits to load the packs.
+     */
+    public static int[] importInto(Context context, String targetId, byte[] archive)
+            throws IOException {
+        int[] counts = new int[2];
+        List<Pack> imported = importArchive(context, archive, "Import");
+        try {
+            for (Pack pack : imported) {
+                // Read again for each pack, so it includes what the previous one added.
+                List<Pack> packs = load(context);
+                Pack target = packs.get(indexOf(packs, targetId));
+                List<String> moving = new ArrayList<>();
+                for (String sticker : pack.stickers) {
+                    boolean edited = pack.edited.containsKey(sticker);
+                    File image = stickerFile(context, pack.id, pack.sourceOf(sticker));
+                    if (hasImage(context, target,
+                            java.nio.file.Files.readAllBytes(image.toPath()),
+                            edited ? pack.editsOf(sticker) : null)) {
+                        counts[1]++;
+                        continue;
+                    }
+                    String shown = sticker;
+                    if (!edited && !target.defaults.isEmpty()) {
+                        try {
+                            shown = saveEdited(context, pack.id, sticker, target.defaults);
+                        } catch (IOException | RuntimeException failure) {
+                            // One image that cannot be edited must not stop the others.
+                            android.util.Log.w("GboardPatches",
+                                    "Failed to apply default sticker edits", failure);
+                        }
+                    }
+                    moving.add(shown);
+                }
+                moveToPack(context, pack.id, moving, targetId);
+                counts[0] += moving.size();
+            }
+        } finally {
+            // Only the temporary packs; the picked file still has anything that was not moved.
+            for (Pack pack : imported) deletePack(context, pack.id);
+        }
+        return counts;
     }
 
     private static void write(Context context, Incoming pack, String file, byte[] bytes)
