@@ -1,3 +1,14 @@
+## [5.0.6-dev.3](https://github.com/havaem/Gboard-patches/compare/v5.0.6-dev.2...v5.0.6-dev.3) (2026-12-28)
+
+### ✨ New Features
+
+* **Gboard / Custom Stickers:** **Import from web page** and **Import pack** can now add to an existing pack, not only create a new one. Each pack also has its own **Import from file** and **Import from web page**. Images the pack already has are skipped.
+* **Gboard / Custom Stickers:** move selected stickers to another pack or a new one. Edits, tags, added times and use counts are kept.
+
+### 🐛 Bug Fixes
+
+* **Gboard / Custom Stickers:** recent stickers and the quick insert panel now show moved and edited stickers correctly, and leave out deleted ones.
+
 ## [5.0.6-dev.2](https://github.com/havaem/Gboard-patches/compare/v5.0.6-dev.1...v5.0.6-dev.2) (2026-12-28)
 
 ### ✨ New Features
