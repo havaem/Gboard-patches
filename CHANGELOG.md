@@ -1,3 +1,18 @@
+## [5.0.6-dev.1](https://github.com/havaem/Gboard-patches/compare/v5.0.5...v5.0.6-dev.1) (2026-12-28)
+
+### ✨ New Features
+
+* **Gboard / Simple Calculator:** understands more expressions and gives more precise answers. (upstream)
+  * Percentages and discounts in a row (`350×15%`, `100-10%-10%`), powers, square roots, `π`, implicit multiplication such as `3(2+5)`, thousands separators, scientific notation and full-width characters.
+  * Answers show up to 6 decimal places instead of 3.
+  * A **×** button closes the current suggestion. A new **Supported range and limits** page lists examples.
+
+### 🐛 Bug Fixes
+
+* **Gboard / Simple Calculator:** tapping a long expression quickly now inserts the result. The result is no longer added after the expression when an app refuses to delete text or the text field changes. The calculator no longer reads password fields. (upstream)
+* **Gboard / Clipboard Enhancements:** new clips show in **Recent** again, and Gboard no longer crashes, when you have more than 100 pinned clips. **Max count** now applies only to unpinned clips, and automatic cleanup no longer deletes pinned ones. (upstream)
+* **Gboard:** fix patching errors (`Helper assembler already supplied exception metadata`) on Morphe Manager 2.14.0-dev.1. (upstream)
+
 ## [5.0.5](https://github.com/havaem/Gboard-patches/compare/v5.0.4...v5.0.5) (2026-12-27)
 
 ### ✨ New Features
