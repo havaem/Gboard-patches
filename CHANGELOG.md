@@ -1,3 +1,13 @@
+## [5.0.6-dev.4](https://github.com/havaem/Gboard-patches/compare/v5.0.6-dev.3...v5.0.6-dev.4) (2026-12-29)
+
+### 💄 Improvements
+
+* **Gboard:** patch descriptions and option titles are now in English and Vietnamese instead of Chinese and English.
+
+### 🐛 Bug Fixes
+
+* **Gboard / Package Rename:** the patch list now shows the correct default app name, **GboardHavaem**.
+
 ## [5.0.6-dev.3](https://github.com/havaem/Gboard-patches/compare/v5.0.6-dev.2...v5.0.6-dev.3) (2026-12-28)
 
 ### ✨ New Features

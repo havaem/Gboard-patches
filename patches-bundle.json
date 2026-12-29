@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-28T22:24:52",
-  "description": "### ✨ New Features\n\n* **Gboard / Custom Stickers:** **Import from web page** and **Import pack** can now add to an existing pack, not only create a new one. Each pack also has its own **Import from file** and **Import from web page**. Images the pack already has are skipped.\n* **Gboard / Custom Stickers:** move selected stickers to another pack or a new one. Edits, tags, added times and use counts are kept.\n\n### 🐛 Bug Fixes\n\n* **Gboard / Custom Stickers:** recent stickers and the quick insert panel now show moved and edited stickers correctly, and leave out deleted ones.",
-  "download_url": "https://github.com/havaem/Gboard-patches/releases/download/v5.0.6-dev.3/patches-5.0.6-dev.3.mpp",
+  "created_at": "2026-12-29T11:51:24",
+  "description": "### 💄 Improvements\n\n* **Gboard:** patch descriptions and option titles are now in English and Vietnamese instead of Chinese and English.\n\n### 🐛 Bug Fixes\n\n* **Gboard / Package Rename:** the patch list now shows the correct default app name, **GboardHavaem**.",
+  "download_url": "https://github.com/havaem/Gboard-patches/releases/download/v5.0.6-dev.4/patches-5.0.6-dev.4.mpp",
   "signature_download_url": "",
-  "version": "5.0.6-dev.3"
+  "version": "5.0.6-dev.4"
 }
